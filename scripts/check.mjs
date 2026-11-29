@@ -140,12 +140,12 @@ function checkXml(file, label) {
 }
 
 checkXml("sitemap.xml", "sitemap.xml");
-checkXml("feed.xml", "feed.xml");
+if (fs.existsSync(path.join(ROOT, "feed.xml"))) checkXml("feed.xml", "feed.xml");
 
 /* ---------- sitemap + feed contents ---------- */
 
 const sitemap = read(path.join(ROOT, "sitemap.xml"));
-const feed = read(path.join(ROOT, "feed.xml"));
+const feed = fs.existsSync(path.join(ROOT, "feed.xml")) ? read(path.join(ROOT, "feed.xml")) : "";
 const sourceDir = path.join(ROOT, "content", "posts");
 const sources = fs.existsSync(sourceDir)
   ? fs.readdirSync(sourceDir).filter((name) => name.endsWith(".md") && !name.startsWith("_"))

@@ -699,7 +699,7 @@
       .map(([name, hash]) => ({ group: "go to", label: name, run: () => { window.location.assign(home(hash)); } })),
     ...(hasPosts ? [{ group: "go to", label: "blog", run: () => window.location.assign(`${siteRoot}blog.html`) }] : []),
     { group: "go to", label: "talks", run: () => window.location.assign(`${siteRoot}talks.html`) },
-    { group: "go to", label: "rss", run: () => window.location.assign(`${siteRoot}feed.xml`) },
+    { group: "go to", label: "cv", run: () => window.location.assign(`${siteRoot}cv.html`) },
     ...PROJECTS.map(([name, url]) => ({ group: "projects", label: name, run: () => window.open(url, "_blank", "noopener") })),
     { group: "actions", label: "toggle theme", run: () => applyTheme(currentTheme() === "dark" ? "light" : "dark") },
     { group: "actions", label: "copy email", run: async () => { const ok = await copyText("omsaimithun@gmail.com"); toast(ok ? "copied: omsaimithun@gmail.com" : "email: omsaimithun@gmail.com"); } },
@@ -887,14 +887,13 @@
       { name: "help", alias: "?", help: "this page", run: () => help() },
       { name: "whoami", help: "one-line identity", run: () => text("Sophomore CSE Undergraduate - MSEC | BS Data Science & Applications (Foundational Level) - IITM | FOSS/Linux Enthusiast | Student Developer", "term-line term-ok") },
       { name: "about", help: "the short bio", run: () => files["about.txt"].forEach((line) => text(line)) },
-      { name: "projects", help: "things I have shipped", run: () => { files["projects.txt"].forEach((line) => text(line)); text("run: blog / talks / contact", "term-line term-dim"); } },
-      { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  projects.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  blog.html"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
+      { name: "projects", help: "things I have shipped", run: () => { files["projects.txt"].forEach((line) => text(line)); text("run: talks / cv / contact", "term-line term-dim"); } },
+      { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  projects.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
       { name: "cat", help: "read a file (try .zshrc)", run: (arg) => { if (!arg) { text("usage: cat <file>", "term-line term-dim"); return; } const file = files[arg.toLowerCase()]; if (file) file.forEach((line) => text(line)); else text(`cat: ${arg}: No such file or directory`, "term-line term-dim"); } },
       { name: "pwd", help: "print working directory", run: () => text("/home/mithun/portfolio") },
-      { name: "cd", help: "move to a page", run: (arg) => { if (!arg || arg === "~" || arg === ".") { text("/home/mithun/portfolio"); } else if (/^blog(\.html)?$/.test(arg)) { text("opening blog.html …", "term-line term-dim"); window.location.assign(`${siteRoot}blog.html`); } else if (/^talks(\.html)?$/.test(arg)) { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } else { text(`cd: no such file or directory: ${arg}`, "term-line term-dim"); } } },
-      { name: "blog", help: "open the blog", run: () => { text("opening blog.html …", "term-line term-dim"); window.location.assign(`${siteRoot}blog.html`); } },
+      { name: "cd", help: "move to a page", run: (arg) => { if (!arg || arg === "~" || arg === ".") { text("/home/mithun/portfolio"); } else if (/^talks(\.html)?$/.test(arg)) { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } else if (/^cv(\.html)?$/.test(arg)) { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } else { text(`cd: no such file or directory: ${arg}`, "term-line term-dim"); } } },
       { name: "talks", help: "open the talks page", run: () => { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } },
-      { name: "rss", help: "open the atom feed", run: () => { text(`feed → ${siteRoot}feed.xml`, "term-line term-dim"); window.location.assign(`${siteRoot}feed.xml`); } },
+      { name: "cv", help: "open the cv", run: () => { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } },
       { name: "theme", help: "toggle or set the theme", run: (arg) => { const wanted = arg.toLowerCase(); if (wanted && !isTheme(wanted)) { text("usage: theme [dark|light]", "term-line term-dim"); return; } const next = wanted || (currentTheme() === "dark" ? "light" : "dark"); applyTheme(next); text(`theme → ${next}`); } },
       { name: "open", help: "open a project (try: open ditch)", run: (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
       { name: "skills", help: "languages and tools", run: () => { text("languages  C, C++, Python, Java, Go, TypeScript, MATLAB"); text("tools      Git, GitHub, Linux, Notion"); text("publication “Open Source Is All You Need: Empowering Innovation Through Free and Open Source Software”"); text("speaks     Tamil, English, Hindi, Japanese, Sanskrit"); } },
@@ -916,7 +915,6 @@
 
     function listFiles() {
       text("welcome.txt   about.txt   projects.txt   contact.txt   .zshrc");
-      text("blog.html     talks.html");
     }
 
     function run(raw) {

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV · Mithun Srinivasan</title>
+<meta name="author" content="Mithun Srinivasan">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Curriculum Vitae of Mithun Srinivasan — CSE student in Chennai, Technical Consultant at Upfinity, FOSS United Chennai contributor.">
+<link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+<link rel="icon" href="/assets/images/site-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="me" href="https://mastodon.social/@mithunsrinivasan">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+    } catch {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://mithunsrinivasan.is-a.dev/cv.html">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mithun Srinivasan">
+<meta property="og:title" content="CV · Mithun Srinivasan">
+<meta property="og:description" content="Curriculum Vitae of Mithun Srinivasan — CSE student in Chennai, Technical Consultant at Upfinity, FOSS United Chennai contributor.">
+<meta property="og:url" content="https://mithunsrinivasan.is-a.dev/cv.html">
+<meta property="og:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<meta property="og:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@simply_mithun">
+<meta name="twitter:creator" content="@simply_mithun">
+<meta name="twitter:title" content="CV · Mithun Srinivasan">
+<meta name="twitter:description" content="Curriculum Vitae of Mithun Srinivasan — CSE student in Chennai, Technical Consultant at Upfinity, FOSS United Chennai contributor.">
+<meta name="twitter:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<meta name="twitter:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mithun Srinivasan",
+  "url": "https://mithunsrinivasan.is-a.dev/cv.html",
+  "image": "https://mithunsrinivasan.is-a.dev/assets/images/mithun-portrait-900.webp",
+  "description": "Curriculum Vitae of Mithun Srinivasan — CSE student in Chennai, Technical Consultant at Upfinity, FOSS United Chennai contributor.",
+  "jobTitle": "Technical Consultant",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Upfinity"
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Meenakshi Sundararajan Engineering College"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Indian Institute of Technology Madras"
+    }
+  ],
+  "homeLocation": {
+    "@type": "Place",
+    "name": "Chennai",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Chennai",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    }
+  },
+  "nationality": {
+    "@type": "Country",
+    "name": "India"
+  },
+  "knowsLanguage": ["en", "ta", "hi", "ja", "sa"],
+  "sameAs": [
+    "https://github.com/mithun-srinivasan",
+    "https://www.linkedin.com/in/mithun-srinivasan-msec",
+    "https://fossunited.org/u/mithun_srinivasan",
+    "https://x.com/simply_mithun",
+    "https://www.instagram.com/its_mithunsrinivasan/",
+    "https://mastodon.social/@mithunsrinivasan",
+    "https://itsmithun06.notion.site/",
+    "https://codeforces.com/profile/mithunsrinivasan",
+    "https://leetcode.com/u/mithunsrinivasan",
+    "https://www.codechef.com/users/mithun_1307",
+    "https://www.hackerrank.com/profile/mithun01",
+    "https://www.codedex.io/@mithun-srini"
+  ]
+}
+</script>
+<style>
+  /* cv page: two-column resume, red / white / black */
+  .cv-card{margin-bottom:clamp(2rem,5vw,3rem)}
+  .cv-name{font-size:clamp(1.9rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 .2rem;letter-spacing:-.02em}
+  .cv-name span{display:inline}
+  .cv-name .dot{color:var(--red-text)}
+  .cv-contact{font-size:.85rem;color:var(--muted);margin:0;line-height:1.6}
+  .cv-contact a{color:inherit;text-decoration:underline}
+  .cv-contact a:hover{color:var(--red-text)}
+  .cv-sep{color:var(--muted);margin:0 .3rem}
+  .cv-grid{display:grid;grid-template-columns:minmax(0,0.36fr) minmax(0,0.64fr);gap:clamp(2rem,6vw,4.5rem);align-items:start}
+  .cv-col{min-width:0}
+  .cv-block{margin-bottom:clamp(1.7rem,4vw,2.5rem)}
+  .cv-block:last-child{margin-bottom:0}
+  .cv-block h2{font-size:clamp(1.05rem,1.7vw,1.25rem);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .7rem;color:var(--red-text);border-bottom:1px solid var(--line);padding-bottom:.35rem}
+  .cv-head{margin:0 0 .2rem;font-size:clamp(.95rem,1.5vw,1.05rem);line-height:1.3}
+  .cv-head a{color:inherit}
+  .cv-head a:hover{color:var(--red-text)}
+  .cv-descript{margin:0 0 .35rem;font-size:.85rem;color:var(--muted);line-height:1.55}
+  .cv-loc{margin:0 0 .65rem;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .cv-item{margin-bottom:.8rem}
+  .cv-item:last-child{margin-bottom:0}
+  .cv-link{display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline;margin:.25rem 0 0}
+  .cv-link a{color:inherit;text-decoration:underline}
+  .cv-link a:hover{color:var(--red-text)}
+  .cv-list{margin:0;padding:0;list-style:none}
+  .cv-list li{margin:0 0 .5rem}
+  .cv-list li:last-child{margin-bottom:0}
+  .cv-tab{width:100%;border-collapse:collapse;margin:.3rem 0 0}
+  .cv-tab tr{border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+  .cv-tab td{padding:.3rem 0;font-size:.88rem;vertical-align:baseline}
+  .cv-tab td:first-child{color:var(--muted);width:34%}
+  @media print{
+    .site-header,.footer,.to-top,.palette,.back-link{display:none !important}
+    .cv-card,.cv-grid{margin-top:0;margin-bottom:0}
+    body{background:#fff;color:#000}
+    a{text-decoration:none;color:#000}
+    .cv-contact a,.cv-head a,.cv-link a{color:#000;text-decoration:underline}
+  }
+  @media (max-width:620px){
+    .cv-grid{grid-template-columns:1fr;gap:1.6rem}
+    .cv-loc{white-space:normal}
+  }
+</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=4d6efe70">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Mithun Srinivasan, home">
+      <img class="brand-mark" src="/assets/images/site-icon.svg" alt="" width="30" height="30" aria-hidden="true" loading="eager">
+      <span class="brand-text">mithun@portfolio:~$</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">work</a>
+      <a href="/#experience">experience</a>
+      <a href="/#community">community</a>
+      <a href="/#skills">skills</a>
+      <a href="/cv.html" aria-current="page">cv</a>
+      <a href="/talks.html">talks</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <div class="shell">
+      <p class="cmd"><span class="path">cat</span> cv.html</p>
+      <h1 id="cv-title">Curriculum Vitae<span class="dot">.</span></h1>
+      <a class="back-link" href="/">back</a>
+    </div>
+  </header>
+
+  <article class="cv" id="cv" aria-labelledby="cv-title">
+    <div class="shell">
+      <div class="cv-card">
+        <div class="cv-name">Mithun<span> Srinivasan<span class="dot">.</span></span></div>
+        <p class="cv-contact">
+          <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">LinkedIn</a>
+          <span class="cv-sep">|</span>
+          <a href="https://itsmithun06.notion.site/">My Portfolio</a>
+          <span class="cv-sep">|</span>
+          <a href="https://github.com/mithun-srinivasan">GitHub</a><br>
+          <a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a>
+          <span class="cv-sep">|</span>
+          +91 9342099436
+        </p>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-col cv-col-left">
+          <div class="cv-block">
+            <h2>Education</h2>
+            <div class="cv-item">
+              <p class="cv-head">Meenakshi Sundararajan Engineering College</p>
+              <p class="cv-descript">BE in Computer Science and Engineering</p>
+              <p class="cv-loc">Jul 2025 – 2029 | Chennai, India · CGPA: 8.00</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Indian Institute of Technology Madras</p>
+              <p class="cv-descript">BS in Data Science and Applications</p>
+              <p class="cv-loc">May 2025 | Foundation Level | Online · CGPA: 6.67</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">The Holy Cross Matriculation Hr Sec School</p>
+              <p class="cv-descript">Class 12</p>
+              <p class="cv-loc">Apr 2025 | Chennai, India</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Links</h2>
+            <div class="cv-link">
+              <span>Github://</span>
+              <a href="https://github.com/mithun-srinivasan">mithun-srinivasan</a>
+            </div>
+            <div class="cv-link">
+              <span>LinkedIn://</span>
+              <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">Mithun Srinivasan</a>
+            </div>
+            <div class="cv-link">
+              <span>Portfolio://</span>
+              <a href="https://itsmithun06.notion.site/">itsmithun06.notion.site</a>
+            </div>
+            <div class="cv-link">
+              <span>Instagram://</span>
+              <a href="https://www.instagram.com/its_mithunsrinivasan/">its_mithunsrinivasan</a>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Skills</h2>
+            <div class="cv-item">
+              <p class="cv-head">Programming</p>
+              <p class="cv-descript">Familiar: C · Python · MATLAB · Java · C++ · Markdown</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Version Control</p>
+              <p class="cv-descript">Git · GitHub</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Languages</h2>
+            <table class="cv-tab">
+              <tr><td>English</td><td>Professional Working</td></tr>
+              <tr><td>Tamil</td><td>Native</td></tr>
+              <tr><td>Japanese</td><td>Elementary (Duolingo Lvl 11)</td></tr>
+              <tr><td>Sanskrit</td><td>Elementary</td></tr>
+            </table>
+          </div>
+
+          <div class="cv-block">
+            <h2>Certifications</h2>
+            <ul class="cv-list">
+              <li>Joy Of Computing Using Python</li>
+              <li>MATLAB Onramp</li>
+              <li>Wells Fargo — Personal Banker Simulation</li>
+              <li>Notion Essentials Badge</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-col cv-col-right">
+          <div class="cv-block">
+            <h2>Experience</h2>
+            <div class="cv-item">
+              <p class="cv-head">Upfinity <span>| Technical Consultant</span></p>
+              <p class="cv-loc">Jul 2026 – Present | Chennai, India</p>
+              <p class="cv-descript">Provide consultancy for multiple clients, reviewing operational workflows — identifying bugs and driving improvements.</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">FOSS United Chennai <span>| Contributor</span></p>
+              <p class="cv-loc">Jul 2026 – Present | Chennai, India</p>
+              <p class="cv-descript">Contributing to <a href="https://tamilnadu.tech">tamilnadu.tech</a>.</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">GeeksforGeeks <span>| Campus Ambassador — Campus Mantri</span></p>
+              <p class="cv-loc">Jan 2026 – Jun 2026 | Chennai | Remote</p>
+              <p class="cv-descript">Promoted technical initiatives and supported student engagement and outreach activities.</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">CodeSapiens &amp; fromDevtoOps <span>| Volunteer / Contributor</span></p>
+              <p class="cv-loc">2025 – Present | Chennai, India</p>
+              <p class="cv-descript">Contribute to CollegeSapien, the student coding community, and the DevOps community fromDevtoOps.</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Projects</h2>
+            <div class="cv-item">
+              <p class="cv-head">Meeting Transcriber and Summarizer <span>| Developer</span></p>
+              <p class="cv-descript">AI-powered transcription and summarization tool (Python, cloud APIs) reducing time spent searching for key meeting info, with on-device processing for privacy.</p>
+              <div class="cv-link"><a href="https://github.com/mithun-srinivasan/meeting-transcriber-and-summarizer">Github Link</a></div>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Sticker Brains <span>| Developer</span></p>
+              <p class="cv-descript">Puzzle web app unlocking meme stickers through brain teasers, built for a GDG Chennai event and open-sourced.</p>
+              <div class="cv-link"><a href="https://github.com/mithun-srinivasan/sticker-brains">Github Link</a></div>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Spank for Windows <span>| Developer</span></p>
+              <p class="cv-descript">Windows-native app detecting physical motion via accelerometer APIs with mic-based vibration fallback and adaptive hardware fallback.</p>
+              <div class="cv-link"><a href="https://github.com/mithun-srinivasan/spank-for-windows">Github Link</a></div>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Publications</h2>
+            <p class="cv-head">Open Source Is All You Need: Empowering Innovation Through FOSS</p>
+            <div class="cv-link"><a href="https://drive.google.com/file/d/1F05mqStu5TnRDtQIqnCzZY8Z8RmWlKHo/view?usp=sharing">Paper Link</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="term-window" id="term" role="region" data-prompt="mithun@portfolio:~/cv$" aria-label="Guest terminal">
+        <div class="term-head">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <span class="term-title">mithun@portfolio: ~/cv</span>
+        </div>
+        <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+          <p class="term-line term-dim" data-last-login>Last login: today on ttys001</p>
+          <p class="term-line term-ok">You are in ~/cv. The shell works here too.</p>
+          <p class="term-line term-out-text">Type <span class="term-help-key">help</span> and press Enter.</p>
+        </div>
+        <form class="term-form" id="term-form">
+          <label class="sr-only" for="term-input">Terminal command</label>
+          <span class="term-ps1" aria-hidden="true">mithun@portfolio:~/cv$</span>
+          <input class="term-input" id="term-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command" aria-describedby="term-hint">
+          <button class="sr-only" type="submit">Run command</button>
+        </form>
+      </div>
+      <div class="footer-copy">
+        <h3>Made in Chennai, one file at a time.</h3>
+        <p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, generated from Markdown by a small Node script.</p>
+        <div class="footer-links">
+          <a href="/">~/home</a>
+          <a href="/cv.html">cv</a>
+          <a href="/talks.html">talks</a>
+          <a href="https://github.com/mithun-srinivasan">github</a>
+          <a href="mailto:omsaimithun@gmail.com">email</a>
+        </div>
+      </div>
+    </div>
+    <p class="term-hint" id="term-hint">Try <b>help</b>, <b>open PROJECT</b>, <b>skills</b>, <b>experience</b>, <b>theme dark|light</b>, or <b>email</b>.</p>
+    <p class="term-live-hint">This terminal is live — tap it and type <b>help</b>.</p>
+    <blockquote class="footer-motto">
+      <p>Failure is nothing till you lose the ability to try things.</p>
+      <p lang="ta">எல்லாம் மாறும்!!<span class="motto-emoji" aria-hidden="true">💯🏃</span></p>
+    </blockquote>
+    <div class="footer-bottom">
+      <span>© 2026 Mithun Srinivasan</span>
+      <span>Chennai, India / <time id="local-time">--:--</time> IST</span>
+      <span>Red, white, black. Nothing else.</span>
+    </div>
+    <p class="ai-note">This site was built with AI assistance. I reviewed, edited, and approved the code and content.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/posts.js?v=4d6efe70" defer></script>
+<script src="/assets/js/script.js?v=4d6efe70" defer></script>
+</body>
+</html>
