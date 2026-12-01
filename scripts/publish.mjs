@@ -3,12 +3,10 @@
    node scripts/publish.mjs          (asks before committing)
    node scripts/publish.mjs --yes    (no prompt)                  */
 
-import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseFrontMatter } from "./build.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const auto = process.argv.includes("--yes");
@@ -59,16 +57,11 @@ if (!status.length) {
 }
 
 const files = status.map((line) => line.slice(3).trim());
-const unrelated = files.filter((file) => !/^content\/|^posts\/|^assets\/|^(blog|talks|index|now|uses|404)\.html$|^feed\.xml$|^sitemap\.xml$/.test(file));
+const unrelated = files.filter((file) => !/^content\/|^assets\/|^(talks|index|cv|404)\.html$|^sitemap\.xml$/.test(file));
 
 /* ---------- 4. title ---------- */
 
 function commitTitle() {
-  const postFiles = files.filter((file) => /^content\/posts\/.*\.md$/.test(file) && !path.basename(file).startsWith("_"));
-  if (postFiles.length) {
-    const { data } = parseFrontMatter(fs.readFileSync(path.join(ROOT, postFiles[0]), "utf8"));
-    return { prefix: "post", title: (data.title || path.basename(postFiles[0], ".md")).trim() };
-  }
   if (files.includes("content/talks.json")) {
     let title = "";
     try {

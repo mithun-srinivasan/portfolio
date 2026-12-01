@@ -498,7 +498,7 @@
     }
   }
 
-  /* ---------- blog / talks rendering ---------- */
+  /* ---------- talks rendering ---------- */
   const esc = (value) => String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -550,14 +550,6 @@
     });
   }
 
-  renderEntries({
-    listId: "post-list",
-    emptyId: "post-empty",
-    entries: window.POSTS,
-    more: "cat post →",
-    untitled: "Untitled",
-    row: (post) => esc(post.excerpt || ""),
-  });
   renderEntries({
     listId: "talk-list",
     emptyId: "talk-empty",
@@ -652,10 +644,6 @@
     });
   }
 
-  /* ---------- blog link only when there is a post ---------- */
-  const hasPosts = Array.isArray(window.POSTS) && window.POSTS.length > 0;
-  document.querySelectorAll("[data-blog-link]").forEach((link) => { link.hidden = !hasPosts; });
-
   /* ---------- text scramble on heading hover (once per hover) ---------- */
   if (!reduceMotion.matches && window.matchMedia("(hover: hover)").matches) {
     const GLYPHS = "!<>-_\\/[]{}=+*^?#";
@@ -697,7 +685,6 @@
   const paletteItems = [
     ...[["work", "#work"], ["experience", "#experience"], ["community", "#community"], ["skills", "#skills"], ["contact", "#contact"]]
       .map(([name, hash]) => ({ group: "go to", label: name, run: () => { window.location.assign(home(hash)); } })),
-    ...(hasPosts ? [{ group: "go to", label: "blog", run: () => window.location.assign(`${siteRoot}blog.html`) }] : []),
     { group: "go to", label: "talks", run: () => window.location.assign(`${siteRoot}talks.html`) },
     { group: "go to", label: "cv", run: () => window.location.assign(`${siteRoot}cv.html`) },
     ...PROJECTS.map(([name, url]) => ({ group: "projects", label: name, run: () => window.open(url, "_blank", "noopener") })),
@@ -897,7 +884,21 @@
       { name: "theme", help: "toggle or set the theme", run: (arg) => { const wanted = arg.toLowerCase(); if (wanted && !isTheme(wanted)) { text("usage: theme [dark|light]", "term-line term-dim"); return; } const next = wanted || (currentTheme() === "dark" ? "light" : "dark"); applyTheme(next); text(`theme → ${next}`); } },
       { name: "open", help: "open a project (try: open ditch)", run: (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
       { name: "skills", help: "languages and tools", run: () => { text("languages  C, C++, Python, Java, Go, TypeScript, MATLAB"); text("tools      Git, GitHub, Linux, Notion"); text("publication “Open Source Is All You Need: Empowering Innovation Through Free and Open Source Software”"); text("speaks     Tamil, English, Hindi, Japanese, Sanskrit"); } },
-      { name: "experience", help: "the short log", run: () => { text("Where I work:"); text("2026-now   Technical Consultant, Upfinity"); text("2025-2029   B.E. CSE, MSEC Chennai"); text("from May 2025   B.S. Data Science, IIT Madras"); text(""); text("Community (newest first):"); text("oct 2026   Volunteer, GDG Chennai DevFest 2026"); text("2026-now   Community volunteer, fromDevtoOps"); text("2026-now   Contributor, FOSS United Chennai"); text("2026-now   Contributor + volunteer, Sapiens Campus"); text("may-aug 2026   GSSoC contributor"); text("jan-may 2026   Campus Mantri, GeeksforGeeks"); text("sep 2025-now   Member, Sundarbans House, IITM BS"); } },
+      { name: "experience", help: "the short log", run: () => { [
+          "where I work:",
+          "jul 2026-now    Technical Consultant, Upfinity",
+          "2025-2029       B.E. CSE, MSEC Chennai",
+          "may 2025-now    B.S. Data Science, IIT Madras",
+          "",
+          "community (newest first):",
+          "oct 2026        Volunteer, GDG Chennai DevFest 2026",
+          "aug 2026-now    Community volunteer, fromDevtoOps",
+          "jul 2026-now    Contributor, FOSS United Chennai",
+          "jul 2026-now    Contributor + volunteer, Sapiens Campus",
+          "may-aug 2026    GSSoC contributor",
+          "jan-may 2026    Campus Mantri, GeeksforGeeks",
+          "sep 2025-now    Member, Sundarbans House, IITM BS",
+        ].forEach((line) => text(line)); } },
       { name: "email", help: "copy my email address", run: () => { copyText(EMAIL).then((ok) => { text(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`, ok ? "term-line term-ok" : "term-line term-out-text"); }); } },
       { name: "contact", help: "email, location, booking", run: () => files["contact.txt"].forEach((line) => text(line)) },
       { name: "socials", help: "where else to find me", run: () => { text("github     github.com/mithun-srinivasan"); text("linkedin   linkedin.com/in/mithun-srinivasan-msec"); text("x          x.com/simply_mithun"); text("instagram  instagram.com/its_mithunsrinivasan"); text("mastodon   mastodon.social/@mithunsrinivasan"); text("notion     itsmithun06.notion.site"); } },

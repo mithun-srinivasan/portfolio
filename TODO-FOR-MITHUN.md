@@ -22,13 +22,7 @@ Real information only you can supply. Nothing here is linked from the site, and 
 ## Projects
 
 - [ ] meeting-transcriber-and-summarizer, spank-for-windows and sticker-brains need a real outcome: stars, downloads, users, or what you learned. Their outcome lines were removed because they only restated the description.
-- [ ] A short ditch-windows case study would be worth writing: it won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai. It is a good candidate for the first real post in `content/posts/`.
-
-## Post ideas (write in `content/posts/`)
-
-1. ditch-windows backup and restore — how one encrypted backup rebuilds a Windows 11 machine, and the `--apply` safety gate.
-2. Hack Day learnings — what building ditch-windows for Hacktoberfest Hack Day Chennai taught about Windows restore flows and Gemma 4.
-3. Linux setup — the nvim/zsh dotfiles, terminal prompt, and daily-driver configuration.
+- [ ] A short ditch-windows case study would be worth writing: it won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai. It could live as a README in the repo or a LinkedIn write-up.
 
 ## Talks
 

@@ -215,7 +215,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=4d6efe70">
+<link rel="stylesheet" href="/assets/css/style.css?v=b2eaedcf">
 </head>
 <body>
 <div id="loader" aria-hidden="true">
@@ -450,7 +450,7 @@
     <div class="shell">
       <div class="section-head">
         <p class="cmd"><span class="path">cat</span> community.txt</p>
-        <h2 id="community-title">Experience and open-source contributions</h2>
+        <h2 id="community-title">Community and open-source contributions</h2>
         <p>Community work, pull requests, and events. Newest first.</p>
       </div>
       <ol class="timeline">
@@ -589,7 +589,7 @@
       </div>
       <div class="footer-copy">
         <h3>Made in Chennai, one file at a time.</h3>
-        <p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, generated from Markdown by a small Node script.</p>
+        <p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, kept in sync by a small Node script.</p>
         <div class="footer-links">
           <a href="#top">back to top</a>
           <a href="/cv.html">cv</a>
@@ -618,6 +618,10 @@
   (function(){
     var loader = document.getElementById('loader');
     if (!loader) return;
+    // greet once per session, never under reduced motion: repeat visits go straight to content
+    var seen = false;
+    try { seen = sessionStorage.getItem('greeted') === '1'; sessionStorage.setItem('greeted', '1'); } catch (e) {}
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { loader.remove(); return; }
     var textEl = document.getElementById('loader-text');
     var words = ['Hi!','Привет!','こんにちは!','नमस्ते!','வணக்கம்!','नमस्तः!'];
     var word = words[Math.floor(Math.random() * words.length)];
@@ -638,7 +642,6 @@
   })();
 </script>
 
-<script src="/assets/js/posts.js?v=4d6efe70" defer></script>
-<script src="/assets/js/script.js?v=4d6efe70" defer></script>
+<script src="/assets/js/script.js?v=b2eaedcf" defer></script>
 </body>
 </html>

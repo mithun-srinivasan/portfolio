@@ -27,7 +27,7 @@ function relExists(urlPath) {
 
 /* ---------- 1. scripts parse ---------- */
 
-for (const file of ["assets/js/script.js", "assets/js/posts.js"]) {
+for (const file of ["assets/js/script.js"]) {
   const source = read(path.join(ROOT, file));
   try {
     new vm.Script(source, { filename: file });
@@ -41,10 +41,6 @@ for (const file of ["assets/js/script.js", "assets/js/posts.js"]) {
 const pages = fs.readdirSync(ROOT)
   .filter((name) => name.endsWith(".html"))
   .map((name) => path.join(ROOT, name));
-const postsDir = path.join(ROOT, "posts");
-if (fs.existsSync(postsDir)) {
-  pages.push(...fs.readdirSync(postsDir).filter((name) => name.endsWith(".html")).map((name) => path.join(postsDir, name)));
-}
 
 const titles = new Map();
 
@@ -79,7 +75,7 @@ for (const file of pages) {
       fail(`${name}: JSON-LD does not parse (${error.message})`);
     }
   }
-  if (!blocks.length && !name.endsWith("posts/_template.html")) fail(`${name}: no JSON-LD block`);
+  if (!blocks.length) fail(`${name}: no JSON-LD block`);
 
   /* no leftover TODO markers in rendered pages */
   if (/\bTODO\b/.test(source)) fail(`${name}: contains a TODO marker`);
@@ -97,7 +93,11 @@ for (const file of pages) {
   for (const ref of refs) {
     if (/^javascript:/i.test(ref)) fail(`${name}: javascript: URL found: ${ref}`);
     if (!ref || /^(https?:|mailto:|tel:|data:|\/\/)/i.test(ref)) continue;
-    if (ref.startsWith("#")) continue;
+    if (ref.startsWith("#")) {
+      /* same-page anchors must land on a real id (skip-link targets, back-to-top, nav) */
+      if (ref.length > 1 && !seen.has(decodeURIComponent(ref.slice(1)))) fail(`${name}: in-page link "${ref}" has no matching id`);
+      continue;
+    }
     const candidates = ref.split(",").map((part) => part.trim().split(/\s+/)[0]).filter(Boolean);
     for (const candidate of candidates) {
       if (candidate.startsWith("#") || candidate.startsWith("mailto:")) continue;
@@ -106,10 +106,10 @@ for (const file of pages) {
   }
 
   /* disclosure stays on every page */
-  if (!name.endsWith("posts/_template.html") && !/built with AI assistance/i.test(source)) {
+  if (!/built with AI assistance/i.test(source)) {
     fail(`${name}: missing the AI-assistance disclosure`);
   }
-  if (!name.endsWith("posts/_template.html")) {
+  {
     const icons = ["/favicon.ico", "/assets/images/site-icon.svg", "/assets/icons/icon-192.png"];
     for (const icon of icons) {
       if (!source.includes(`href="${icon}"`)) fail(`${name}: missing favicon ${icon}`);
@@ -140,60 +140,18 @@ function checkXml(file, label) {
 }
 
 checkXml("sitemap.xml", "sitemap.xml");
-if (fs.existsSync(path.join(ROOT, "feed.xml"))) checkXml("feed.xml", "feed.xml");
 
-/* ---------- sitemap + feed contents ---------- */
+/* ---------- sitemap lists every public page ---------- */
 
 const sitemap = read(path.join(ROOT, "sitemap.xml"));
-const feed = fs.existsSync(path.join(ROOT, "feed.xml")) ? read(path.join(ROOT, "feed.xml")) : "";
-const sourceDir = path.join(ROOT, "content", "posts");
-const sources = fs.existsSync(sourceDir)
-  ? fs.readdirSync(sourceDir).filter((name) => name.endsWith(".md") && !name.startsWith("_"))
-  : [];
-
-for (const name of sources) {
-  const file = path.join(sourceDir, name);
-  const body = read(file);
-
-  /* duplicate frontmatter key check */
-  const fmMatch = /^---\r?\n([\s\S]*?)\r?\n---/.exec(body);
-  if (fmMatch) {
-    const keys = [];
-    for (const line of fmMatch[1].split(/\r?\n/)) {
-      const split = line.indexOf(":");
-      if (split < 0) continue;
-      const key = line.slice(0, split).trim();
-      if (keys.includes(key)) fail(`${name}: duplicated frontmatter key "${key}"`);
-      keys.push(key);
-    }
-  }
-
-  if (/^draft:\s*true\s*$/im.test(body)) continue;
-  const slug = (/^slug:\s*(.+)$/im.exec(body)?.[1] || name.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, "")).trim();
-  if (!sitemap.includes(`/posts/${slug}.html`)) fail(`sitemap.xml: missing /posts/${slug}.html`);
-  if (!feed.includes(`/posts/${slug}.html`)) fail(`feed.xml: missing /posts/${slug}.html`);
-  const postsJs = read(path.join(ROOT, "assets/js/posts.js"));
-  if (!postsJs.includes(`/posts/${slug}.html`)) fail(`assets/js/posts.js: missing /posts/${slug}.html`);
-  if (!fs.existsSync(path.join(postsDir, `${slug}.html`))) fail(`posts/${slug}.html: not built`);
-}
-
-/* duplicate slug check across all post sources */
-const slugs = new Map();
-for (const name of sources) {
-  const file = path.join(sourceDir, name);
-  const body = read(file);
-  const slug = (/^slug:\s*(.+)$/im.exec(body)?.[1] || name.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, "")).trim();
-  if (slugs.has(slug)) fail(`duplicate slug "${slug}" (${name} and ${slugs.get(slug)})`);
-  slugs.set(slug, name);
+for (const page of ["/", "/cv.html", "/talks.html"]) {
+  if (!sitemap.includes(`<loc>https://mithunsrinivasan.is-a.dev${page}</loc>`)) fail(`sitemap.xml: missing ${page}`);
 }
 
 /* ---------- generated output is up to date ---------- */
 
 function generatedFiles() {
-  const files = ["404.html", "blog.html", "feed.xml", "index.html", "sitemap.xml", "talks.html", "assets/js/posts.js"];
-  if (fs.existsSync(postsDir)) {
-    files.push(...fs.readdirSync(postsDir).filter((name) => name.endsWith(".html")).map((name) => `posts/${name}`));
-  }
+  const files = ["404.html", "cv.html", "index.html", "sitemap.xml", "talks.html"];
   return files.map((name) => path.join(ROOT, name)).filter((file) => fs.existsSync(file));
 }
 
@@ -222,4 +180,4 @@ if (failures.length) {
   failures.forEach((message) => console.error(`  ✗ ${message}`));
   process.exit(1);
 }
-console.log(`check: ${pages.length} page(s), ${sources.length} post source(s) — all clear`);
+console.log(`check: ${pages.length} page(s) — all clear`);
