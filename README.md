@@ -68,6 +68,16 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the dotted-glow effect reference.
 
+## Design
+
+Dark-first, red / white / black, JetBrains Mono everywhere, terminal cues throughout. v2 (Dec 2026) added:
+
+- **Project cards** with a terminal title bar; the first project is a full-width featured card.
+- **Section numbers** (`01`–`04`) drawn in outline by a CSS counter.
+- **Status pill** in the hero ("open to internships & collaborations").
+
+Where things live: colours are tokens at the top of `assets/css/style.css`, and that file opens with a map of its sections. `assets/js/script.js` opens with a map of its feature blocks. Each block works on its own and skips itself on pages that don't have its element.
+
 ## Mobile behaviour
 
 The layout is tuned for phones first, not downscaled from desktop.

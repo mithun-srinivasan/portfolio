@@ -1,6 +1,25 @@
 /* ==========================================================================
    mithun@portfolio — shared behaviour
    theme · scroll · copy · clock · hero typewriter · comet card · footer terminal
+
+   One IIFE, no globals, no dependencies. Every feature is a block marked
+   "---------- name ----------" and bails out early when its element is
+   missing, so the same file runs on index, cv, talks and 404. Blocks:
+     theme toggle ........ dark/light, saved to localStorage["theme"]
+     dotted glow ......... hero canvas; static under reduced motion
+     scroll progress ..... red bar under the header (--scroll)
+     header height ....... keeps --header-h in sync for anchor jumps
+     mobile nav .......... adds .nav-more when links overflow
+     active section nav .. sets aria-current while scrolling
+     clipboard ........... contact "Copy" button + toast
+     clock ............... IST time in the footer
+     hero typewriter ..... cycles the [data-typed] phrases
+     comet card .......... portrait tilt + glare on fine pointers
+     talks rendering ..... builds talks.html from window.TALKS
+     toast / back to top / project filter / spotlight / text scramble
+     command palette ..... Ctrl/Cmd+K or "/", native <dialog>
+     footer terminal ..... CMD_TABLE drives commands, help and Tab completion
+   Safety: terminal output is escaped with esc() before linkify().
    ========================================================================== */
 (() => {
   "use strict";
@@ -804,7 +823,7 @@
       termOut.scrollTop = termOut.scrollHeight;
     }
 
-    const LINKS = /(https?:\/\/[^\s<]+|\b(?:github\.com|linkedin\.com|x\.com|instagram\.com|mastodon\.social|itsmithun06\.notion\.site|cal\.com)\/[^\s<]*)/g;
+    const LINKS = /(https?:\/\/[^\s<]+|\b(?:github\.com|linkedin\.com|x\.com|instagram\.com|mastodon\.social|fossunited\.org|itsmithun06\.notion\.site|cal\.com)\/[^\s<]*)/g;
     function linkify(html) {
       return html.replace(LINKS, (url) => {
         const href = /^https?:/.test(url) ? url : `https://${url}`;
@@ -843,7 +862,7 @@
         "dark-first, dot-grid, red / white / black, terminal in the footer."
       ],
       "about.txt": [
-        "Sophomore CSE Undergraduate - MSEC | BS Data Science & Applications (Foundational Level) - IITM | FOSS/Linux Enthusiast | Student Developer",
+        "Sophomore CSE Undergraduate · MSEC | BS Data Science & Applications (Foundational Level) · IITM | FOSS/Linux Enthusiast | Student Developer",
         "currently: Technical Consultant at Upfinity; FOSS United Chennai.",
         "aiming at building open-source tools in public."
       ],
@@ -872,7 +891,7 @@
 
     const CMD_TABLE = [
       { name: "help", alias: "?", help: "this page", run: () => help() },
-      { name: "whoami", help: "one-line identity", run: () => text("Sophomore CSE Undergraduate - MSEC | BS Data Science & Applications (Foundational Level) - IITM | FOSS/Linux Enthusiast | Student Developer", "term-line term-ok") },
+      { name: "whoami", help: "one-line identity", run: () => text("Sophomore CSE Undergraduate · MSEC | BS Data Science & Applications (Foundational Level) · IITM | FOSS/Linux Enthusiast | Student Developer", "term-line term-ok") },
       { name: "about", help: "the short bio", run: () => files["about.txt"].forEach((line) => text(line)) },
       { name: "projects", help: "things I have shipped", run: () => { files["projects.txt"].forEach((line) => text(line)); text("run: talks / cv / contact", "term-line term-dim"); } },
       { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  projects.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
@@ -901,7 +920,7 @@
         ].forEach((line) => text(line)); } },
       { name: "email", help: "copy my email address", run: () => { copyText(EMAIL).then((ok) => { text(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`, ok ? "term-line term-ok" : "term-line term-out-text"); }); } },
       { name: "contact", help: "email, location, booking", run: () => files["contact.txt"].forEach((line) => text(line)) },
-      { name: "socials", help: "where else to find me", run: () => { text("github     github.com/mithun-srinivasan"); text("linkedin   linkedin.com/in/mithun-srinivasan-msec"); text("x          x.com/simply_mithun"); text("instagram  instagram.com/its_mithunsrinivasan"); text("mastodon   mastodon.social/@mithunsrinivasan"); text("notion     itsmithun06.notion.site"); } },
+      { name: "socials", help: "where else to find me", run: () => { text("github     github.com/mithun-srinivasan"); text("linkedin   linkedin.com/in/mithun-srinivasan-msec"); text("fossunited fossunited.org/u/mithun_srinivasan"); text("x          x.com/simply_mithun"); text("instagram  instagram.com/its_mithunsrinivasan"); text("mastodon   mastodon.social/@mithunsrinivasan"); text("notion     itsmithun06.notion.site"); } },
       { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun@portfolio", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
       { name: "date", help: "current time in IST", run: () => text(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" }).format(new Date()) + " IST") },
       { name: "history", help: "commands from this session", run: () => { if (!history.length) text("no commands yet", "term-line term-dim"); else history.forEach((item, index) => text(`${String(index + 1).padStart(3, " ")}  ${item}`)); } },

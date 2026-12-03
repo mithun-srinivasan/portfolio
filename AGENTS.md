@@ -61,6 +61,20 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 - Project covers use their own marks from `assets/logos/`; keep them inside the red / white / black palette. Marks on `.cover-ditch` and `.cover-spank` sit on black, so draw them in white/red rather than black.
 - ricing/terminal cues are intentional: window dots, `~/` paths, lowercase commands, bordered squares, hard shadows. Keep them restrained; do not turn the site into a Hyprland mockup.
 
+## Design v2 (Dec 2026)
+
+The owner approved a visual refresh. These replace the old "flat list" look and are now part of the design:
+
+- **Work cards.** `.work-list` is a 2-column card grid (1 column below 900px). Each `.project` is a bordered panel with a terminal title bar drawn by `.project::before` (`● ● ● ~/projects/NN`, numbered by the `project` CSS counter). The first project is the featured card: it spans both columns and its bar says `featured`. Put the strongest project first in `index.html`. Cards lift with the hard red shadow on hover; `@media (hover:none)` cancels that.
+- **Section numbers.** Each `.section` increments the `sec` counter and `.section-head::after` draws a large outlined index (`01`, `02`, …) top-right, behind the text. Adding or reordering sections renumbers automatically.
+- **Status pill.** `.hero-status` above the kicker states availability, with a pulsing red dot (static under reduced motion). Keep it true; delete it when not looking.
+- Print hides all three.
+- **Hover colours.** No control may turn into a white block on hover, and hover text must stay at 3:1 contrast or better in both themes.
+  - `.btn` hovers to `--blood` with white text.
+  - In the dark contact band (which is itself blood red), `.contact .btn` and `.copy-btn` hover to black instead.
+  - The header is black in both themes, so its hovers use the fixed bright red `#e23b49`, never `--red-text`; in light mode `--red-text` is dark red and disappears on black.
+  - After changing any hover style, hover every link and button on all four pages in both themes and check them.
+
 ## Theme and terminal gotchas
 
 - An inline script in each `<head>` sets `data-theme` before paint. Do not remove it or move it below the stylesheet; it prevents a light flash.
