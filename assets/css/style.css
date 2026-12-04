@@ -399,7 +399,7 @@ main{counter-reset:sec}
 .coding-head h3{font-size:.9rem;line-height:1.4;font-weight:700}
 .coding-head a{font-size:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .profiles{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;padding-top:.8rem}
-.profile{display:inline-flex;align-items:baseline;gap:.45rem;padding:.25rem 0;text-decoration:none}
+.profile{display:inline-flex;align-items:baseline;gap:.45rem;padding:.5rem 0;text-decoration:none}
 .profile b{font-size:.8rem;font-weight:700}
 .profile span{font-size:.8rem;line-height:1.5;color:var(--muted);word-break:break-word}
 .profile:hover b,.profile:focus-within b{color:var(--red-text)}
@@ -711,9 +711,7 @@ pre code{white-space:pre}
   /* comfortable tap targets */
   .chip{min-height:36px;padding:.45rem .8rem}
   .project-links a{display:inline-block;padding-block:.4rem}
-  .social{padding-block:.8rem}
-  .profile{padding-block:.45rem}
-  .footer-links a{display:inline-block;padding-block:.35rem}
+  .social{padding-block:.8rem}  .footer-links a{display:inline-block;padding-block:.35rem}
   .footer-bottom{flex-direction:column;gap:.2rem}
 }
 @media (max-width:400px){
