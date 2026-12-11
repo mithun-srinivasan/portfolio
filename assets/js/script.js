@@ -49,8 +49,16 @@
     }
   }
 
+  /* Instant swap: pause CSS transitions for two frames so the whole page
+     flips at once instead of fading colours element by element. */
+  let themeSwapFrame = 0;
   function applyTheme(next, persist = true) {
+    root.classList.add("theme-swap");
     root.dataset.theme = next;
+    cancelAnimationFrame(themeSwapFrame);
+    themeSwapFrame = requestAnimationFrame(() => {
+      themeSwapFrame = requestAnimationFrame(() => root.classList.remove("theme-swap"));
+    });
     if (persist) {
       try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked */ }
     }
@@ -223,27 +231,8 @@
       reduceMotion.addEventListener?.("change", start);
     }
   }
-  themeToggle?.addEventListener("click", (event) => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    const apply = () => applyTheme(next);
-
-    if (document.startViewTransition && !reduceMotion.matches) {
-      const transition = document.startViewTransition(apply);
-      transition.ready.then(() => {
-        const cx = event.clientX || window.innerWidth - 48;
-        const cy = event.clientY || 48;
-        const radius = Math.hypot(
-          Math.max(cx, window.innerWidth - cx),
-          Math.max(cy, window.innerHeight - cy)
-        );
-        root.animate(
-          { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${radius}px at ${cx}px ${cy}px)`] },
-          { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      }).catch(() => {});
-    } else {
-      apply();
-    }
+  themeToggle?.addEventListener("click", () => {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
   });
 
   /* ---------- scroll progress ---------- */
@@ -378,7 +367,7 @@
   const typedEl = document.querySelector("[data-typed]");
   if (typedEl) {
     const phrases = [
-      "Sophomore CSE Undergraduate - MSEC",
+      "Sophomore CSE Undergraduate · MSEC",
       "data science at IIT Madras",
       "FOSS/Linux enthusiast",
       "student developer in Chennai"
@@ -902,7 +891,7 @@
       { name: "cv", help: "open the cv", run: () => { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } },
       { name: "theme", help: "toggle or set the theme", run: (arg) => { const wanted = arg.toLowerCase(); if (wanted && !isTheme(wanted)) { text("usage: theme [dark|light]", "term-line term-dim"); return; } const next = wanted || (currentTheme() === "dark" ? "light" : "dark"); applyTheme(next); text(`theme → ${next}`); } },
       { name: "open", help: "open a project (try: open ditch)", run: (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
-      { name: "skills", help: "languages and tools", run: () => { text("languages  C, C++, Python, Java, Go, TypeScript, MATLAB"); text("tools      Git, GitHub, Linux, Notion"); text("publication “Open Source Is All You Need: Empowering Innovation Through Free and Open Source Software”"); text("speaks     Tamil, English, Hindi, Japanese, Sanskrit"); } },
+      { name: "skills", help: "languages and tools", run: () => { text("languages  C, C++, Python, Java, Go, TypeScript, MATLAB"); text("tools      Git, GitHub, Linux, Next.js, React, SQLite, Vercel"); text("publication “Open Source Is All You Need: Empowering Innovation Through Free and Open Source Software”"); text("speaks     Tamil, English, Hindi, Japanese, Sanskrit"); } },
       { name: "experience", help: "the short log", run: () => { [
           "where I work:",
           "jul 2026-now    Technical Consultant, Upfinity",
@@ -911,10 +900,9 @@
           "",
           "community (newest first):",
           "oct 2026        Volunteer, GDG Chennai DevFest 2026",
-          "aug 2026-now    Community volunteer, fromDevtoOps",
+          "aug-dec 2026    Community volunteer, fromDevtoOps",
           "jul 2026-now    Contributor, FOSS United Chennai",
           "jul 2026-now    Contributor + volunteer, Sapiens Campus",
-          "may-aug 2026    GSSoC contributor",
           "jan-may 2026    Campus Mantri, GeeksforGeeks",
           "sep 2025-now    Member, Sundarbans House, IITM BS",
         ].forEach((line) => text(line)); } },

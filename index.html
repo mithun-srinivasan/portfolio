@@ -222,7 +222,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=ece83bad">
+<link rel="stylesheet" href="/assets/css/style.css?v=1919724e">
 </head>
 <body>
 <div id="loader" aria-hidden="true">
@@ -516,7 +516,7 @@
         </div>
         <div class="skill">
           <dt>tools</dt>
-          <dd>Git, GitHub, Linux, Notion</dd>
+          <dd>Git, GitHub, Linux, Next.js, React, SQLite, Vercel</dd>
         </div>
         <div class="skill">
           <dt>certs</dt>
@@ -639,22 +639,30 @@
     var words = ['Hi!','Привет!','こんにちは!','नमस्ते!','வணக்கம்!','नमस्तः!'];
     var word = words[Math.floor(Math.random() * words.length)];
     var j = 0;
+    var closed = false;
+    function close(){
+      if (closed) return;
+      closed = true;
+      loader.classList.add('done');
+      setTimeout(function(){ loader.remove(); }, 300);
+    }
+    // any click, tap or key skips the greeting
+    loader.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close, { once: true });
     function type(){
+      if (closed) return;
       textEl.textContent = word.substring(0, j);
       if (j < word.length){
         j++;
-        setTimeout(type, 90);
+        setTimeout(type, 55);
       } else {
-        setTimeout(function(){
-          loader.classList.add('done');
-          setTimeout(function(){ loader.remove(); }, 700);
-        }, 900);
+        setTimeout(close, 450);
       }
     }
-    setTimeout(type, 200);
+    setTimeout(type, 80);
   })();
 </script>
 
-<script src="/assets/js/script.js?v=ece83bad" defer></script>
+<script src="/assets/js/script.js?v=1919724e" defer></script>
 </body>
 </html>

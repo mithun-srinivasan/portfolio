@@ -101,51 +101,74 @@
 }
 </script>
 <style>
-  /* cv page: two-column resume, red / white / black */
-  .cv-card{margin-bottom:clamp(2rem,5vw,3rem)}
-  .cv-name{font-size:clamp(1.9rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 .2rem;letter-spacing:-.02em}
-  .cv-name span{display:inline}
-  .cv-name .dot{color:var(--red-text)}
-  .cv-contact{font-size:.85rem;color:var(--muted);margin:0;line-height:1.6}
-  .cv-contact a{color:inherit;text-decoration:underline}
-  .cv-contact a:hover{color:var(--red-text)}
-  .cv-sep{color:var(--muted);margin:0 .3rem}
-  .cv-grid{display:grid;grid-template-columns:minmax(0,0.36fr) minmax(0,0.64fr);gap:clamp(2rem,6vw,4.5rem);align-items:start}
+  /* cv page: printable resume sheet, red / white / black */
+  .cv-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .cv-actions .back-link{margin-top:0;min-height:46px;display:inline-flex;align-items:center;padding-inline:1rem}
+  .cv-paper{--ink:#0a0a0a;--soft:#3d3d3d;--rule:#d9d9d9;--accent:#78080f;background:#fff;color:var(--ink);max-width:900px;margin:0 auto;padding:clamp(1.4rem,4.5vw,3.2rem);border:1px solid #000;box-shadow:8px 8px 0 var(--blood,#78080f)}
+  .cv-paper a{color:var(--ink);text-decoration:underline;text-decoration-color:#b5b5b5;text-underline-offset:2px}
+  .cv-paper a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+  .cv-card{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.4rem}
+  .cv-name{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+  .cv-name .dot{color:var(--accent)}
+  .cv-role{margin:.35rem 0 .6rem;font-size:.92rem;font-weight:600;color:var(--accent)}
+  .cv-contact{font-size:.8rem;color:var(--soft);margin:0;line-height:1.7}
+  .cv-sep{color:#9a9a9a;margin:0 .35rem}
+  .cv-summary{font-size:.86rem;line-height:1.6;color:var(--soft);margin:0 0 1.4rem}
+  .cv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.2rem;align-items:start}
   .cv-col{min-width:0}
-  .cv-block{margin-bottom:clamp(1.7rem,4vw,2.5rem)}
+  .cv-block{margin-bottom:1.35rem}
   .cv-block:last-child{margin-bottom:0}
-  .cv-block h2{font-size:clamp(1.05rem,1.7vw,1.25rem);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .85rem;color:var(--red-text);border-bottom:1px solid var(--line);padding-bottom:.4rem;width:100%}
-  .cv-head{margin:0 0 .2rem;font-size:clamp(.95rem,1.5vw,1.05rem);line-height:1.3;display:inline-flex;align-items:baseline;gap:.3rem;flex-wrap:wrap;font-weight:700}
-  .cv-head span{font-weight:400;color:var(--muted)}
-  .cv-head a{color:inherit}
-  .cv-head a:hover{color:var(--red-text)}
-  .cv-descript{margin:0 0 .35rem;font-size:.85rem;color:var(--muted);line-height:1.55}
-  .cv-loc{margin:0 0 .65rem;font-size:.8rem;color:var(--muted);white-space:normal;line-height:1.4}
-  .cv-item{margin-bottom:.85rem}
+  .cv-block h2{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+  .cv-item{margin-bottom:.85rem;break-inside:avoid}
   .cv-item:last-child{margin-bottom:0}
-  .cv-link{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;margin:.25rem 0 0}
-  .cv-link a{color:inherit;text-decoration:underline}
-  .cv-link a:hover{color:var(--red-text)}
+  .cv-head{margin:0;font-size:.9rem;font-weight:700;line-height:1.35}
+  .cv-head span{font-weight:400;color:var(--soft)}
+  .cv-loc{margin:.1rem 0 .3rem;font-size:.74rem;color:#6b6b6b}
+  .cv-descript{margin:0;font-size:.8rem;color:var(--soft);line-height:1.55}
+  .cv-link{margin:.2rem 0 0;font-size:.76rem}
   .cv-list{margin:0;padding:0;list-style:none}
-  .cv-list li{margin:0 0 .5rem}
-  .cv-list li:last-child{margin-bottom:0}
-  .cv-tab{width:100%;border-collapse:collapse;margin:.3rem 0 0}
-  .cv-tab tr{border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
-  .cv-tab td{padding:.3rem 0;font-size:.88rem;vertical-align:baseline}
-  .cv-tab td:first-child{color:var(--muted);width:34%}
-  @media print{
-    .site-header,.footer,.to-top,.palette,.back-link{display:none !important}
-    .cv-card,.cv-grid{margin-top:0;margin-bottom:0}
-    body{background:#fff;color:#000}
-    a{text-decoration:none;color:#000}
-    .cv-contact a,.cv-head a,.cv-link a{color:#000;text-decoration:underline}
+  .cv-list li{margin:0 0 .45rem;font-size:.78rem;line-height:1.45;color:var(--soft);padding-left:.8rem;position:relative}
+  .cv-list li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--accent)}
+  .cv-tab{width:100%;border-collapse:collapse}
+  .cv-tab td{padding:.2rem 0;font-size:.78rem;vertical-align:baseline;border-bottom:1px solid #eee}
+  .cv-tab td:first-child{font-weight:700;width:42%}
+  .cv-tab td:last-child{color:var(--soft)}
+  @media (max-width:760px){
+    .cv-grid{grid-template-columns:1fr;gap:1.4rem}
+    .cv-paper{box-shadow:5px 5px 0 var(--blood,#78080f)}
   }
-  @media (max-width:620px){
-    .cv-grid{grid-template-columns:1fr;gap:1.6rem}
-    .cv-loc{white-space:normal}
+  @media print{
+    @page{size:A4;margin:0}
+    .site-header,.footer,.to-top,.palette,.page-head,.skip-link,.palette-trigger{display:none !important}
+    html,body{background:#fff !important;color:#000}
+    body{background-image:none !important}
+    main,.cv,.shell{padding:0 !important;margin:0 !important;max-width:none !important}
+    .cv-paper{border:0;box-shadow:none;padding:8mm 10mm;max-width:none;box-sizing:border-box;zoom:.86}
+    .cv-paper a{text-decoration:none}
+    .cv-grid{gap:1.4rem}
+    .cv-block h2,.cv-head{break-after:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    :root,:root[data-theme],html,body{background:#fff !important;background-color:#fff !important;color-scheme:light}
+    main a[href]::after,.cv-paper a::after{content:none !important}
+    body{font-size:9pt}
+    .cv-grid{display:grid !important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) !important;gap:1.1rem !important}
+    .cv-card{padding-bottom:.5rem;margin-bottom:.6rem}
+    .cv-name{font-size:20pt}
+    .cv-role{margin:.15rem 0 .25rem;font-size:9.5pt}
+    .cv-contact{font-size:8pt;line-height:1.5}
+    .cv-summary{font-size:8pt;line-height:1.4;margin-bottom:.55rem}
+    .cv-block{margin-bottom:.55rem}
+    .cv-block h2{font-size:8pt;margin-bottom:.4rem;padding-bottom:.15rem}
+    .cv-item{margin-bottom:.38rem}
+    .cv-head{font-size:8.8pt}
+    .cv-loc{font-size:7.4pt;margin:0 0 .1rem}
+    .cv-descript{font-size:7.6pt;line-height:1.32}
+    .cv-link{font-size:7.6pt;margin-top:.05rem}
+    .cv-list li{font-size:7.4pt;margin-bottom:.18rem;line-height:1.3}
+    .cv-tab td{font-size:7.6pt;padding:.05rem 0}
   }
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=ece83bad">
+<link rel="stylesheet" href="/assets/css/style.css?v=1919724e">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -177,108 +200,28 @@
     <div class="shell">
       <p class="cmd"><span class="path">cat</span> cv.html</p>
       <h1 id="cv-title">Curriculum Vitae<span class="dot">.</span></h1>
-      <a class="back-link" href="/">back</a>
+      <div class="cv-actions">
+        <button class="btn" type="button" id="cv-print">download pdf</button>
+        <a class="back-link" href="/">back</a>
+      </div>
     </div>
   </header>
 
   <article class="cv" id="cv" aria-labelledby="cv-title">
     <div class="shell">
+     <div class="cv-paper">
       <div class="cv-card">
-        <div class="cv-name">Mithun<span> Srinivasan<span class="dot">.</span></span></div>
+        <div class="cv-name">Mithun Srinivasan<span class="dot">.</span></div>
+        <p class="cv-role">CSE Undergraduate · Technical Consultant · Open-Source Contributor</p>
         <p class="cv-contact">
-          <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">LinkedIn</a>
-          <span class="cv-sep">|</span>
-          <a href="https://mithunsrinivasan.is-a.dev/">Portfolio</a>
-          <span class="cv-sep">|</span>
-          <a href="https://github.com/mithun-srinivasan">GitHub</a><br>
-          <a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a>
-          <span class="cv-sep">|</span>
-          +91 9342099436
+          Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="cv-sep">|</span>+91 9342099436<br>
+          <a href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a><span class="cv-sep">|</span><a href="https://github.com/mithun-srinivasan">github.com/mithun-srinivasan</a><span class="cv-sep">|</span><a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">linkedin.com/in/mithun-srinivasan-msec</a>
         </p>
       </div>
+      <p class="cv-summary">Second-year Computer Science undergraduate at MSEC, also studying Data Science at IIT Madras. I build open-source tools in Go, TypeScript and Python, consult on client delivery at Upfinity, and contribute to Chennai's FOSS community. Hackathon winner (Hacktoberfest Hack Day Chennai 2026).</p>
 
       <div class="cv-grid">
-        <div class="cv-col cv-col-left">
-          <div class="cv-block">
-            <h2>Education</h2>
-            <div class="cv-item">
-              <p class="cv-head">Meenakshi Sundararajan Engineering College</p>
-              <p class="cv-descript">BE in Computer Science and Engineering</p>
-              <p class="cv-loc">Jul 2025 – 2029 | Chennai, India · CGPA: 8.00</p>
-            </div>
-            <div class="cv-item">
-              <p class="cv-head">Indian Institute of Technology Madras</p>
-              <p class="cv-descript">BS in Data Science and Applications (Foundation Level)</p>
-              <p class="cv-loc">May 2025 – Present | Online · CGPA: 6.67</p>
-            </div>
-            <div class="cv-item">
-              <p class="cv-head">The Holy Cross Matriculation Hr Sec School</p>
-              <p class="cv-descript">Class 12</p>
-              <p class="cv-loc">Apr 2025 | Chennai, India</p>
-            </div>
-          </div>
-
-          <div class="cv-block">
-            <h2>Skills</h2>
-            <div class="cv-item">
-              <p class="cv-head">Languages</p>
-              <p class="cv-descript">C · C++ · Python · Go · TypeScript · Java · MATLAB</p>
-            </div>
-            <div class="cv-item">
-              <p class="cv-head">Tools &amp; Platforms</p>
-              <p class="cv-descript">Git · GitHub · Linux · Next.js · React · SQLite · Vercel</p>
-            </div>
-            <div class="cv-item">
-              <p class="cv-head">Practices</p>
-              <p class="cv-descript">Open-source workflows · CI/CD · QA &amp; debugging · AI-assisted programming</p>
-            </div>
-          </div>
-
-          <div class="cv-block">
-            <h2>Certifications</h2>
-            <ul class="cv-list">
-              <li>The Linux Foundation — <a href="https://www.credly.com/badges/4612331f-2588-41b2-ad66-3cf0797a696b">LFD102: A Beginner's Guide to Open Source Software Development</a> (2026)</li>
-              <li>The Linux Foundation — <a href="https://www.credly.com/badges/707c74e9-abed-4d40-8f2e-8e386361adb4">LFD141: IT Specification Basics for New Developers</a> (2026)</li>
-              <li>Anthropic — <a href="https://academy.claude.com/verify/08d9144c69ce9da985a4f4462cd6dfd9">Claude Code 101</a>, <a href="https://academy.claude.com/verify/42851d5a34fd0150145120c679507806">Claude Platform 101</a>, <a href="https://academy.claude.com/verify/7500468ab59dddb279109c16edf4a83e">Claude 101</a> (2026)</li>
-              <li>Anthropic — <a href="https://academy.claude.com/verify/62409af7e6b7ee8ad286d08701736811">AI Fluency for Builders</a>, <a href="https://academy.claude.com/verify/1e8a8f563ad08a2b8d94bcac66ba8ac6">AI Fluency for Students</a> (2026)</li>
-              <li>OpenAI — <a href="https://academy.openai.com/public/certificate/gnr0f72dcj">Agents and Workflows</a>, <a href="https://academy.openai.com/public/certificate/g4az33ljpq">Applied AI Foundations</a>, <a href="https://academy.openai.com/public/certificate/2u2i63vg8h">AI Foundations</a> (2026)</li>
-              <li>NPTEL, IIT Madras — Joy of Computing Using Python (Elite, 82%)</li>
-              <li>MathWorks — MATLAB Onramp</li>
-              <li>CodeGalatta — Algorithm Apprentice, Code Cadet</li>
-              <li>Forage — Goldman Sachs Controllers, Wells Fargo Personal Banker job simulations</li>
-              <li>Notion — Notion Essentials Badge</li>
-            </ul>
-          </div>
-
-          <div class="cv-block">
-            <h2>Languages</h2>
-            <table class="cv-tab">
-              <tr><td>Tamil</td><td>Native</td></tr>
-              <tr><td>English</td><td>Professional Working</td></tr>
-              <tr><td>Hindi</td><td>Elementary</td></tr>
-              <tr><td>Japanese</td><td>Elementary</td></tr>
-              <tr><td>Sanskrit</td><td>Elementary</td></tr>
-            </table>
-          </div>
-
-          <div class="cv-block">
-            <h2>Links</h2>
-            <div class="cv-link">
-              <span>Portfolio://</span>
-              <a href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a>
-            </div>
-            <div class="cv-link">
-              <span>GitHub://</span>
-              <a href="https://github.com/mithun-srinivasan">mithun-srinivasan</a>
-            </div>
-            <div class="cv-link">
-              <span>LinkedIn://</span>
-              <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">mithun-srinivasan-msec</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="cv-col cv-col-right">
+        <div class="cv-col cv-col-main">
           <div class="cv-block">
             <h2>Experience</h2>
             <div class="cv-item">
@@ -352,7 +295,73 @@
             <div class="cv-link"><a href="https://drive.google.com/file/d/1F05mqStu5TnRDtQIqnCzZY8Z8RmWlKHo/view?usp=sharing">Paper Link</a></div>
           </div>
         </div>
+
+        <div class="cv-col cv-col-side">
+          <div class="cv-block">
+            <h2>Education</h2>
+            <div class="cv-item">
+              <p class="cv-head">Meenakshi Sundararajan Engineering College</p>
+              <p class="cv-descript">BE in Computer Science and Engineering</p>
+              <p class="cv-loc">Jul 2025 – 2029 | Chennai, India · CGPA: 8.00</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Indian Institute of Technology Madras</p>
+              <p class="cv-descript">BS in Data Science and Applications (Foundation Level)</p>
+              <p class="cv-loc">May 2025 – Present | Online · CGPA: 6.67</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">The Holy Cross Matriculation Hr Sec School</p>
+              <p class="cv-descript">Class 12</p>
+              <p class="cv-loc">Apr 2025 | Chennai, India</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Skills</h2>
+            <div class="cv-item">
+              <p class="cv-head">Languages</p>
+              <p class="cv-descript">C · C++ · Python · Go · TypeScript · Java · MATLAB</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Tools &amp; Platforms</p>
+              <p class="cv-descript">Git · GitHub · Linux · Next.js · React · SQLite · Vercel</p>
+            </div>
+            <div class="cv-item">
+              <p class="cv-head">Practices</p>
+              <p class="cv-descript">Open-source workflows · CI/CD · QA &amp; debugging · AI-assisted programming</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2>Certifications</h2>
+            <ul class="cv-list">
+              <li>The Linux Foundation — <a href="https://www.credly.com/badges/4612331f-2588-41b2-ad66-3cf0797a696b">LFD102: A Beginner's Guide to Open Source Software Development</a> (2026)</li>
+              <li>The Linux Foundation — <a href="https://www.credly.com/badges/707c74e9-abed-4d40-8f2e-8e386361adb4">LFD141: IT Specification Basics for New Developers</a> (2026)</li>
+              <li>Anthropic — <a href="https://academy.claude.com/verify/08d9144c69ce9da985a4f4462cd6dfd9">Claude Code 101</a>, <a href="https://academy.claude.com/verify/42851d5a34fd0150145120c679507806">Claude Platform 101</a>, <a href="https://academy.claude.com/verify/7500468ab59dddb279109c16edf4a83e">Claude 101</a> (2026)</li>
+              <li>Anthropic — <a href="https://academy.claude.com/verify/62409af7e6b7ee8ad286d08701736811">AI Fluency for Builders</a>, <a href="https://academy.claude.com/verify/1e8a8f563ad08a2b8d94bcac66ba8ac6">AI Fluency for Students</a> (2026)</li>
+              <li>OpenAI — <a href="https://academy.openai.com/public/certificate/gnr0f72dcj">Agents and Workflows</a>, <a href="https://academy.openai.com/public/certificate/g4az33ljpq">Applied AI Foundations</a>, <a href="https://academy.openai.com/public/certificate/2u2i63vg8h">AI Foundations</a> (2026)</li>
+              <li>NPTEL, IIT Madras — Joy of Computing Using Python (Elite, 82%)</li>
+              <li>MathWorks — MATLAB Onramp</li>
+              <li>CodeGalatta — Algorithm Apprentice, Code Cadet</li>
+              <li>Forage — Goldman Sachs Controllers, Wells Fargo Personal Banker job simulations</li>
+              <li>Notion — Notion Essentials Badge</li>
+            </ul>
+          </div>
+
+          <div class="cv-block">
+            <h2>Languages</h2>
+            <table class="cv-tab">
+              <tr><td>Tamil</td><td>Native</td></tr>
+              <tr><td>English</td><td>Professional Working</td></tr>
+              <tr><td>Hindi</td><td>Elementary</td></tr>
+              <tr><td>Japanese</td><td>Elementary</td></tr>
+              <tr><td>Sanskrit</td><td>Elementary</td></tr>
+            </table>
+          </div>
+
+        </div>
       </div>
+     </div>
     </div>
   </article>
 </main>
@@ -404,6 +413,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/script.js?v=ece83bad" defer></script>
+<script>document.getElementById("cv-print").addEventListener("click",()=>window.print());</script>
+<script src="/assets/js/script.js?v=1919724e" defer></script>
 </body>
 </html>
