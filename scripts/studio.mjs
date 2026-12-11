@@ -255,7 +255,8 @@ async function api(req, res, url) {
 
       const porcelain = await status();
       const lines = porcelain.output.split(/\r?\n/).filter((line) => line.trim());
-      const files = lines.map((line) => line.slice(3).trim());
+      /* run() trims the output, so the first line may have lost its leading space: parse by pattern, not slice(3) */
+      const files = lines.map((line) => line.trim().replace(/^\S+\s+/, "").replace(/^.* -> /, ""));
       const unrelated = files.filter((file) => !/^(content|assets)\/|^(talks|index|cv|404)\.html$|^sitemap\.xml$/.test(file));
       if (unrelated.length && !body.force) {
         throw new HttpError(409, "this working tree has unrelated changes", { unrelated, files });
