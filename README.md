@@ -7,7 +7,7 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 ## Pages
 
 - `index.html` — home: hero, selected work, experience ("Where I work" + education), community (open-source contributions), skills, and contact.
-- `cv.html` — printable CV.
+- `cv.html` — the job-application CV: a white resume sheet with a "download pdf" button that prints to one A4 page, with linked certificate credentials.
 - `talks.html` — talk index, rendered from `content/talks.json`.
 - `404.html` — static not-found page (`noindex`).
 - `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata.
@@ -84,7 +84,7 @@ The layout is tuned for phones first, not downscaled from desktop.
 
 - **Compact header.** Below 620px the header is a single 58px row instead of wrapping to two rows. The nav turns into a horizontally scrollable strip with its scrollbar hidden; a red `›` with a gradient fade appears on the right edge while more links sit off-screen, and disappears once you scroll to the end.
 - **Anchor offsets stay correct.** `assets/js/script.js` writes the live header height to the `--header-h` custom property through a `ResizeObserver`, so `scroll-padding-top` and `.section[id]` scroll margins can never drift as the header changes.
-- **Touch targets.** Nav links, the theme toggle, and the brand mark are 44px; chips are 36px; inline links get extra vertical padding.
+- **Touch targets.** Nav links, the theme toggle, the brand mark, social and coding-profile rows, and the copy button are 44px; chips are 36px; inline links get extra vertical padding.
 - **No sticky hover.** Everything that lifts or glows on `:hover` is reset inside `@media (hover:none)`, so tapped cards and buttons do not stay in their hover state.
 - **Safe areas.** `env(safe-area-inset-*)` is applied to the header top, footer bottom, and back-to-top button for notched devices.
 - **No zoom-on-focus.** The terminal input is forced to 16px on small screens so iOS does not zoom the page when it is focused.
@@ -104,11 +104,14 @@ Open <http://127.0.0.1:4173/>. A local server is required — the shared stylesh
 - **Talks:** edit `content/talks.json` (each entry: `title`, `date` as `YYYY-MM` or `YYYY-MM-DD`, `event`, `location`, `url`, optional `linkLabel`, `draft`). Then run `node scripts/build.mjs` to regenerate `talks.html`.
 - **New talk shortcut:** `node scripts/new.mjs talk "A title"` adds a draft entry to `content/talks.json` and prints the next commands.
 - **Studio (local editor):** `node scripts/studio.mjs` starts a token-protected editor on `http://127.0.0.1:4321` for editing talks and publishing with one button.
+- **CV:** edit `cv.html` by hand; then print it ("download pdf", or headless Chrome `--print-to-pdf`) and check it is still one A4 page.
 - **Canonical URLs:** page metadata, JSON-LD, `sitemap.xml`, and `robots.txt` use `https://mithunsrinivasan.is-a.dev`.
 - **Styles:** shared tokens and component styles live in `assets/css/style.css`.
 - **Behaviour:** theme, navigation, typewriter, portrait card, talk rendering, pointer effects, and terminal live in `assets/js/script.js`. There is no network or GitHub API call at runtime.
 - **Interactions:** Ctrl/Cmd+K opens the native command palette; work filters use a keyboard-operable radio group; the tools marquee, heading scramble, red project spotlight, toast, and back-to-top remain dependency-free (scroll reveal was removed per the design-taste skill).
-- **Background:** a fixed body layer holds the 22px dot grid and 88px mesh. The hero also draws a masked dotted glow; a few red dots pulse independently, it does not respond to pointer movement, and it becomes static for reduced motion.
+- **Theme switch:** the toggle flips colours in a single frame (transitions are paused for two frames by a `.theme-swap` class), so switching is instant.
+- **Greeting:** the home-page greeting shows once per session for about a second; any click or key skips it.
+- **Background:** a fixed body layer holds the 22px dot grid and 88px mesh. The hero also draws a masked dotted glow behind the portrait (low and faint on mobile, never behind the intro text); a few red dots pulse independently, it does not respond to pointer movement, and it becomes static for reduced motion.
 - **Terminal:** `help` lists every command, including `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, and shell extras like `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, and Ctrl+C clears the current input.
 - **Brand mark and icons:** `assets/images/site-icon.svg` is the header mark and the source of truth for `favicon.ico`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, and `assets/icons/apple-touch-icon.png`. Keep the ICO at true 16/32/48 sizes and keep the touch icon opaque (no transparency).
 

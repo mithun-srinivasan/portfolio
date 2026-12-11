@@ -48,6 +48,12 @@ for (const file of pages) {
   const source = read(file);
   const name = rel(file);
 
+  /* inline scripts parse too (head theme script, loader, cv print button) */
+  for (const [, attrs, code] of source.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    if (/\b(src|type)=/.test(attrs || "") || !code.trim()) continue;
+    try { new vm.Script(code, { filename: `${name} inline script` }); } catch (error) { fail(`${name}: inline script: ${error.message}`); }
+  }
+
   /* exactly one h1 */
   const h1 = source.match(/<h1[\s>]/gi) || [];
   if (h1.length !== 1) fail(`${name}: expected exactly one <h1>, found ${h1.length}`);

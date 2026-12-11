@@ -70,13 +70,10 @@ export function loadTalks({ includeDrafts = false } = {}) {
   try {
     talks = JSON.parse(read(file));
   } catch (error) {
-    warn(`content/talks.json: ${error.message}`);
-    return [];
+    /* Fail the build: an empty talks page must never be published from a typo. */
+    throw new Error(`content/talks.json: ${error.message}`);
   }
-  if (!Array.isArray(talks)) {
-    warn("content/talks.json: expected an array");
-    return [];
-  }
+  if (!Array.isArray(talks)) throw new Error("content/talks.json: expected an array");
   const visible = includeDrafts ? talks : talks.filter((talk) => !talk.draft);
   visible.forEach((talk, index) => {
     if (!talk.title) warn(`talks.json[${index}]: missing title`);
@@ -254,7 +251,7 @@ function build() {
   if (replaceRegion(path.join(ROOT, "talks.html"), "talks-noscript", `<noscript>
         <div class="entries-list">
 ${talks.map((talk) => `          <a class="entry" href="${escapeAttr(talk.url || "#")}">
-            <time datetime="${escapeAttr(talk.date || "")}">${formatTalkDate(talk.date)}</time>
+            <time datetime="${escapeAttr(talk.date || "")}">${escapeHtml(formatTalkDate(talk.date))}</time>
             <h3>${escapeHtml(talk.title || "Untitled talk")}</h3>
             <p>${escapeHtml(talk.event || "")}${talk.location ? ` · ${escapeHtml(talk.location)}` : ""}</p>
             <span class="entry-more">${escapeHtml(talk.linkLabel || "view →")}</span>

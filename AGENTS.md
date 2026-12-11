@@ -26,9 +26,9 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 ## File map
 
 - `index.html` — home: hero, work, experience ("Where I work" + education), community (open-source contributions), skills, contact.
-- `cv.html` — printable CV (hand-maintained; page-specific print styles live in its `<style>` block).
+- `cv.html` — the job-application CV (hand-maintained). A white "paper" sheet in both themes: main column Experience, Projects, Open Source & Community, Publications; side column Education, Skills, Certifications, Languages. The "download pdf" button calls `window.print()`. Its `<style>` block holds the page and print rules: `@page` margin 0 and `.cv-paper` `zoom:.86` keep it to **one A4 page**, and they cancel the global `a[href]::after` URL printing. After any CV edit, print it with headless Chrome (`chrome --headless=new --no-pdf-header-footer --print-to-pdf=out.pdf http://127.0.0.1:4173/cv.html`) and confirm it is still one page. Certificates link to their credentials (Credly, Claude Academy, OpenAI Academy).
 - `talks.html` — talk index. Add talks by editing `content/talks.json` (`title`, `date`, `event`, `location`, `url`, optional `linkLabel`, `draft`), then running `node scripts/build.mjs`.
-- `404.html`, `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata and not-found page.
+- `404.html`, `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata and not-found page. The 404 uses the shared `.page-head` with a framed `.nf-term` terminal inside `.shell`, plus the live footer terminal.
 - `CNAME` — GitHub Pages custom domain.
 - `de4a7c5906b82f13.txt` — IndexNow key file at the root (proves ownership for Bing/Yandex URL submission). Keep it, and keep the filename matching the key inside.
 - `content/talks.json` — talk sources; regenerated into `window.TALKS` on `talks.html`.
@@ -61,7 +61,7 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 - Project covers use their own marks from `assets/logos/`; keep them inside the red / white / black palette. Marks on `.cover-ditch` and `.cover-spank` sit on black, so draw them in white/red rather than black.
 - ricing/terminal cues are intentional: window dots, `~/` paths, lowercase commands, bordered squares, hard shadows. Keep them restrained; do not turn the site into a Hyprland mockup.
 
-## Design v2 (Dec 2026)
+## Design v2 (Dec 2026, refined 11 Dec 2026)
 
 The owner approved a visual refresh. These replace the old "flat list" look and are now part of the design:
 
@@ -75,8 +75,16 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
   - The header is black in both themes, so its hovers use the fixed bright red `#e23b49`, never `--red-text`; in light mode `--red-text` is dark red and disappears on black.
   - After changing any hover style, hover every link and button on all four pages in both themes and check them.
 
+- **Labels.** No all-caps labels on the site pages: side-block headings read `# work`, project outcomes read `outcome:`. (The CV's uppercase section heads are a résumé convention and stay.)
+- **Hero glow.** The dotted-glow canvas is masked to sit behind the portrait on desktop and low and faint on mobile, never behind the intro copy.
+
+- **Facts live in several places; change them together.** Projects, experience, skills, certs and contact details are hand-copied into `index.html`, `cv.html`, and `assets/js/script.js` (command palette `PROJECTS`, terminal `files`, `skills`, `experience`, `socials`, and the single `EMAIL` constant). After editing any one, grep the others.
+- **CV phone number** is wrapped in `.print-only`: it shows in the downloaded PDF, not on the web page.
+
 ## Theme and terminal gotchas
 
+- Theme switching is instant: `applyTheme()` adds `.theme-swap` to `<html>` for two frames, which sets `transition:none` on everything, so colours flip in one frame. Do not bring back the View Transitions circle reveal; it snapshotted the whole page and made toggling slow.
+- The home-page greeting loader shows once per session, runs about 1 second, and any click or key skips it. Keep it short and non-blocking.
 - An inline script in each `<head>` sets `data-theme` before paint. Do not remove it or move it below the stylesheet; it prevents a light flash.
 - `localStorage` key is `theme`; values are `dark` and `light`.
 - Terminal prompt is page-specific via `data-prompt` on `#term`. Echoed commands use that attribute in `assets/js/script.js`.
@@ -116,4 +124,4 @@ Marker regions that must never be hand-edited:
 - Keep generated binaries in sync with `assets/images/site-icon.svg`. There is no icon-generation script in the repo, so regenerate `favicon.ico` and the PNG icons by hand when the mark changes.
 - Screenshots are local-only: `out*.png` and `/portfolio-*.png` are git-ignored. Do not commit verification images.
 - Mobile is a first-class target. Below 620px the header collapses to one 58px row: the nav becomes a horizontally scrollable strip (hidden scrollbar) with a `›` fade affordance driven by the `nav-more` class in `assets/js/script.js`. Vertical position of anchor jumps comes from `--header-h`, which the script keeps in sync with the real header height via `ResizeObserver`; never hard-code a `scroll-margin-top` again.
-- Keep touch targets at 44px minimum (nav links, theme toggle, brand) and 36px+ for chips and inline links. Any `:hover` transform or shadow that would stick after a tap belongs behind `@media (hover:none)` resets. Respect `env(safe-area-inset-*)` on the header top, footer bottom, and `.to-top`.
+- Keep touch targets at 44px minimum (nav links, theme toggle, brand, social and coding-profile rows, the copy button) and 36px+ for chips and inline links. Any `:hover` transform or shadow that would stick after a tap belongs behind `@media (hover:none)` resets. Respect `env(safe-area-inset-*)` on the header top, footer bottom, and `.to-top`.

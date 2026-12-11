@@ -33,6 +33,7 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const THEME_KEY = "theme";
+  const EMAIL = "omsaimithun@gmail.com";
 
   const isTheme = (value) => value === "light" || value === "dark";
   const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
@@ -335,7 +336,7 @@
   const copyStatus = document.getElementById("copy-status");
   let copyTimer;
   copyBtn?.addEventListener("click", async () => {
-    const email = copyBtn.dataset.email || "omsaimithun@gmail.com";
+    const email = copyBtn.dataset.email || EMAIL;
     const ok = await copyText(email);
     if (copyStatus) copyStatus.textContent = ok ? `copied: ${email}` : `copy failed — select ${email}`;
     toast(ok ? `copied: ${email}` : `copy failed — select ${email}`);
@@ -697,7 +698,7 @@
     { group: "go to", label: "cv", run: () => window.location.assign(`${siteRoot}cv.html`) },
     ...PROJECTS.map(([name, url]) => ({ group: "projects", label: name, run: () => window.open(url, "_blank", "noopener") })),
     { group: "actions", label: "toggle theme", run: () => applyTheme(currentTheme() === "dark" ? "light" : "dark") },
-    { group: "actions", label: "copy email", run: async () => { const ok = await copyText("omsaimithun@gmail.com"); toast(ok ? "copied: omsaimithun@gmail.com" : "email: omsaimithun@gmail.com"); } },
+    { group: "actions", label: "copy email", run: async () => { const ok = await copyText(EMAIL); toast(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`); } },
     { group: "actions", label: "book 30 minutes", run: () => window.open(CAL_URL, "_blank", "noopener") },
     ...[["github", "https://github.com/mithun-srinivasan"], ["linkedin", "https://www.linkedin.com/in/mithun-srinivasan-msec"], ["x", "https://x.com/simply_mithun"], ["instagram", "https://www.instagram.com/its_mithunsrinivasan/"], ["mastodon", "https://mastodon.social/@mithunsrinivasan"], ["notion", "https://itsmithun06.notion.site/"]]
       .map(([name, url]) => ({ group: "elsewhere", label: name, run: () => window.open(url, "_blank", "noopener") }))
@@ -797,7 +798,6 @@
   const termInput = document.getElementById("term-input");
 
   if (term && termOut && termForm && termInput) {
-    const EMAIL = "omsaimithun@gmail.com";
     const history = [];
     let historyIndex = 0;
 
@@ -863,7 +863,7 @@
         "sticker-brains       TS       brain teasers unlock meme stickers"
       ],
       "contact.txt": [
-        "email     omsaimithun@gmail.com",
+        `email     ${EMAIL}`,
         "location  Chennai, India · IST (UTC+05:30)",
         `book      ${CAL_URL.replace(/^https?:\/\//, "")}`
       ],

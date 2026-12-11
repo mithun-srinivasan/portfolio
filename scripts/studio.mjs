@@ -66,18 +66,20 @@ function run(command, args, options = {}) {
 const build = () => run("node", ["scripts/build.mjs"]);
 const check = () => run("node", ["scripts/check.mjs"]);
 const status = () => run("git", ["status", "--porcelain"]);
-const diffStat = () => run("git", ["diff", "--stat"]);
 
 /* ---------- talks ---------- */
 
 function readTalks() {
   if (!fs.existsSync(TALKS)) return [];
+  /* A broken file must stop the write: returning [] here would overwrite every talk. */
+  let talks;
   try {
-    const talks = JSON.parse(fs.readFileSync(TALKS, "utf8"));
-    return Array.isArray(talks) ? talks : [];
+    talks = JSON.parse(fs.readFileSync(TALKS, "utf8"));
   } catch {
-    return [];
+    throw new HttpError(500, "content/talks.json is not valid JSON; fix it before editing");
   }
+  if (!Array.isArray(talks)) throw new HttpError(500, "content/talks.json must be an array");
+  return talks;
 }
 
 function writeTalk(input) {
@@ -260,18 +262,12 @@ async function api(req, res, url) {
       }
       if (!files.length) throw new HttpError(409, "nothing to publish, the working tree is clean");
 
-      const message = files.includes("content/talks.json") ? "talk: talks update" : "chore: rebuild generated files";
-      const added = await run("git", ["add", "-A"]);
-      if (added.code !== 0) throw new HttpError(500, "git add failed", { output: added.output });
-      const committed = await run("git", ["commit", "-m", message]);
-      if (committed.code !== 0) throw new HttpError(500, "git commit failed", { output: committed.output });
-      const pushed = await run("git", ["push"]);
-      const stat = await diffStat();
+      /* One commit path for CLI and studio: publish.mjs builds, checks, names the commit, pushes. */
+      const published = await run("node", ["scripts/publish.mjs", "--yes"]);
       json(res, 200, {
-        committed: committed.output,
-        pushed: pushed.output,
-        pushOk: pushed.code === 0,
-        stat: stat.output,
+        committed: published.output,
+        pushed: published.output,
+        pushOk: published.code === 0,
         url: `${SITE}/talks.html`,
       });
       return;

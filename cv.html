@@ -137,7 +137,10 @@
     .cv-grid{grid-template-columns:1fr;gap:1.4rem}
     .cv-paper{box-shadow:5px 5px 0 var(--blood,#78080f)}
   }
+  /* phone shows only in the printed PDF, not on the public web page */
+  .print-only{display:none}
   @media print{
+    .print-only{display:inline}
     @page{size:A4;margin:0}
     .site-header,.footer,.to-top,.palette,.page-head,.skip-link,.palette-trigger{display:none !important}
     html,body{background:#fff !important;color:#000}
@@ -168,7 +171,7 @@
     .cv-tab td{font-size:7.6pt;padding:.05rem 0}
   }
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1919724e">
+<link rel="stylesheet" href="/assets/css/style.css?v=8eefd8a3">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -214,7 +217,7 @@
         <div class="cv-name">Mithun Srinivasan<span class="dot">.</span></div>
         <p class="cv-role">CSE Undergraduate · Technical Consultant · Open-Source Contributor</p>
         <p class="cv-contact">
-          Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="cv-sep">|</span>+91 9342099436<br>
+          Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="print-only"><span class="cv-sep">|</span>+91 9342099436</span><br>
           <a href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a><span class="cv-sep">|</span><a href="https://github.com/mithun-srinivasan">github.com/mithun-srinivasan</a><span class="cv-sep">|</span><a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">linkedin.com/in/mithun-srinivasan-msec</a>
         </p>
       </div>
@@ -414,6 +417,6 @@
 </footer>
 
 <script>document.getElementById("cv-print").addEventListener("click",()=>window.print());</script>
-<script src="/assets/js/script.js?v=1919724e" defer></script>
+<script src="/assets/js/script.js?v=8eefd8a3" defer></script>
 </body>
 </html>
