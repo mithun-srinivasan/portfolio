@@ -136,6 +136,9 @@ code{font-family:var(--mono);font-size:.9em;color:var(--red-text);background:col
 
 /* theme switch: flip instantly, no per-element colour fades */
 .theme-swap,.theme-swap *,.theme-swap *::before,.theme-swap *::after{transition:none!important}
+/* toggle button: a fast circle reveal; the clip-path animation owns it */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
 
 /* ---------- header ---------- */
 .site-header{

@@ -232,8 +232,19 @@
       reduceMotion.addEventListener?.("change", start);
     }
   }
-  themeToggle?.addEventListener("click", () => {
-    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+  /* circle reveal from the toggle, kept short (220ms) so switching still feels instant */
+  themeToggle?.addEventListener("click", (event) => {
+    const apply = () => applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    if (!document.startViewTransition || reduceMotion.matches) { apply(); return; }
+    const x = event.clientX || window.innerWidth - 48;
+    const y = event.clientY || 48;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 220, easing: "cubic-bezier(.3,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => {});
   });
 
   /* ---------- scroll progress ---------- */

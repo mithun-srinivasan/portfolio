@@ -83,7 +83,7 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 
 ## Theme and terminal gotchas
 
-- Theme switching is instant: `applyTheme()` adds `.theme-swap` to `<html>` for two frames, which sets `transition:none` on everything, so colours flip in one frame. Do not bring back the View Transitions circle reveal; it snapshotted the whole page and made toggling slow.
+- Theme switching is instant: `applyTheme()` adds `.theme-swap` to `<html>` for two frames, which sets `transition:none` on everything, so colours flip in one frame. The header toggle adds a View Transitions circle reveal from the button, kept at 220ms (the owner wants the transition, but fast; the old 380ms felt slow). Palette and terminal `theme` switch without it; reduced motion skips it.
 - The home-page greeting loader shows once per session, runs about 1 second, and any click or key skips it. Keep it short and non-blocking.
 - An inline script in each `<head>` sets `data-theme` before paint. Do not remove it or move it below the stylesheet; it prevents a light flash.
 - `localStorage` key is `theme`; values are `dark` and `light`.
