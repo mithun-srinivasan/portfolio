@@ -78,8 +78,8 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 - **Labels.** No all-caps labels on the site pages: side-block headings read `# work`, project outcomes read `outcome:`. (The CV's uppercase section heads are a résumé convention and stay.)
 - **Hero glow.** The dotted-glow canvas is masked to sit behind the portrait on desktop and low and faint on mobile, never behind the intro copy.
 
-- **Facts live in several places; change them together.** Projects, experience, skills, certs and contact details are hand-copied into `index.html`, `cv.html`, and `assets/js/script.js` (command palette `PROJECTS`, terminal `files`, `skills`, `experience`, `socials`, and the single `EMAIL` constant). After editing any one, grep the others.
-- **CV phone number** is wrapped in `.print-only`: it shows in the downloaded PDF, not on the web page.
+- **`index.html` is the single source of facts for the shared script.** The terminal's `projects`, `experience`, `skills` and `socials` commands, `open PROJECT` and its Tab completion, and the palette's "projects" and "elsewhere" groups all read the home page's DOM (`.work-list .project`, `#experience .edu-item`, `#community .timeline li`, `#skills .skill`, `#contact .social`) through `homeDoc()`: the live document on the home page, one cached `fetch("/")` elsewhere. Edit those facts in `index.html` only; keep those selectors stable. The email is the single `EMAIL` constant. `cv.html` is the one separate copy (a printable résumé must stand alone): when a fact changes, update the CV too.
+- **CV phone number** is not in the HTML. The CV's inline script writes it into `#cv-phone` on `beforeprint`, so it appears only in the printed PDF.
 
 ## Theme and terminal gotchas
 

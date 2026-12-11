@@ -104,7 +104,8 @@ Open <http://127.0.0.1:4173/>. A local server is required — the shared stylesh
 - **Talks:** edit `content/talks.json` (each entry: `title`, `date` as `YYYY-MM` or `YYYY-MM-DD`, `event`, `location`, `url`, optional `linkLabel`, `draft`). Then run `node scripts/build.mjs` to regenerate `talks.html`.
 - **New talk shortcut:** `node scripts/new.mjs talk "A title"` adds a draft entry to `content/talks.json` and prints the next commands.
 - **Studio (local editor):** `node scripts/studio.mjs` starts a token-protected editor on `http://127.0.0.1:4321` for editing talks and publishing with one button.
-- **CV:** edit `cv.html` by hand; then print it ("download pdf", or headless Chrome `--print-to-pdf`) and check it is still one A4 page.
+- **CV:** edit `cv.html` by hand (it is the one separate copy of the facts in `index.html`); then print it ("download pdf", or headless Chrome `--print-to-pdf`) and check it is still one A4 page. The phone number is added only when printing, so it never sits in the page's HTML.
+- **Studio publish** runs `scripts/publish.mjs --yes`, the same path as the CLI.
 - **Canonical URLs:** page metadata, JSON-LD, `sitemap.xml`, and `robots.txt` use `https://mithunsrinivasan.is-a.dev`.
 - **Styles:** shared tokens and component styles live in `assets/css/style.css`.
 - **Behaviour:** theme, navigation, typewriter, portrait card, talk rendering, pointer effects, and terminal live in `assets/js/script.js`. There is no network or GitHub API call at runtime.
@@ -112,7 +113,7 @@ Open <http://127.0.0.1:4173/>. A local server is required — the shared stylesh
 - **Theme switch:** the toggle flips colours in a single frame (transitions are paused for two frames by a `.theme-swap` class), so switching is instant.
 - **Greeting:** the home-page greeting shows once per session for about a second; any click or key skips it.
 - **Background:** a fixed body layer holds the 22px dot grid and 88px mesh. The hero also draws a masked dotted glow behind the portrait (low and faint on mobile, never behind the intro text); a few red dots pulse independently, it does not respond to pointer movement, and it becomes static for reduced motion.
-- **Terminal:** `help` lists every command, including `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, and shell extras like `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, and Ctrl+C clears the current input.
+- **Terminal:** `help` lists every command, including `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, and shell extras like `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, and Ctrl+C clears the current input. `projects`, `experience`, `skills`, `socials` and `open` read their facts from the home page itself (one cached fetch on other pages), so `index.html` is the only place to edit them.
 - **Brand mark and icons:** `assets/images/site-icon.svg` is the header mark and the source of truth for `favicon.ico`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, and `assets/icons/apple-touch-icon.png`. Keep the ICO at true 16/32/48 sizes and keep the touch icon opaque (no transparency).
 
 ## Publishing

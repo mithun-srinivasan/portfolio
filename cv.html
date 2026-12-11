@@ -171,7 +171,7 @@
     .cv-tab td{font-size:7.6pt;padding:.05rem 0}
   }
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=8eefd8a3">
+<link rel="stylesheet" href="/assets/css/style.css?v=5d403ace">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -217,7 +217,7 @@
         <div class="cv-name">Mithun Srinivasan<span class="dot">.</span></div>
         <p class="cv-role">CSE Undergraduate · Technical Consultant · Open-Source Contributor</p>
         <p class="cv-contact">
-          Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="print-only"><span class="cv-sep">|</span>+91 9342099436</span><br>
+          Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="print-only" id="cv-phone"></span><br>
           <a href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a><span class="cv-sep">|</span><a href="https://github.com/mithun-srinivasan">github.com/mithun-srinivasan</a><span class="cv-sep">|</span><a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">linkedin.com/in/mithun-srinivasan-msec</a>
         </p>
       </div>
@@ -416,7 +416,14 @@
   </div>
 </footer>
 
-<script>document.getElementById("cv-print").addEventListener("click",()=>window.print());</script>
-<script src="/assets/js/script.js?v=8eefd8a3" defer></script>
+<script>
+  document.getElementById("cv-print").addEventListener("click", () => window.print());
+  /* The phone number is assembled only when printing, so it is never plain text in the HTML.
+     shortcut: stops simple scrapers, not a bot that runs JavaScript and prints; drop the number entirely if spam continues. */
+  addEventListener("beforeprint", () => {
+    document.getElementById("cv-phone").innerHTML = '<span class="cv-sep">|</span>' + ["+91", "93420", "99436"].join(" ");
+  });
+</script>
+<script src="/assets/js/script.js?v=5d403ace" defer></script>
 </body>
 </html>

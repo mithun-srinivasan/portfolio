@@ -684,25 +684,39 @@
 
   /* ---------- command palette (Ctrl/Cmd+K or /) ---------- */
   const home = (hash) => `${siteRoot}${hash}`;
-  const PROJECTS = [
-    ["ditch-windows", "https://github.com/mithun-srinivasan/ditch-windows"],
-    ["srigurugranthsahib", "https://srigurugranthsahib.vercel.app/"],
-    ["meeting-transcriber-and-summarizer", "https://github.com/mithun-srinivasan/meeting-transcriber-and-summarizer"],
-    ["spank-for-windows", "https://github.com/mithun-srinivasan/spank-for-windows"],
-    ["sticker-brains", "https://github.com/mithun-srinivasan/sticker-brains"]
-  ];
+  /* index.html is the single source for projects, experience and skills: the
+     palette and terminal read it (this page, or one cached fetch of "/"). */
+  let homeDocPromise;
+  function homeDoc() {
+    if (document.getElementById("community")) return Promise.resolve(document);
+    homeDocPromise ||= fetch(siteRoot)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+      .then((html) => new DOMParser().parseFromString(html, "text/html"))
+      .catch(() => { homeDocPromise = null; return null; });
+    return homeDocPromise;
+  }
+  const clean = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  const PROJECTS = [];
   const paletteItems = [
     ...[["work", "#work"], ["experience", "#experience"], ["community", "#community"], ["skills", "#skills"], ["contact", "#contact"]]
       .map(([name, hash]) => ({ group: "go to", label: name, run: () => { window.location.assign(home(hash)); } })),
     { group: "go to", label: "talks", run: () => window.location.assign(`${siteRoot}talks.html`) },
     { group: "go to", label: "cv", run: () => window.location.assign(`${siteRoot}cv.html`) },
-    ...PROJECTS.map(([name, url]) => ({ group: "projects", label: name, run: () => window.open(url, "_blank", "noopener") })),
     { group: "actions", label: "toggle theme", run: () => applyTheme(currentTheme() === "dark" ? "light" : "dark") },
     { group: "actions", label: "copy email", run: async () => { const ok = await copyText(EMAIL); toast(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`); } },
-    { group: "actions", label: "book 30 minutes", run: () => window.open(CAL_URL, "_blank", "noopener") },
-    ...[["github", "https://github.com/mithun-srinivasan"], ["linkedin", "https://www.linkedin.com/in/mithun-srinivasan-msec"], ["x", "https://x.com/simply_mithun"], ["instagram", "https://www.instagram.com/its_mithunsrinivasan/"], ["mastodon", "https://mastodon.social/@mithunsrinivasan"], ["notion", "https://itsmithun06.notion.site/"]]
-      .map(([name, url]) => ({ group: "elsewhere", label: name, run: () => window.open(url, "_blank", "noopener") }))
+    { group: "actions", label: "book 30 minutes", run: () => window.open(CAL_URL, "_blank", "noopener") }
   ];
+
+  /* fill PROJECTS (palette + terminal `open`) and the palette's social links from the home page */
+  const loadProjects = () => homeDoc().then((doc) => {
+    if (!doc || PROJECTS.length) return;
+    const add = (group, label, url) => paletteItems.push({ group, label, run: () => window.open(url, "_blank", "noopener") });
+    doc.querySelectorAll(".work-list .project h3 a").forEach((a) => {
+      PROJECTS.push([clean(a), a.href]);
+      add("projects", clean(a), a.href);
+    });
+    doc.querySelectorAll("#contact .social").forEach((a) => add("elsewhere", clean(a.querySelector("b")).toLowerCase(), a.href));
+  });
 
   const fuzzy = (query, text) => {
     if (!query) return 1;
@@ -762,7 +776,7 @@
     };
 
     const run = (item) => { dialog.close(); item.run(); };
-    const openPalette = () => { if (dialog.open) return; input.value = ""; active = 0; paint(); dialog.showModal(); input.focus(); };
+    const openPalette = () => { if (dialog.open) return; input.value = ""; active = 0; paint(); dialog.showModal(); input.focus(); loadProjects().then(() => { if (dialog.open) paint(); }); };
 
     input.addEventListener("input", () => { active = 0; paint(); });
     input.addEventListener("keydown", (event) => {
@@ -855,13 +869,6 @@
         "currently: Technical Consultant at Upfinity; FOSS United Chennai.",
         "aiming at building open-source tools in public."
       ],
-      "projects.txt": [
-        "ditch-windows        Go       rebuild a Windows machine from one encrypted backup",
-        "srigurugranthsahib   TS       reader for all 1,430 angs, four languages",
-        "meeting-transcriber  Python   audio → notes you can scan",
-        "spank-for-windows    Go       Windows port of taigrr/spank",
-        "sticker-brains       TS       brain teasers unlock meme stickers"
-      ],
       "contact.txt": [
         `email     ${EMAIL}`,
         "location  Chennai, India · IST (UTC+05:30)",
@@ -882,33 +889,28 @@
       { name: "help", alias: "?", help: "this page", run: () => help() },
       { name: "whoami", help: "one-line identity", run: () => text("Sophomore CSE Undergraduate · MSEC | BS Data Science & Applications (Foundational Level) · IITM | FOSS/Linux Enthusiast | Student Developer", "term-line term-ok") },
       { name: "about", help: "the short bio", run: () => files["about.txt"].forEach((line) => text(line)) },
-      { name: "projects", help: "things I have shipped", run: () => { files["projects.txt"].forEach((line) => text(line)); text("run: talks / cv / contact", "term-line term-dim"); } },
-      { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  projects.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
+      { name: "projects", help: "things I have shipped", run: async () => { const doc = await homeDoc(); if (!doc) { text("projects: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll(".work-list .project").forEach((p) => text(`${clean(p.querySelector("h3")).padEnd(36, " ")} ${clean(p.querySelector(".project-meta"))}`)); text("run: open PROJECT / talks / cv", "term-line term-dim"); } },
+      { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
       { name: "cat", help: "read a file (try .zshrc)", run: (arg) => { if (!arg) { text("usage: cat <file>", "term-line term-dim"); return; } const file = files[arg.toLowerCase()]; if (file) file.forEach((line) => text(line)); else text(`cat: ${arg}: No such file or directory`, "term-line term-dim"); } },
       { name: "pwd", help: "print working directory", run: () => text("/home/mithun/portfolio") },
       { name: "cd", help: "move to a page", run: (arg) => { if (!arg || arg === "~" || arg === ".") { text("/home/mithun/portfolio"); } else if (/^talks(\.html)?$/.test(arg)) { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } else if (/^cv(\.html)?$/.test(arg)) { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } else { text(`cd: no such file or directory: ${arg}`, "term-line term-dim"); } } },
       { name: "talks", help: "open the talks page", run: () => { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } },
       { name: "cv", help: "open the cv", run: () => { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } },
       { name: "theme", help: "toggle or set the theme", run: (arg) => { const wanted = arg.toLowerCase(); if (wanted && !isTheme(wanted)) { text("usage: theme [dark|light]", "term-line term-dim"); return; } const next = wanted || (currentTheme() === "dark" ? "light" : "dark"); applyTheme(next); text(`theme → ${next}`); } },
-      { name: "open", help: "open a project (try: open ditch)", run: (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
-      { name: "skills", help: "languages and tools", run: () => { text("languages  C, C++, Python, Java, Go, TypeScript, MATLAB"); text("tools      Git, GitHub, Linux, Next.js, React, SQLite, Vercel"); text("publication “Open Source Is All You Need: Empowering Innovation Through Free and Open Source Software”"); text("speaks     Tamil, English, Hindi, Japanese, Sanskrit"); } },
-      { name: "experience", help: "the short log", run: () => { [
-          "where I work:",
-          "jul 2026-now    Technical Consultant, Upfinity",
-          "2025-2029       B.E. CSE, MSEC Chennai",
-          "may 2025-now    B.S. Data Science, IIT Madras",
-          "",
-          "community (newest first):",
-          "oct 2026        Volunteer, GDG Chennai DevFest 2026",
-          "aug-dec 2026    Community volunteer, fromDevtoOps",
-          "jul 2026-now    Contributor, FOSS United Chennai",
-          "jul 2026-now    Contributor + volunteer, Sapiens Campus",
-          "jan-may 2026    Campus Mantri, GeeksforGeeks",
-          "sep 2025-now    Member, Sundarbans House, IITM BS",
-        ].forEach((line) => text(line)); } },
+      { name: "open", help: "open a project (try: open ditch)", run: async (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } await loadProjects(); const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
+      { name: "skills", help: "languages and tools", run: async () => { const doc = await homeDoc(); if (!doc) { text("skills: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll("#skills .skill").forEach((row) => { if (row.querySelector("dt").textContent !== "certs") text(`${clean(row.querySelector("dt")).padEnd(12, " ")}${[...row.querySelectorAll("dd .line")].map(clean).join(", ") || clean(row.querySelector("dd"))}`); }); } },
+      { name: "experience", help: "the short log", run: async () => {
+          const doc = await homeDoc();
+          if (!doc) { text("experience: could not read the home page", "term-line term-dim"); return; }
+          text("where I work and study:");
+          doc.querySelectorAll("#experience .edu-item").forEach((item) => text(`${clean(item.querySelector("time")).padEnd(18, " ")}${clean(item.querySelector("b"))}`));
+          blank();
+          text("community (newest first):");
+          doc.querySelectorAll("#community .timeline li").forEach((li) => text(`${clean(li.querySelector(".when")).padEnd(18, " ")}${clean(li.querySelector("h3"))}`));
+        } },
       { name: "email", help: "copy my email address", run: () => { copyText(EMAIL).then((ok) => { text(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`, ok ? "term-line term-ok" : "term-line term-out-text"); }); } },
       { name: "contact", help: "email, location, booking", run: () => files["contact.txt"].forEach((line) => text(line)) },
-      { name: "socials", help: "where else to find me", run: () => { text("github     github.com/mithun-srinivasan"); text("linkedin   linkedin.com/in/mithun-srinivasan-msec"); text("fossunited fossunited.org/u/mithun_srinivasan"); text("x          x.com/simply_mithun"); text("instagram  instagram.com/its_mithunsrinivasan"); text("mastodon   mastodon.social/@mithunsrinivasan"); text("notion     itsmithun06.notion.site"); } },
+      { name: "socials", help: "where else to find me", run: async () => { const doc = await homeDoc(); if (!doc) { text("socials: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll("#contact .social").forEach((a) => text(`${clean(a.querySelector("b")).toLowerCase().padEnd(11, " ")} ${a.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`)); } },
       { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun@portfolio", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
       { name: "date", help: "current time in IST", run: () => text(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" }).format(new Date()) + " IST") },
       { name: "history", help: "commands from this session", run: () => { if (!history.length) text("no commands yet", "term-line term-dim"); else history.forEach((item, index) => text(`${String(index + 1).padStart(3, " ")}  ${item}`)); } },
@@ -922,7 +924,7 @@
     const COMMANDS = [...new Set(CMD_TABLE.flatMap((c) => [c.name, c.alias].filter(Boolean)))];
 
     function listFiles() {
-      text("welcome.txt   about.txt   projects.txt   contact.txt   .zshrc");
+      text("welcome.txt   about.txt   contact.txt   .zshrc");
     }
 
     function run(raw) {
@@ -1000,6 +1002,8 @@
         }
       }
     });
+
+    termInput.addEventListener("focus", () => { loadProjects(); }, { once: true });
 
     term.addEventListener("click", (event) => {
       if (event.target.closest("a")) return;
