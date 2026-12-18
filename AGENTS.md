@@ -58,7 +58,7 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 - Keep the AI-assistance disclosure in every page footer. The footer copy should say AI-assisted, not hand-written.
 - Keep the hero portrait permanently red/white duotone. The comet card may tilt and add a white specular glare on fine-pointer hover; do not add a grayscale-to-color or hue-changing hover.
 - Contact and footer must follow the active theme: blood-red band and black footer in dark; paper contact/footer in light. The footer terminal stays black in both.
-- Project covers use their own marks from `assets/logos/`; keep them inside the red / white / black palette. Marks on `.cover-ditch` and `.cover-spank` sit on black, so draw them in white/red rather than black.
+- Project covers use their own marks from `assets/logos/`; keep them inside the red / white / black palette. Marks on `.cover-ditch`, `.cover-sggs`, `.cover-spank` and `.cover-sticker` sit on black, so draw them in white/red rather than black.
 - ricing/terminal cues are intentional: window dots, `~/` paths, lowercase commands, bordered squares, hard shadows. Keep them restrained; do not turn the site into a Hyprland mockup.
 
 ## Design v2 (Dec 2026, refined 11 Dec 2026)
