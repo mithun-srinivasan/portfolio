@@ -81,7 +81,8 @@ for (const file of pages) {
       fail(`${name}: JSON-LD does not parse (${error.message})`);
     }
   }
-  if (!blocks.length) fail(`${name}: no JSON-LD block`);
+  /* 404 is noindex, so structured data there does nothing */
+  if (!blocks.length && !name.endsWith("404.html")) fail(`${name}: no JSON-LD block`);
 
   /* no leftover TODO markers in rendered pages */
   if (/\bTODO\b/.test(source)) fail(`${name}: contains a TODO marker`);
@@ -157,7 +158,7 @@ for (const page of ["/", "/cv.html", "/talks.html"]) {
 /* ---------- generated output is up to date ---------- */
 
 function generatedFiles() {
-  const files = ["404.html", "cv.html", "index.html", "sitemap.xml", "talks.html"];
+  const files = ["404.html", "cv.html", "index.html", "llms.txt", "sitemap.xml", "talks.html"];
   return files.map((name) => path.join(ROOT, name)).filter((file) => fs.existsSync(file));
 }
 
@@ -178,6 +179,14 @@ try {
 } catch (error) {
   fail(`build failed while checking for stale output: ${error.message}`);
 }
+
+/* ---------- llms.txt is complete and clean (after the build above) ---------- */
+
+const llms = read(path.join(ROOT, "llms.txt"));
+const projectCount = (read(path.join(ROOT, "index.html")).match(/<article class="project"/g) || []).length;
+if ((llms.match(/^### /gm) || []).length !== projectCount) fail(`llms.txt: expected ${projectCount} projects`);
+if (/^- Outcome: (outcome)?$/m.test(llms)) fail("llms.txt: a project outcome is empty");
+if (/<(?!!--)\/?[a-z]|&#?\w+;|undefined|\]\(\//i.test(llms)) fail("llms.txt: contains leftover HTML or a relative link");
 
 /* ---------- report ---------- */
 

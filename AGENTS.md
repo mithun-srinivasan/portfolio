@@ -31,14 +31,15 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 - `404.html`, `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata and not-found page. The 404 uses the shared `.page-head` with a framed `.nf-term` terminal inside `.shell`, plus the live footer terminal.
 - `CNAME` — GitHub Pages custom domain.
 - `de4a7c5906b82f13.txt` — IndexNow key file at the root (proves ownership for Bing/Yandex URL submission). Keep it, and keep the filename matching the key inside.
-- `content/talks.json` — talk sources; regenerated into `window.TALKS` on `talks.html`.
+- `content/talks.json` — talk sources; written into `talks.html` as static HTML (no script renders them).
 - `scripts/build.mjs` — builds generated regions in `talks.html` and `index.html` (resume link, project screenshots), writes `sitemap.xml`, and applies the `?v=` asset hash to every page; `--drafts` previews draft talks.
+- `llms.txt` — generated Markdown summary of the portfolio for AI assistants (llmstxt.org). `scripts/llms.mjs` reads `index.html`, the CV's Certifications and Publications blocks, and `content/talks.json`; never hand-edit the output. The build fails if a selector it reads disappears. Linked as `for ai` in every footer, by `<link rel="alternate">`, the palette, and the terminal's `llms` command. Rebuild after editing `index.html` or `cv.html`.
 - `scripts/check.mjs` — dependency-free static checks (syntax, one h1/page, unique titles ≤60, canonical, JSON-LD, no TODO, no duplicate ids, local refs and in-page anchors resolve, sitemap lists every page, idempotence). Run after every build.
 - `scripts/new.mjs` — `node scripts/new.mjs talk "Title"` adds a draft talk.
 - `scripts/publish.mjs` — build → check → commit → push, one command; `--yes` skips prompts.
 - `scripts/studio.mjs` + `scripts/studio/index.html` — local token-protected editor on `127.0.0.1:4321` for talks: edit, delete-to-trash, and publish.
 - `assets/css/style.css` — all shared styling and design tokens.
-- `assets/js/script.js` — shared theme, navigation, command palette, talk rendering, pointer effects, and terminal behavior.
+- `assets/js/script.js` — shared theme, navigation, command palette, pointer effects, and terminal behavior.
 - `assets/images/` — responsive 480px, 720px, and 900px hero portrait sources in WebP with JPG fallbacks, `site-icon.svg` (brand mark and icon source), `og-image.png`/`og-image.svg` (share card), and optional `projects/<slug>.webp` screenshots.
 - `assets/fonts/` — one self-hosted `jetbrains-mono-latin-wght-normal.woff2` file and its OFL license.
 - `assets/icons/` — apple touch icon and installable web app icons generated from `site-icon.svg`.
@@ -92,9 +93,10 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 - `help` is the terminal's built-in command reference. Keep it in sync when adding commands.
 - The command palette is available with Ctrl/Cmd+K or `/`; keep its native `<dialog>` and generated trigger in the shared script.
 - Project filters, marquee, text scramble, project spotlight, dotted-glow canvas, and back-to-top are native components; honor `prefers-reduced-motion` when changing their behavior. The filter bar is a `radiogroup` with roving tabindex and arrow-key support. The hero dotted glow has no pointer response; reduced motion renders a static field. (Scroll reveal was removed per the design-taste skill: no fade-in on scroll.)
-- Terminal commands include `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, and the shell extras `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, Ctrl+C clears the current input, and `help` must stay current.
+- Terminal commands include `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, `llms`, and the shell extras `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, Ctrl+C clears the current input, and `help` must stay current.
 - Canonical, Open Graph, JSON-LD, sitemap, and robots URLs target `https://mithunsrinivasan.is-a.dev`.
 - The home page's first JSON-LD block is the identity graph (`WebSite` + `ProfilePage` + `Person` with `@id` anchors). Keep its `sameAs` array and the `<link rel="me">` tags in sync whenever a new public profile is added — that pairing is what tells search engines which "Mithun Srinivasan" this site belongs to.
+- `cv.html` and `talks.html` JSON-LD point back to the home page's `#person` and `#website` `@id`s; never declare a second standalone `Person`. The 404 page is `noindex` and has no JSON-LD. The CV `<title>` is also the default filename of the downloaded PDF.
 - The favicon set is identical on every page: `/favicon.ico`, `/assets/images/site-icon.svg`, and `/assets/icons/icon-192.png` (note `icons`, not `images`). The 404 page must use root-relative paths.
 - Never ship placeholder metadata. Do not add `google-site-verification` with a `TODO` value, and do not leave `TODO` comments in rendered copy.
 - `og:image` is the 1200x630 terminal share card, so `og:image:alt` and `twitter:image:alt` describe the card, not the portrait.
@@ -103,7 +105,7 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 
 ## Build workflow
 
-Talks live as source data in `content/talks.json`. Never hand-edit generated output (`sitemap.xml`, and the marker regions below) — generated files start with the comment `Generated by scripts/build.mjs from content/. Edit the source, not this file.` and marker regions `<!-- BEGIN GENERATED: name -->` / `<!-- END GENERATED: name -->` must never be hand-edited.
+Talks live as source data in `content/talks.json`. Never hand-edit generated output (`sitemap.xml`, `llms.txt`, and the marker regions below) — generated files start with the comment `Generated by scripts/build.mjs from content/. Edit the source, not this file.` and marker regions `<!-- BEGIN GENERATED: name -->` / `<!-- END GENERATED: name -->` must never be hand-edited.
 
 - `node scripts/build.mjs` — regenerates everything from `content/`. Run twice; the second run must update 0 files (idempotent).
 - `node scripts/check.mjs` — static checks: script syntax, one h1 per page, unique titles ≤60 chars, canonical except 404, valid JSON-LD, no TODO markers in rendered pages, no duplicate ids, every local reference resolves, every in-page anchor resolves, sitemap lists every public page, build idempotence. Run after every build.
@@ -113,7 +115,7 @@ Talks live as source data in `content/talks.json`. Never hand-edit generated out
 - CI (`.github/workflows/build.yml`) builds on push to `main`, commits regenerated files back as `github-actions[bot]`, runs checks, and verifies on pull requests. Requires *Settings → Actions → General → Workflow permissions* set to "Read and write".
 
 Marker regions that must never be hand-edited:
-- `talks.html`: `talks-meta`, `talks-jsonld`, `talks-data`, `talks-noscript`
+- `talks.html`: `talks-meta`, `talks-jsonld`, `talks-list`
 - `index.html`: `resume-link`, `project-shot-<slug>`
 
 ## Conventions

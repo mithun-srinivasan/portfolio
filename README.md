@@ -9,6 +9,7 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 - `index.html` — home: hero, selected work, experience ("Where I work" + education), community (open-source contributions), skills, and contact.
 - `cv.html` — the job-application CV: a white resume sheet with a "download pdf" button that prints to one A4 page, with linked certificate credentials.
 - `talks.html` — talk index, rendered from `content/talks.json`.
+- `llms.txt` — plain Markdown summary of the whole portfolio for AI assistants, generated from the pages above and linked as "for ai" in every footer.
 - `404.html` — static not-found page (`noindex`).
 - `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata.
 
@@ -22,6 +23,7 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 ├── 404.html
 ├── manifest.webmanifest
 ├── sitemap.xml
+├── llms.txt
 ├── robots.txt
 ├── CNAME
 ├── de4a7c5906b82f13.txt
@@ -40,6 +42,7 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 ├── scripts/
 │   ├── build.mjs
 │   ├── check.mjs
+│   ├── llms.mjs
 │   ├── new.mjs
 │   ├── publish.mjs
 │   ├── studio.mjs
@@ -113,7 +116,7 @@ Open <http://127.0.0.1:4173/>. A local server is required — the shared stylesh
 - **Theme switch:** the toggle flips colours in a single frame (transitions are paused for two frames by a `.theme-swap` class), so switching is instant.
 - **Greeting:** the home-page greeting shows once per session for about a second; any click or key skips it.
 - **Background:** a fixed body layer holds the 22px dot grid and 88px mesh. The hero also draws a masked dotted glow behind the portrait (low and faint on mobile, never behind the intro text); a few red dots pulse independently, it does not respond to pointer movement, and it becomes static for reduced motion.
-- **Terminal:** `help` lists every command, including `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, and shell extras like `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, and Ctrl+C clears the current input. `projects`, `experience`, `skills`, `socials` and `open` read their facts from the home page itself (one cached fetch on other pages), so `index.html` is the only place to edit them.
+- **Terminal:** `help` lists every command, including `open PROJECT`, `skills`, `experience`, `theme [dark|light]`, `cv`, `talks`, `llms`, and shell extras like `cd`, `echo`, `uname`, `sudo`, and `rm`; `?` aliases `help`, Tab completes commands, and Ctrl+C clears the current input. `projects`, `experience`, `skills`, `socials` and `open` read their facts from the home page itself (one cached fetch on other pages), so `index.html` is the only place to edit them.
 - **Brand mark and icons:** `assets/images/site-icon.svg` is the header mark and the source of truth for `favicon.ico`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, and `assets/icons/apple-touch-icon.png`. Keep the ICO at true 16/32/48 sizes and keep the touch icon opaque (no transparency).
 
 ## Publishing
@@ -160,6 +163,6 @@ When adding a page:
 5. **JSON-LD:** every block must parse. Index: first block is the identity graph (`WebSite` + `ProfilePage` + `Person`, joined by `@id` anchors, with `sameAs` pointing at every public profile); second block is `SoftwareSourceCode` for projects. Talks: `CollectionPage` + `ItemList`.
 6. **`rel="me"`:** seven `<link rel="me">` tags in the home page `<head>` (GitHub, LinkedIn, FOSS United, X, Instagram, Mastodon, Notion) plus the Mastodon social link in the footer. Add a new profile to both places at once.
 7. **Sitemap:** add the URL with a `<lastmod>`, and add it to the `urls` list in `scripts/build.mjs` (lastmod comes from git history).
-8. **`content/talks.json`:** the source of truth for the talks list, its `<noscript>` fallback and JSON-LD — `scripts/build.mjs` regenerates all of them.
+8. **`content/talks.json`:** the source of truth for the talks list, its meta description and JSON-LD — `scripts/build.mjs` regenerates all of them.
 9. **Contact:** the site publishes an email address and a booking link only. There is no phone number, so do not add a `tel:` link or a phone field to structured data.
 10. **Validate:** run `node scripts/check.mjs` (it syntax-checks scripts, checks one h1 per page, unique titles ≤60 chars, canonical except 404, valid JSON-LD, no TODO markers, no duplicate ids, resolves all local references and in-page anchors, verifies the sitemap lists every public page, and confirms build idempotence).

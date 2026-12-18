@@ -15,7 +15,6 @@
      clock ............... IST time in the footer
      hero typewriter ..... cycles the [data-typed] phrases
      comet card .......... portrait tilt + glare on fine pointers
-     talks rendering ..... builds talks.html from window.TALKS
      toast / back to top / project filter / spotlight / text scramble
      command palette ..... Ctrl/Cmd+K or "/", native <dialog>
      footer terminal ..... CMD_TABLE drives commands, help and Tab completion
@@ -518,67 +517,12 @@
     }
   }
 
-  /* ---------- talks rendering ---------- */
+  /* ---------- html escaping ---------- */
   const esc = (value) => String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-  /* Accepts YYYY, YYYY-MM and YYYY-MM-DD and renders "2026", "Oct 2026"
-     or "12 Oct 2026". Unknown shapes fall back to the stored date string. */
-  function formatWhen(item) {
-    const raw = String(item.dateTime || "");
-    const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(raw);
-    if (!match) return item.date || "";
-    const [, year, month, day] = match;
-    if (!month || !MONTHS[Number(month) - 1]) return item.date || year;
-    const label = MONTHS[Number(month) - 1];
-    return day ? `${day} ${label} ${year}` : `${label} ${year}`;
-  }
-
-  function renderEntries({ listId, emptyId, entries, more, untitled, row }) {
-    const list = document.getElementById(listId);
-    const empty = document.getElementById(emptyId);
-    if (!list || !empty) return;
-
-    const items = Array.isArray(entries) ? entries : [];
-    if (!items.length) {
-      list.hidden = true;
-      empty.hidden = false;
-      return;
-    }
-
-    empty.hidden = true;
-    list.hidden = false;
-    list.innerHTML = items.map((item) => `
-      <a class="entry" href="${esc(item.url || "#")}">
-        <time datetime="${esc(item.dateTime || item.date || "")}">${esc(formatWhen(item))}</time>
-        <h3>${esc(item.title || untitled)}</h3>
-        <p>${row(item)}</p>
-        <span class="entry-more">${esc(typeof more === "function" ? more(item) : more)}</span>
-      </a>
-    `).join("");
-    list.querySelectorAll(".entry").forEach((entry, index) => {
-      const idx = document.createElement("span");
-      idx.className = "entry-idx";
-      idx.setAttribute("aria-hidden", "true");
-      idx.textContent = String(index + 1).padStart(2, "0");
-      entry.prepend(idx);
-    });
-  }
-
-  renderEntries({
-    listId: "talk-list",
-    emptyId: "talk-empty",
-    entries: window.TALKS,
-    more: (talk) => talk.linkLabel || "view →",
-    untitled: "Untitled talk",
-    row: (talk) => `${esc(talk.event || "")}${talk.location ? ` · ${esc(talk.location)}` : ""}`,
-  });
-
 
   /* ---------- toast (sonner-style, native) ---------- */
   let toastTimer;
@@ -713,6 +657,7 @@
       .map(([name, hash]) => ({ group: "go to", label: name, run: () => { window.location.assign(home(hash)); } })),
     { group: "go to", label: "talks", run: () => window.location.assign(`${siteRoot}talks.html`) },
     { group: "go to", label: "cv", run: () => window.location.assign(`${siteRoot}cv.html`) },
+    { group: "go to", label: "llms.txt (for ai)", run: () => window.location.assign(`${siteRoot}llms.txt`) },
     { group: "actions", label: "toggle theme", run: () => applyTheme(currentTheme() === "dark" ? "light" : "dark") },
     { group: "actions", label: "copy email", run: async () => { const ok = await copyText(EMAIL); toast(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`); } },
     { group: "actions", label: "book 30 minutes", run: () => window.open(CAL_URL, "_blank", "noopener") }
@@ -907,6 +852,7 @@
       { name: "cd", help: "move to a page", run: (arg) => { if (!arg || arg === "~" || arg === ".") { text("/home/mithun/portfolio"); } else if (/^talks(\.html)?$/.test(arg)) { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } else if (/^cv(\.html)?$/.test(arg)) { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } else { text(`cd: no such file or directory: ${arg}`, "term-line term-dim"); } } },
       { name: "talks", help: "open the talks page", run: () => { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } },
       { name: "cv", help: "open the cv", run: () => { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } },
+      { name: "llms", help: "plain-text summary for ai", run: () => { text("opening llms.txt …", "term-line term-dim"); window.location.assign(`${siteRoot}llms.txt`); } },
       { name: "theme", help: "toggle or set the theme", run: (arg) => { const wanted = arg.toLowerCase(); if (wanted && !isTheme(wanted)) { text("usage: theme [dark|light]", "term-line term-dim"); return; } const next = wanted || (currentTheme() === "dark" ? "light" : "dark"); applyTheme(next); text(`theme → ${next}`); } },
       { name: "open", help: "open a project (try: open ditch)", run: async (arg) => { if (!arg) { text("usage: open PROJECT   (try: open ditch)", "term-line term-dim"); return; } await loadProjects(); const hit = PROJECTS.find(([name]) => name.startsWith(arg.toLowerCase()) || name.includes(arg.toLowerCase())); if (!hit) { text(`open: no project matches ${arg}`, "term-line term-dim"); return; } text(`opening ${hit[1]} …`, "term-line term-dim"); window.open(hit[1], "_blank", "noopener"); } },
       { name: "skills", help: "languages and tools", run: async () => { const doc = await homeDoc(); if (!doc) { text("skills: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll("#skills .skill").forEach((row) => { if (row.querySelector("dt").textContent !== "certs") text(`${clean(row.querySelector("dt")).padEnd(12, " ")}${[...row.querySelectorAll("dd .line")].map(clean).join(", ") || clean(row.querySelector("dd"))}`); }); } },

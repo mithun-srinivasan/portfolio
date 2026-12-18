@@ -1,0 +1,128 @@
+# Mithun Srinivasan
+
+> Mithun Srinivasan: CSE student in Chennai (MSEC, IIT Madras BS) building open-source tools in Go, TypeScript and Python. FOSS United Chennai contributor.
+
+This file is a plain-text summary of https://mithunsrinivasan.is-a.dev/ for AI assistants and other tools. It is built from the same source as the site. The pages listed at the end have the full detail.
+
+## About
+
+- Role: Sophomore CSE Undergraduate · MSEC
+- Status: open to internships & collaborations
+- Location: Chennai, India / IST (UTC+05:30)
+- In Mithun's words: "Most of what I know comes from open source: reading other people’s code, opening pull requests, and shipping small tools until they hold up. I care about FOSS, Linux, and strong fundamentals in C++ data structures and algorithms."
+
+## Projects
+
+### ditch-windows
+
+Pack up Windows. Put it back. One encrypted backup rebuilds a Windows 11 machine: apps, Wi-Fi, fonts, theme, default apps, and personal folders. It previews every restore; nothing writes without --apply.
+
+- Stack: Go / CLI + TUI / 2026
+- Outcome: won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai (Oct 2026).
+- Links: [repository](https://github.com/mithun-srinivasan/ditch-windows), [how it works](https://github.com/mithun-srinivasan/ditch-windows#readme)
+
+### srigurugranthsahib
+
+A verse-by-verse reader for the Sri Guru Granth Sahib Ji and the Nitnem Banis. Translations in four languages, word-by-word meanings, the daily Hukamnama, and reading plans. Built as sewa.
+
+- Stack: TypeScript / Next.js / 2026
+- Outcome: all 1,430 angs, live on Vercel, text from the BaniDB API.
+- Links: [read it live](https://srigurugranthsahib.vercel.app/), [repository](https://github.com/mithun-srinivasan/srigurugranthsahib)
+
+### meeting-transcriber-and-summarizer
+
+Turns meeting audio into notes you can scan. Whisper handles transcription; you choose the LLM provider. Runs locally when privacy matters.
+
+- Stack: Python / Whisper + LLM / 2025
+- Outcome: built at my first hackathon (Sep 2025, MSEC) with Pradeep, Nithin and one more teammate.
+- Links: [repository](https://github.com/mithun-srinivasan/meeting-transcriber-and-summarizer)
+
+### spank-for-windows
+
+A Windows-native port of taigrr/spank. The microphone listens for a short impact; Go and Fyne do the yelling. Three modes, a sensitivity slider, and one executable.
+
+- Stack: Go / desktop / MIT / 2026
+- Outcome: my first software project (Mar 2026).
+- Links: [repository](https://github.com/mithun-srinivasan/spank-for-windows), [download](https://github.com/mithun-srinivasan/spank-for-windows/releases)
+
+### sticker-brains
+
+Post your stickers, download everyone else's. Some are locked behind a riddle: you see a blurred preview until you solve it, then it's yours to keep. Browse without an account; sign in with Google to post.
+
+- Stack: TypeScript / React + Supabase / 2026
+- Outcome: live on Vercel. First built for a GDG Chennai event (Dec 2025), rebuilt on Supabase in Dec 2026.
+- Links: [try it live](https://sticker-brains.vercel.app/), [repository](https://github.com/mithun-srinivasan/sticker-brains)
+
+## Work and education
+
+- **Technical Consultant, Upfinity** (Jul 2026 – now): Consulting for multiple clients: reviewing and maintaining operational workflows, managing GitHub version control, hosting and cloud deployments, QA and debugging, driving product improvements.
+- **B.E. Computer Science and Engineering** (2025 – 2029): Meenakshi Sundararajan Engineering College, Chennai
+- **B.S. Data Science and Applications** (from May 2025): IIT Madras, foundational level
+
+## Community and open source
+
+- **Volunteer, [GDG Chennai DevFest 2026](https://devfest.gdgchennai.in/)** (Oct 2026): Tech support for the DeepTech track.
+- **Contributor, [Sapiens Campus](https://github.com/CodeSapiens-in/CollegeSapien/pulls?q=author%3Amithun-srinivasan+)** (Oct 2026 – now): Pull requests to the CollegeSapien repo.
+- **Community volunteer, [fromDevtoOps](https://fromdevtoops.org/)** (Aug – Dec 2026): Community work for a DevOps-focused learning group.
+- **Contributor, [FOSS United Chennai](https://github.com/FOSSUChennai/Communities/pulls?q=author%3Amithun-srinivasan)** (Jul 2026 – now): SEO improvements ([PR #563](https://github.com/FOSSUChennai/Communities/pull/563), Lighthouse SEO 92), CI/CD fixes, and merge-conflict resolution ([PR #201](https://github.com/FOSSUChennai/Communities/pull/201)) on [tamilnadu.tech](https://tamilnadu.tech/).
+- **Community volunteer, Sapiens Campus** (Jul 2026 – now): Campus volunteering and community work for the digital campus for students.
+- **Campus Mantri, GeeksforGeeks** (Jan – May 2026): Campus representative at MSEC: student engagement, outreach, and campus tech initiatives.
+- **Member, Sundarbans House, IITM BS Degree** (Sep 2025 – now): Member of Sundarbans House in the IIT Madras BS degree programme.
+
+## Skills
+
+- top skills: AI-assisted programming; C and data structures; Explaining tech to non-tech people
+- languages: C, C++, Python, Java, Go, TypeScript, MATLAB
+- tools: Git, GitHub, Linux, Next.js, React, Supabase, Vercel
+- speaks: Tamil (native), English (professional), Hindi, Japanese, Sanskrit (elementary)
+
+## Certifications
+
+- The Linux Foundation — [LFD102: A Beginner's Guide to Open Source Software Development](https://www.credly.com/badges/4612331f-2588-41b2-ad66-3cf0797a696b) (2026)
+- The Linux Foundation — [LFD141: IT Specification Basics for New Developers](https://www.credly.com/badges/707c74e9-abed-4d40-8f2e-8e386361adb4) (2026)
+- Anthropic — [Claude Code 101](https://academy.claude.com/verify/08d9144c69ce9da985a4f4462cd6dfd9), [Claude Platform 101](https://academy.claude.com/verify/42851d5a34fd0150145120c679507806), [Claude 101](https://academy.claude.com/verify/7500468ab59dddb279109c16edf4a83e) (2026)
+- Anthropic — [AI Fluency for Builders](https://academy.claude.com/verify/62409af7e6b7ee8ad286d08701736811), [AI Fluency for Students](https://academy.claude.com/verify/1e8a8f563ad08a2b8d94bcac66ba8ac6) (2026)
+- OpenAI — [Agents and Workflows](https://academy.openai.com/public/certificate/gnr0f72dcj), [Applied AI Foundations](https://academy.openai.com/public/certificate/g4az33ljpq), [AI Foundations](https://academy.openai.com/public/certificate/2u2i63vg8h) (2026)
+- NPTEL, IIT Madras — Joy of Computing Using Python (Elite, 82%)
+- MathWorks — MATLAB Onramp
+- CodeGalatta — Algorithm Apprentice, Code Cadet
+- Forage — Goldman Sachs Controllers, Wells Fargo Personal Banker job simulations
+- Notion — Notion Essentials Badge
+
+## Publication
+
+- [Open Source Is All You Need: Empowering Innovation Through FOSS](https://drive.google.com/file/d/1F05mqStu5TnRDtQIqnCzZY8Z8RmWlKHo/view?usp=sharing)
+
+## Talks
+
+- [Introduction to terminal tools](https://github.com/mithun-srinivasan/intro-to-some-terminal-tools) (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai, 2026)
+
+## Contact
+
+- Email: omsaimithun@gmail.com
+- Book 30 minutes: https://cal.com/mithun-srinivasan/30min
+- Looking for: "I’m looking for internships and collaborations where I can learn fast and ship something useful. If you’re building in the open, even better."
+
+## Profiles
+
+- GitHub: https://github.com/mithun-srinivasan
+- LinkedIn: https://www.linkedin.com/in/mithun-srinivasan-msec
+- FOSS United: https://fossunited.org/u/mithun_srinivasan
+- X: https://x.com/simply_mithun
+- Instagram: https://www.instagram.com/its_mithunsrinivasan/
+- Mastodon: https://mastodon.social/@mithunsrinivasan
+- Notion: https://itsmithun06.notion.site/
+- LeetCode: https://leetcode.com/u/mithunsrinivasan
+- HackerRank: https://www.hackerrank.com/profile/mithun01
+- CodeChef: https://www.codechef.com/users/mithun_1307
+- Codeforces: https://codeforces.com/profile/mithunsrinivasan
+- Codedex: https://www.codedex.io/@mithun-srini
+- Codewars: https://www.codewars.com/users/mithunsrinivasan
+
+## Pages
+
+- [Home](https://mithunsrinivasan.is-a.dev/): projects, experience, community, skills, contact
+- [CV](https://mithunsrinivasan.is-a.dev/cv.html): one-page résumé
+- [Talks](https://mithunsrinivasan.is-a.dev/talks.html): talk list
+
+<!-- Generated by scripts/build.mjs from content/. Edit the source, not this file. -->

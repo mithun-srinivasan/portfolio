@@ -57,7 +57,7 @@ if (!status.length) {
 }
 
 const files = status.map((line) => line.trim().replace(/^\S+\s+/, "").replace(/^.* -> /, ""));
-const unrelated = files.filter((file) => !/^content\/|^assets\/|^(talks|index|cv|404)\.html$|^sitemap\.xml$/.test(file));
+const unrelated = files.filter((file) => !/^content\/|^assets\/|^(talks|index|cv|404)\.html$|^(sitemap\.xml|llms\.txt)$/.test(file));
 
 /* ---------- 4. title ---------- */
 
