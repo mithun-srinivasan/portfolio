@@ -95,7 +95,7 @@ Post your stickers, download everyone else's. Some are locked behind a riddle: y
 
 ## Talks
 
-- [Introduction to terminal tools](https://github.com/mithun-srinivasan/intro-to-some-terminal-tools) (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai, 2026)
+- [Introduction to terminal tools](https://github.com/mithun-srinivasan/intro-to-some-terminal-tools) (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai, 2026-11)
 
 ## Contact
 
