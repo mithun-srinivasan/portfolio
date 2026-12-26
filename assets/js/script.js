@@ -88,9 +88,19 @@
 
       let width = 0;
       let height = 0;
-      let ratio = 1;
-      let dots = [];
+      let ratio = 0;
+      /* Drawing thousands of circles per frame halved the page's frame rate. Instead every dot
+         belongs to one of a few groups, each group is drawn once into small repeating tiles,
+         and a frame only fades those tiles. */
+      const tileCells = 24; /* even, so the staggered rows line up where tiles meet */
+      const groups = Array.from({ length: 12 }, () => ({
+        phase: Math.random() * 2,
+        speed: speedMin + Math.random() * (speedMax - speedMin),
+        cells: [],
+      }));
+      for (let cell = 0; cell < tileCells * tileCells; cell++) groups[Math.floor(Math.random() * groups.length)].cells.push(cell);
       let frame = 0;
+      let lastPaint = 0;
       let isVisible = true;
       let baseColor = "rgba(255, 255, 255, 0.2)";
       let glowColor = "#e23b49";
@@ -103,77 +113,56 @@
         glowColor = redText;
       };
 
-      const buildDots = () => {
-        dots = [];
-        const cols = Math.ceil(width / gap) + 2;
-        const rows = Math.ceil(height / gap) + 2;
-
-        for (let i = -1; i < cols; i++) {
-          for (let j = -1; j < rows; j++) {
-            const x = i * gap + (j % 2 === 0 ? 0 : gap * 0.5);
-            const y = j * gap;
-            const phase = Math.random() * Math.PI * 2;
-            const speed = speedMin + Math.random() * (speedMax - speedMin);
-            dots.push({ x, y, phase, speed });
+      const makeTile = (cells, color, size) => {
+        const cell = Math.round(gap * ratio);
+        const side = cell * tileCells;
+        const tile = document.createElement("canvas");
+        tile.width = tile.height = side;
+        const context = tile.getContext("2d");
+        context.fillStyle = color;
+        for (const index of cells) {
+          const row = Math.floor(index / tileCells);
+          const x = ((index % tileCells) + (row % 2 ? 0.75 : 0.25)) * cell;
+          /* repeat across the side edges so a halo is not cut where tiles meet */
+          for (const wrap of [-side, 0, side]) {
+            context.beginPath();
+            context.arc(x + wrap, (row + 0.5) * cell, size * ratio, 0, Math.PI * 2);
+            context.fill();
           }
+        }
+        return glowContext.createPattern(tile, "repeat");
+      };
+
+      const buildTiles = () => {
+        for (const group of groups) {
+          group.base = makeTile(group.cells, baseColor, radius);
+          group.lit = makeTile(group.cells, glowColor, radius);
+          group.halo = makeTile(group.cells, glowColor, radius * 3);
         }
       };
 
       const paint = (now, animate) => {
-        glowContext.clearRect(0, 0, width, height);
-        glowContext.save();
-
         const time = (now / 1000) * speedScale;
-        const bucketCount = 8;
-        const alphaMin = 0.22;
-        const alphaSpan = 0.58;
-        const dotBuckets = Array.from({ length: bucketCount }, () => []);
-        const halo = [];
-
-        for (let i = 0; i < dots.length; i++) {
-          const d = dots[i];
-          let a;
-          if (!animate) {
-            a = alphaMin;
-          } else {
-            const mod = (time * d.speed + d.phase) % 2;
-            const lin = mod < 1 ? mod : 2 - mod;
-            const smooth = 0.5 - 0.5 * Math.cos(lin * Math.PI);
-            a = alphaMin + alphaSpan * smooth;
-          }
-          const bucketIdx = Math.min(bucketCount - 1, Math.floor(((a - alphaMin) / alphaSpan) * bucketCount));
-          dotBuckets[bucketIdx].push(d);
-          if (a > 0.58) halo.push({ x: d.x, y: d.y, glow: (a - 0.58) / 0.22 });
+        glowContext.clearRect(0, 0, width, height);
+        const fill = (pattern, alpha) => {
+          glowContext.globalAlpha = alpha * opacity;
+          glowContext.fillStyle = pattern;
+          glowContext.fillRect(0, 0, width, height);
+        };
+        for (const group of groups) {
+          const mod = (time * group.speed + group.phase) % 2;
+          const lin = mod < 1 ? mod : 2 - mod;
+          const alpha = animate ? 0.22 + 0.58 * (0.5 - 0.5 * Math.cos(lin * Math.PI)) : 0.22;
+          fill(alpha > 0.58 ? group.lit : group.base, alpha);
+          if (alpha > 0.58) fill(group.halo, 0.18 * ((alpha - 0.58) / 0.22));
         }
-
-        // one fill pass per alpha bucket; beginPath per dot keeps dots separate
-        for (let b = 0; b < bucketCount; b++) {
-          const a = alphaMin + (b + 0.5) * (alphaSpan / bucketCount);
-          glowContext.globalAlpha = a * opacity;
-          glowContext.fillStyle = a > 0.58 ? glowColor : baseColor;
-          for (const d of dotBuckets[b]) {
-            glowContext.beginPath();
-            glowContext.arc(d.x, d.y, radius, 0, Math.PI * 2);
-            glowContext.fill();
-          }
-        }
-
-        // larger low-alpha halo circle replaces shadowBlur
-        glowContext.fillStyle = glowColor;
-        for (const h of halo) {
-          glowContext.globalAlpha = 0.18 * h.glow * opacity;
-          glowContext.beginPath();
-          glowContext.arc(h.x, h.y, radius * 3, 0, Math.PI * 2);
-          glowContext.fill();
-        }
-
-        glowContext.restore();
       };
 
       const draw = (now) => {
         frame = 0;
         if (document.hidden || !isVisible) return;
-        paint(now, !reduceMotion.matches);
+        /* about 15 repaints a second is plenty for a slow pulse */
+        if (now - lastPaint >= 64 || reduceMotion.matches) { lastPaint = now; paint(now, !reduceMotion.matches); }
         if (!reduceMotion.matches) frame = requestAnimationFrame(draw);
       };
 
@@ -182,26 +171,16 @@
         else if (!document.hidden && isVisible && !frame) frame = requestAnimationFrame(draw);
       };
 
-      let lastWidth = 0;
-      let lastHeight = 0;
       let resizeFrame = 0;
 
       const resize = () => {
         const rect = heroSection.getBoundingClientRect();
-        ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = Math.ceil(rect.width);
-        height = Math.ceil(rect.height);
-        glowCanvas.width = Math.ceil(width * ratio);
-        glowCanvas.height = Math.ceil(height * ratio);
-        glowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-        /* Mobile URL bars fire resize on every scroll. Rebuilding the random
-           field each time makes the glow flicker, so only rebuild when the
-           width changes or the height moves meaningfully. */
-        if (!dots.length || width !== lastWidth || Math.abs(height - lastHeight) > 80) {
-          buildDots();
-          lastWidth = width;
-          lastHeight = height;
-        }
+        const nextRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        /* width and height are in canvas pixels; tiles only depend on the pixel ratio and the theme */
+        width = glowCanvas.width = Math.ceil(rect.width * nextRatio);
+        height = glowCanvas.height = Math.ceil(rect.height * nextRatio);
+        if (nextRatio !== ratio) { ratio = nextRatio; buildTiles(); }
+        lastPaint = 0; /* resizing cleared the canvas, so repaint on the next frame */
         start();
       };
 
@@ -224,7 +203,7 @@
 
       window.addEventListener("resize", scheduleResize, { passive: true });
       document.addEventListener("visibilitychange", start);
-      document.addEventListener("themechange", () => { readColors(); start(); });
+      document.addEventListener("themechange", () => { readColors(); buildTiles(); lastPaint = 0; start(); });
       reduceMotion.addEventListener?.("change", start);
     }
   }
@@ -931,10 +910,9 @@
         event.preventDefault();
         echo(`${termInput.value}^C`);
         termInput.value = "";
-      } else if (event.key === "Tab") {
+      } else if (event.key === "Tab" && !event.shiftKey) {
         const value = termInput.value;
         if (!value.trim()) return;
-        event.preventDefault();
         const parts = value.split(/\s+/);
         const last = parts[parts.length - 1].toLowerCase();
         const pool = parts.length === 1
@@ -943,6 +921,9 @@
           : parts[0].toLowerCase() === "open" ? PROJECTS.map(([name]) => name)
           : parts[0].toLowerCase() === "theme" ? ["dark", "light"] : [];
         const matches = pool.filter((name) => name.toLowerCase().startsWith(last));
+        /* nothing to complete: let Tab move focus, so keyboard users are never trapped */
+        if (!matches.length || (matches.length === 1 && parts.length > 1 && matches[0].toLowerCase() === last)) return;
+        event.preventDefault();
         if (matches.length === 1) {
           parts[parts.length - 1] = matches[0];
           termInput.value = parts.join(" ") + (parts.length === 1 ? " " : "");

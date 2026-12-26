@@ -45,7 +45,7 @@
 <body>
 <div class="shell-wide">
   <header class="bar">
-    <h1>mithun@studio:<span>~$</span> content/talks.json</h1>
+    <h1>~/mithun/studio <span>$</span> content/talks.json</h1>
     <div class="acts">
       <button id="new-talk" type="button">new talk</button>
       <button id="build" type="button">build + check</button>
@@ -101,7 +101,7 @@
   const editorTitle = document.getElementById("editor-title");
 
   let state = { talks: [], today: "" };
-  let current = null; // {kind:"talk", index}
+  let current = null; // { index }
 
   const say = (text, bad) => {
     out.textContent = text;
@@ -127,7 +127,7 @@
     state.talks.forEach((talk, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = current && current.kind === "talk" && current.index === index ? "active" : "";
+      button.className = current && current.index === index ? "active" : "";
       button.innerHTML = `${escapeHtml(talk.title)}<span class="badge ${talk.draft ? "draft" : ""}">${talk.draft ? "draft" : "talk"}</span><span class="meta">${escapeHtml(talk.date || "")} · ${escapeHtml(talk.event || "")}</span>`;
       button.addEventListener("click", () => openTalk(talk, index));
       list.append(button);
@@ -142,7 +142,7 @@
   const field = (form, name) => form.elements[name];
 
   function openTalk(talk, index) {
-    current = { kind: "talk", index };
+    current = { index };
     talkForm.hidden = false;
     editorTitle.textContent = "talk";
     field(talkForm, "title").value = talk.title || "";
@@ -175,10 +175,10 @@
     try {
       say("saving…");
       const data = Object.fromEntries(new FormData(talkForm).entries());
-      data.index = current && current.kind === "talk" ? current.index : -1;
+      data.index = current ? current.index : -1;
       data.draft = field(talkForm, "draft").checked;
       const saved = await postJSON("talk", data);
-      current = { kind: "talk", index: saved.index };
+      current = { index: saved.index };
       say(`saved talk\n${saved.build.output}`, saved.build.code !== 0);
       await load();
     } catch (error) {
@@ -187,10 +187,10 @@
   });
 
   document.getElementById("delete-talk").addEventListener("click", async () => {
-    if (!current || current.kind !== "talk" || current.index < 0) return;
+    if (!current || current.index < 0) return;
     if (!window.confirm("remove this talk from content/talks.json ?")) return;
     try {
-      const result = await postJSON("delete", { kind: "talk", index: current.index });
+      const result = await postJSON("delete", { index: current.index });
       current = null;
       talkForm.hidden = true;
       say(`deleted\n${result.build.output}`, result.build.code !== 0);

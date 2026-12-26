@@ -13,5 +13,8 @@ out*.png
 /portfolio-*.png
 *.log
 
+# Secrets
+.env*
+
 # Deleted from the studio, kept locally
 content/.trash/

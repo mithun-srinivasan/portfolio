@@ -43,6 +43,8 @@ const pages = fs.readdirSync(ROOT)
   .map((name) => path.join(ROOT, name));
 
 const titles = new Map();
+const idsIn = (source) => [...source.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+const homeIds = new Set(idsIn(read(path.join(ROOT, "index.html"))));
 
 for (const file of pages) {
   const source = read(file);
@@ -88,7 +90,7 @@ for (const file of pages) {
   if (/\bTODO\b/.test(source)) fail(`${name}: contains a TODO marker`);
 
   /* duplicate ids */
-  const ids = [...source.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  const ids = idsIn(source);
   const seen = new Set();
   for (const id of ids) {
     if (seen.has(id)) fail(`${name}: duplicate id "${id}"`);
@@ -105,6 +107,8 @@ for (const file of pages) {
       if (ref.length > 1 && !seen.has(decodeURIComponent(ref.slice(1)))) fail(`${name}: in-page link "${ref}" has no matching id`);
       continue;
     }
+    /* "/#work" style links land on the home page, from any page */
+    if (ref.startsWith("/#") && !homeIds.has(decodeURIComponent(ref.slice(2)))) fail(`${name}: link "${ref}" has no matching id on the home page`);
     const candidates = ref.split(",").map((part) => part.trim().split(/\s+/)[0]).filter(Boolean);
     for (const candidate of candidates) {
       if (candidate.startsWith("#") || candidate.startsWith("mailto:")) continue;

@@ -86,10 +86,12 @@ for (const item of status) console.log(`  ${item}`);
 if (unrelated.length) {
   console.log("\nwarning: these files are outside the content pipeline:");
   for (const file of unrelated) console.log(`  ${file}`);
-  console.log("they will be committed too. Press Ctrl+C if that is a mistake.");
-}
-
-if (unrelated.length && !auto) {
+  /* the repo is public: never sweep up stray files without someone saying yes */
+  if (auto) {
+    console.error("\npublish: --yes only commits site files, so nothing was committed. Move these files, commit them yourself, or run without --yes.");
+    process.exit(1);
+  }
+  console.log("they will be committed too if you continue.");
   const answer = await ask("\ncontinue with these files? [y/N] ");
   if (answer !== "y" && answer !== "yes") {
     console.log("publish: stopped, nothing was committed.");

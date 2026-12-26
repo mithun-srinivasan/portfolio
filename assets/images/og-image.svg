@@ -8,7 +8,7 @@
   <rect width="1200" height="630" fill="url(#dots)"/>
   <rect x="72" y="74" width="1056" height="482" fill="none" stroke="#78080f" stroke-width="3"/>
   <rect x="72" y="74" width="12" height="482" fill="#78080f"/>
-  <text x="132" y="169" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="25" font-weight="600">mithun@portfolio:~$ whoami</text>
+  <text x="132" y="169" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="25" font-weight="600">~/mithun $ whoami</text>
   <text x="132" y="322" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="82" font-weight="800" letter-spacing="-5">mithun</text>
   <text x="132" y="414" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="82" font-weight="800" letter-spacing="-5">srinivasan<tspan fill="#e23b49">.</tspan></text>
   <text x="132" y="492" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="27" font-weight="500">cse undergrad / foss / linux / open source</text>

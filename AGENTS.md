@@ -112,7 +112,7 @@ Talks live as source data in `content/talks.json`. Never hand-edit generated out
 - `node scripts/build.mjs` — regenerates everything from `content/`. Run twice; the second run must update 0 files (idempotent).
 - `node scripts/check.mjs` — static checks: script syntax, one h1 per page, unique titles ≤60 chars, canonical except 404, valid JSON-LD, no TODO markers in rendered pages, no duplicate ids, every local reference resolves, every in-page anchor resolves, sitemap lists every public page, build idempotence. Run after every build.
 - `node scripts/new.mjs talk "Title"` — adds a draft talk; prints next commands.
-- `node scripts/publish.mjs --yes` — build → check → commit → push in one command (prompts unless `--yes`; aborts if check fails).
+- `node scripts/publish.mjs --yes` — build → check → commit → push in one command (prompts unless `--yes`; aborts if check fails, and `--yes` aborts if files outside the site content changed).
 - `node scripts/studio.mjs` — local token-protected editor on `127.0.0.1:4321` for talks: edit, delete-to-trash, and publish.
 - CI (`.github/workflows/build.yml`) builds on push to `main`, commits regenerated files back as `github-actions[bot]`, runs checks, and verifies on pull requests. Requires *Settings → Actions → General → Workflow permissions* set to "Read and write".
 

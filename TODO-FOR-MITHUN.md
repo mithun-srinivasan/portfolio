@@ -21,10 +21,8 @@ Real information only you can supply. Nothing here is linked from the site, and 
 
 ## Projects
 
-- [ ] meeting-transcriber-and-summarizer, spank-for-windows and sticker-brains need a real outcome: stars, downloads, users, or what you learned. Their outcome lines were removed because they only restated the description.
 - [ ] A short ditch-windows case study would be worth writing: it won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai. It could live as a README in the repo or a LinkedIn write-up.
 
 ## Talks
 
-- [ ] Real dates for both talks. They are currently stored as `2026` because the month and day are unknown; the talk list can render `YYYY-MM` as `Oct 2026` and `YYYY-MM-DD` as `12 Oct 2026` once you fill them in.
-- [ ] Real slide or video links. Both talks currently point at their GitHub repositories.
+- [ ] A slide or video link for "Introduction to terminal tools". It currently points at its GitHub repository.

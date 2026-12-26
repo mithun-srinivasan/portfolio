@@ -39,17 +39,6 @@ class HttpError extends Error {
   }
 }
 
-/* ---------- paths ---------- */
-
-/* Every write goes through here: no traversal, no absolute paths,
-   no escaping content/. */
-function safeFile(base, ...parts) {
-  const file = path.resolve(base, ...parts);
-  const root = path.resolve(base) + path.sep;
-  if (!file.startsWith(root)) throw new HttpError(400, "path escapes its directory");
-  return file;
-}
-
 /* ---------- child processes: fixed commands only ---------- */
 
 function run(command, args, options = {}) {
@@ -96,11 +85,7 @@ function writeTalk(input) {
   if (!talk.title) throw new HttpError(400, "a talk needs a title");
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(talk.date)) throw new HttpError(400, "talk date must be YYYY-MM or YYYY-MM-DD");
   if (!/^https?:\/\//.test(talk.url)) throw new HttpError(400, "a talk needs an http(s) link");
-  if (input.slides && !/^https?:\/\//.test(String(input.slides))) throw new HttpError(400, "slides must be an http(s) URL");
-  if (input.video && !/^https?:\/\//.test(String(input.video))) throw new HttpError(400, "video must be an http(s) URL");
   if (input.draft) talk.draft = true;
-  if (input.slides) talk.slides = String(input.slides);
-  if (input.video) talk.video = String(input.video);
   if (index >= 0 && index < talks.length) talks[index] = talk;
   else talks.push(talk);
   fs.writeFileSync(TALKS, `${JSON.stringify(talks, null, 2)}\n`);
@@ -222,7 +207,7 @@ async function api(req, res, url) {
     const index = Number(body.index);
     if (!Number.isInteger(index) || index < 0 || index >= talks.length) throw new HttpError(404, "that talk is already gone");
     /* Keep a backup of talks.json before mutating it. */
-    fs.copyFileSync(TALKS, safeFile(TRASH, `${Date.now()}-talks.json`));
+    fs.copyFileSync(TALKS, path.join(TRASH, `${Date.now()}-talks.json`));
     talks.splice(index, 1);
     fs.writeFileSync(TALKS, `${JSON.stringify(talks, null, 2)}\n`);
     const built = await build();
@@ -232,11 +217,6 @@ async function api(req, res, url) {
 
   if (method === "POST" && action === "run") {
     const body = await readJson(req);
-    if (body.what === "build") {
-      const built = await build();
-      json(res, 200, { output: built.output, ok: built.code === 0 });
-      return;
-    }
     if (body.what === "check") {
       const checked = await check();
       json(res, 200, { output: checked.output, ok: checked.code === 0 });
@@ -247,10 +227,10 @@ async function api(req, res, url) {
       const checked = await check();
       if (checked.code !== 0) throw new HttpError(409, "check failed, so nothing was committed", { output: `${built.output}\n${checked.output}` });
 
-      /* Refuse to publish from a branch other than main unless forced. */
+      /* Refuse to publish from a branch other than main. */
       const branch = await run("git", ["branch", "--show-current"]);
-      if (branch.output.trim() !== "main" && !body.force) {
-        throw new HttpError(409, `refusing to publish from branch "${branch.output.trim()}" — pass force:true to override`);
+      if (branch.output.trim() !== "main") {
+        throw new HttpError(409, `refusing to publish from branch "${branch.output.trim()}"`);
       }
 
       const porcelain = await status();
@@ -258,7 +238,7 @@ async function api(req, res, url) {
       /* run() trims the output, so the first line may have lost its leading space: parse by pattern, not slice(3) */
       const files = lines.map((line) => line.trim().replace(/^\S+\s+/, "").replace(/^.* -> /, ""));
       const unrelated = files.filter((file) => !/^(content|assets)\/|^(talks|index|cv|404)\.html$|^(sitemap\.xml|llms\.txt)$/.test(file));
-      if (unrelated.length && !body.force) {
+      if (unrelated.length) {
         throw new HttpError(409, "this working tree has unrelated changes", { unrelated, files });
       }
       if (!files.length) throw new HttpError(409, "nothing to publish, the working tree is clean");

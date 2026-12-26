@@ -264,7 +264,8 @@ function build() {
   /* Project screenshots are optional: the <figure> exists only when the image
      does, so the card never ships a placeholder. Drop a WebP at
      assets/images/projects/<project-slug>.webp and rebuild. */
-  for (const slug of ["ditch-windows", "srigurugranthsahib", "meeting-transcriber-and-summarizer", "spank-for-windows", "sticker-brains"]) {
+  const slugs = [...read(path.join(ROOT, "index.html")).matchAll(/BEGIN GENERATED: project-shot-([\w-]+)/g)].map((match) => match[1]);
+  for (const slug of slugs) {
     const shot = path.join(ROOT, "assets", "images", "projects", `${slug}.webp`);
     const html = fs.existsSync(shot) ? renderProjectShot(slug, shot) : "";
     if (replaceRegion(path.join(ROOT, "index.html"), `project-shot-${slug}`, html)) changed.push("index.html");
