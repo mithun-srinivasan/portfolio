@@ -9,7 +9,7 @@ This file is a plain-text summary of https://mithunsrinivasan.is-a.dev/ for AI a
 - Role: Sophomore CSE Undergraduate · MSEC
 - Status: open to internships & collaborations
 - Location: Chennai, India / IST (UTC+05:30)
-- In Mithun's words: "I learn by opening things up: other people’s code, my own broken builds, and now and then all of Windows. What works, I ship as open source."
+- In Mithun's words: "Second-year CSE student working towards DevOps and platform engineering. Learning Linux and SQL, practising DSA in C++ and Java, and contributing to open source. Miles to go."
 
 ## Projects
 

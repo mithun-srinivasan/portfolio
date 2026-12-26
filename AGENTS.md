@@ -89,7 +89,7 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 - The home-page greeting loader shows once per session, runs about 1 second, and any click or key skips it. Keep it short and non-blocking.
 - An inline script in each `<head>` sets `data-theme` before paint. Do not remove it or move it below the stylesheet; it prevents a light flash.
 - `localStorage` key is `theme`; values are `dark` and `light`.
-- Terminal prompt is page-specific via `data-prompt` on `#term`. Echoed commands use that attribute in `assets/js/script.js`. The host name is `0xC5E` (`mithun@0xC5E:~$`, valid hex that reads as CSE) in the header brand and every terminal.
+- Terminal prompt is page-specific via `data-prompt` on `#term`. Echoed commands use that attribute in `assets/js/script.js`. The header brand is a path, `~/mithun` plus the page (`~/mithun/cv`), with a red caret, and the terminals use the same path as their prompt (`~/mithun $`). The owner rejected `user@host` prompts; do not bring them back.
 - The hero's first typed phrase is the text in `index.html`; the others are in `script.js`. `data-role` on that span holds the factual role that `llms.txt` reads, so keep it accurate.
 - Terminal output uses `innerHTML` for static strings and `esc()` for user input. Escape any new dynamic content. Avoid literal `<file>` in help text — it is parsed as a tag; use `FILE`.
 - `help` is the terminal's built-in command reference. Keep it in sync when adding commands.

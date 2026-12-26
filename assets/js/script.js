@@ -1,5 +1,5 @@
 /* ==========================================================================
-   mithun@0xC5E — shared behaviour
+   mithun — shared behaviour
    theme · scroll · copy · clock · hero typewriter · comet card · footer terminal
 
    One IIFE, no globals, no dependencies. Every feature is a block marked
@@ -375,8 +375,9 @@
   if (typedEl) {
     const phrases = [
       typedEl.textContent.trim(),
-      "building the tools I wish Windows had",
-      "CSE at MSEC, data science at IIT Madras"
+      "learning Linux, SQL and DevOps",
+      "practising DSA in C++ and Java",
+      "self-studying for JLPT N5"
     ];
     if (reduceMotion.matches) {
       typedEl.textContent = phrases[0];
@@ -766,7 +767,7 @@
     const history = [];
     let historyIndex = 0;
 
-    const termPrompt = term.dataset.prompt || "mithun@0xC5E:~$";
+    const termPrompt = term.dataset.prompt || "~/mithun $";
     const promptHTML = `<span class='term-prompt'>${esc(termPrompt)}</span>`;
 
     function print(html, className = "term-line") {
@@ -798,7 +799,7 @@
     }
 
     function help() {
-      print("<span class='term-ok'>mithun@0xC5E — shell help</span>");
+      print("<span class='term-ok'>shell help</span>");
       print("<span class='term-dim'>──────────────────────────────────────────────</span>");
       CMD_TABLE.forEach((cmd) => {
         const key = cmd.alias ? `${cmd.name} / ${cmd.alias}` : cmd.name;
@@ -863,7 +864,7 @@
       { name: "email", help: "copy my email address", run: () => { copyText(EMAIL).then((ok) => { text(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`, ok ? "term-line term-ok" : "term-line term-out-text"); }); } },
       { name: "contact", help: "email, location, booking", run: () => files["contact.txt"].forEach((line) => text(line)) },
       { name: "socials", help: "where else to find me", run: async () => { const doc = await homeDoc(); if (!doc) { text("socials: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll("#contact .social").forEach((a) => text(`${clean(a.querySelector("b")).toLowerCase().padEnd(11, " ")} ${a.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`)); } },
-      { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun@0xC5E", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
+      { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
       { name: "date", help: "current time in IST", run: () => text(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" }).format(new Date()) + " IST") },
       { name: "history", help: "commands from this session", run: () => { if (!history.length) text("no commands yet", "term-line term-dim"); else history.forEach((item, index) => text(`${String(index + 1).padStart(3, " ")}  ${item}`)); } },
       { name: "clear", help: "clear the screen", run: () => termOut.replaceChildren() },
