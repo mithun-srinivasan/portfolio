@@ -148,7 +148,7 @@ Publishing a page does not put it in search results; the crawler has to be told.
 
 - **Google:** verify the site in [Search Console](https://search.google.com/search-console) (HTML tag or the uploaded HTML file — either is a one-line change to `index.html` or a single file at the root), then submit `sitemap.xml` under *Sitemaps* and use *URL inspection → Request indexing* for the home page. Nothing in the repo can do this step; it needs the account owner.
 - **Bing / Yandex / DuckDuckGo:** handled by IndexNow. The root key file `de4a7c5906b82f13.txt` proves ownership, and URLs are submitted to `https://api.indexnow.org/indexnow` after a change (a `202 Accepted` response means it was queued).
-- **Identity:** search engines decide *which* person a name refers to from repeated, linked signals. The `Person` schema `sameAs` array, the `<link rel="me">` tags, and the same name/handle on GitHub, LinkedIn, FOSS United, X, Instagram, Mastodon, and Notion are what tie this site to the right Mithun Srinivasan. A site never outranks profiles for a personal name without those links pointing back.
+- **Identity:** search engines decide *which* person a name refers to from repeated, linked signals. The `Person` schema `sameAs` array, the `<link rel="me">` tags, and the same name/handle on GitHub, LinkedIn, FOSS United, X, Instagram, Mastodon, Notion, and Duolingo are what tie this site to the right Mithun Srinivasan. A site never outranks profiles for a personal name without those links pointing back.
 
 `robots.txt` allows everything and advertises the sitemap, so no page needs authorising beyond that.
 
@@ -161,7 +161,7 @@ When adding a page:
 3. **Social tags:** `og:locale=en_IN`, `og:image:alt`, `twitter:image:alt`, `twitter:site=@simply_mithun`, `twitter:creator=@simply_mithun`.
 4. **Favicon:** identical `<link rel="icon">` set on every page (`/favicon.ico`, `/assets/images/site-icon.svg`, `/assets/icons/icon-192.png`); root-relative on every page, including 404.
 5. **JSON-LD:** every block must parse. Index: first block is the identity graph (`WebSite` + `ProfilePage` + `Person`, joined by `@id` anchors, with `sameAs` pointing at every public profile); second block is `SoftwareSourceCode` for projects. Talks: `CollectionPage` + `ItemList`.
-6. **`rel="me"`:** seven `<link rel="me">` tags in the home page `<head>` (GitHub, LinkedIn, FOSS United, X, Instagram, Mastodon, Notion) plus the Mastodon social link in the footer. Add a new profile to both places at once.
+6. **`rel="me"`:** `<link rel="me">` tags in the home page `<head>` for every profile (GitHub, LinkedIn, FOSS United, X, Instagram, Mastodon, Notion, Duolingo, and the coding profiles) plus the Mastodon social link in the footer. Add a new profile to both places at once.
 7. **Sitemap:** add the URL with a `<lastmod>`, and add it to the `urls` list in `scripts/build.mjs` (lastmod comes from git history).
 8. **`content/talks.json`:** the source of truth for the talks list, its meta description and JSON-LD — `scripts/build.mjs` regenerates all of them.
 9. **Contact:** the site publishes an email address and a booking link only. There is no phone number, so do not add a `tel:` link or a phone field to structured data.

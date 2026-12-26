@@ -1,5 +1,5 @@
 /* ==========================================================================
-   mithun@portfolio — shared behaviour
+   mithun@0xC5E — shared behaviour
    theme · scroll · copy · clock · hero typewriter · comet card · footer terminal
 
    One IIFE, no globals, no dependencies. Every feature is a block marked
@@ -107,16 +107,13 @@
         dots = [];
         const cols = Math.ceil(width / gap) + 2;
         const rows = Math.ceil(height / gap) + 2;
-        const min = Math.min(speedMin, speedMax);
-        const max = Math.max(speedMin, speedMax);
-        const span = Math.max(max - min, 0);
 
         for (let i = -1; i < cols; i++) {
           for (let j = -1; j < rows; j++) {
             const x = i * gap + (j % 2 === 0 ? 0 : gap * 0.5);
             const y = j * gap;
             const phase = Math.random() * Math.PI * 2;
-            const speed = min + Math.random() * span;
+            const speed = speedMin + Math.random() * (speedMax - speedMin);
             dots.push({ x, y, phase, speed });
           }
         }
@@ -126,7 +123,7 @@
         glowContext.clearRect(0, 0, width, height);
         glowContext.save();
 
-        const time = (now / 1000) * Math.max(speedScale, 0);
+        const time = (now / 1000) * speedScale;
         const bucketCount = 8;
         const alphaMin = 0.22;
         const alphaSpan = 0.58;
@@ -253,6 +250,7 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
     header?.style.setProperty("--scroll", progress.toFixed(4));
+    header?.classList.toggle("is-scrolled", window.scrollY > 8);
     ticking = false;
   }
   window.addEventListener("scroll", () => {
@@ -268,12 +266,7 @@
     if (h > 0) document.documentElement.style.setProperty("--header-h", h + "px");
   }
   syncHeaderHeight();
-  if (header && "ResizeObserver" in window) {
-    new ResizeObserver(syncHeaderHeight).observe(header);
-  } else {
-    window.addEventListener("resize", syncHeaderHeight);
-  }
-  window.addEventListener("load", syncHeaderHeight);
+  if (header) new ResizeObserver(syncHeaderHeight).observe(header);
 
   /* ---------- mobile nav: flag when more links sit off-screen ---------- */
   const nav = document.querySelector(".nav");
@@ -289,12 +282,21 @@
   }
 
   /* ---------- active section nav ---------- */
-  const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
-  const navSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  /* nav hrefs are "/#work", so match on the hash and skip links whose section is on another page */
+  const navLinks = Array.from(document.querySelectorAll(".nav a[href*='#']"))
+    .filter((link) => link.pathname === location.pathname.replace(/index\.html$/, "") && document.getElementById(link.hash.slice(1)));
+  const navSections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));
 
-  if (navSections.length && "IntersectionObserver" in window) {
+  /* on phones the nav scrolls sideways: bring the current link into view */
+  const revealCurrent = () => {
+    const current = nav?.querySelector("[aria-current]");
+    if (!current || nav.scrollWidth <= nav.clientWidth) return;
+    const box = nav.getBoundingClientRect(), item = current.getBoundingClientRect();
+    nav.scrollTo({ left: nav.scrollLeft + item.left - box.left - (box.width - item.width) / 2, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  };
+  window.addEventListener("load", revealCurrent);
+
+  if (navSections.length) {
     const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -303,19 +305,13 @@
       });
       const active = navSections.find((section) => visible.has(section.id));
       navLinks.forEach((link) => {
-        if (active && link.getAttribute("href") === `#${active.id}`) link.setAttribute("aria-current", "location");
+        if (active && link.hash === `#${active.id}`) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
+      revealCurrent();
     }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
     navSections.forEach((section) => observer.observe(section));
   }
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.forEach((other) => other.removeAttribute("aria-current"));
-      link.setAttribute("aria-current", "location");
-    });
-  });
 
   /* ---------- clipboard ---------- */
   async function copyText(text) {
@@ -378,10 +374,9 @@
   const typedEl = document.querySelector("[data-typed]");
   if (typedEl) {
     const phrases = [
-      "Sophomore CSE Undergraduate · MSEC",
-      "data science at IIT Madras",
-      "FOSS/Linux enthusiast",
-      "student developer in Chennai"
+      typedEl.textContent.trim(),
+      "building the tools I wish Windows had",
+      "CSE at MSEC, data science at IIT Madras"
     ];
     if (reduceMotion.matches) {
       typedEl.textContent = phrases[0];
@@ -403,7 +398,7 @@
           schedule(28);
         } else if (!deleting) {
           deleting = true;
-          schedule(1200);
+          schedule(2600);
         } else if (char > 0) {
           char -= 1;
           schedule(14);
@@ -771,7 +766,7 @@
     const history = [];
     let historyIndex = 0;
 
-    const termPrompt = term.dataset.prompt || "mithun@portfolio:~$";
+    const termPrompt = term.dataset.prompt || "mithun@0xC5E:~$";
     const promptHTML = `<span class='term-prompt'>${esc(termPrompt)}</span>`;
 
     function print(html, className = "term-line") {
@@ -803,7 +798,7 @@
     }
 
     function help() {
-      print("<span class='term-ok'>mithun@portfolio — shell help</span>");
+      print("<span class='term-ok'>mithun@0xC5E — shell help</span>");
       print("<span class='term-dim'>──────────────────────────────────────────────</span>");
       CMD_TABLE.forEach((cmd) => {
         const key = cmd.alias ? `${cmd.name} / ${cmd.alias}` : cmd.name;
@@ -843,11 +838,11 @@
 
     const CMD_TABLE = [
       { name: "help", alias: "?", help: "this page", run: () => help() },
-      { name: "whoami", help: "one-line identity", run: () => text("Sophomore CSE Undergraduate · MSEC | BS Data Science & Applications (Foundational Level) · IITM | FOSS/Linux Enthusiast | Student Developer", "term-line term-ok") },
+      { name: "whoami", help: "one-line identity", run: () => text(files["about.txt"][0], "term-line term-ok") },
       { name: "about", help: "the short bio", run: () => files["about.txt"].forEach((line) => text(line)) },
       { name: "projects", help: "things I have shipped", run: async () => { const doc = await homeDoc(); if (!doc) { text("projects: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll(".work-list .project").forEach((p) => text(`${clean(p.querySelector("h3")).padEnd(36, " ")} ${clean(p.querySelector(".project-meta"))}`)); text("run: open PROJECT / talks / cv", "term-line term-dim"); } },
       { name: "ls", help: "files in this directory", run: (arg) => { if (arg === "-la") { text("drwxr-xr-x  mithun  portfolio"); text("-rw-r--r--  mithun  welcome.txt"); text("-rw-r--r--  mithun  about.txt"); text("-rw-r--r--  mithun  contact.txt"); text("-rw-r--r--  mithun  .zshrc"); text("-rw-r--r--  mithun  talks.html"); } else { listFiles(); } } },
-      { name: "cat", help: "read a file (try .zshrc)", run: (arg) => { if (!arg) { text("usage: cat <file>", "term-line term-dim"); return; } const file = files[arg.toLowerCase()]; if (file) file.forEach((line) => text(line)); else text(`cat: ${arg}: No such file or directory`, "term-line term-dim"); } },
+      { name: "cat", help: "read a file (try .zshrc)", run: (arg) => { if (!arg) { text("usage: cat <file>", "term-line term-dim"); return; } const key = arg.toLowerCase(), file = Object.hasOwn(files, key) && files[key]; if (file) file.forEach((line) => text(line)); else text(`cat: ${arg}: No such file or directory`, "term-line term-dim"); } },
       { name: "pwd", help: "print working directory", run: () => text("/home/mithun/portfolio") },
       { name: "cd", help: "move to a page", run: (arg) => { if (!arg || arg === "~" || arg === ".") { text("/home/mithun/portfolio"); } else if (/^talks(\.html)?$/.test(arg)) { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } else if (/^cv(\.html)?$/.test(arg)) { text("opening cv.html …", "term-line term-dim"); window.location.assign(`${siteRoot}cv.html`); } else { text(`cd: no such file or directory: ${arg}`, "term-line term-dim"); } } },
       { name: "talks", help: "open the talks page", run: () => { text("opening talks.html …", "term-line term-dim"); window.location.assign(`${siteRoot}talks.html`); } },
@@ -868,7 +863,7 @@
       { name: "email", help: "copy my email address", run: () => { copyText(EMAIL).then((ok) => { text(ok ? `copied: ${EMAIL}` : `email: ${EMAIL}`, ok ? "term-line term-ok" : "term-line term-out-text"); }); } },
       { name: "contact", help: "email, location, booking", run: () => files["contact.txt"].forEach((line) => text(line)) },
       { name: "socials", help: "where else to find me", run: async () => { const doc = await homeDoc(); if (!doc) { text("socials: could not read the home page", "term-line term-dim"); return; } doc.querySelectorAll("#contact .social").forEach((a) => text(`${clean(a.querySelector("b")).toLowerCase().padEnd(11, " ")} ${a.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`)); } },
-      { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun@portfolio", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
+      { name: "neofetch", help: "system + person info", run: () => { [ "   __  __ ____", "  |  \\/  / ___|", "  | |\\/| \\___ \\", "  | |  | |___) |", "  |_|  |_|____/", "", "  mithun@0xC5E", "  ----------------", "  OS        Chennai, India (IST +05:30)", "  Shell     zsh + JetBrains Mono", "  WM        whatever tiling setup works", "  Editor    nvim", "  Focus     FOSS · Linux · DevOps", "  Status    learning in public" ].forEach((line) => text(line, "term-line term-out-text")); } },
       { name: "date", help: "current time in IST", run: () => text(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium" }).format(new Date()) + " IST") },
       { name: "history", help: "commands from this session", run: () => { if (!history.length) text("no commands yet", "term-line term-dim"); else history.forEach((item, index) => text(`${String(index + 1).padStart(3, " ")}  ${item}`)); } },
       { name: "clear", help: "clear the screen", run: () => termOut.replaceChildren() },

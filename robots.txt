@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# Plain-text summary for AI assistants: https://mithunsrinivasan.is-a.dev/llms.txt
+
 Sitemap: https://mithunsrinivasan.is-a.dev/sitemap.xml

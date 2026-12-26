@@ -117,12 +117,14 @@ git("commit", "-m", message);
 console.log(`\ncommitted: ${message}`);
 
 try {
+  /* CI commits regenerated files back to main, so catch up first or the push is refused */
+  git("pull", "--rebase");
   git("push");
   console.log("pushed to origin.");
 } catch (error) {
-  console.error("\nthe commit exists locally but the push failed:");
+  console.error("\nthe commit exists locally but syncing with GitHub failed:");
   console.error(String(error.stderr || error.message).trim());
-  console.error("\nrun `git push` when the remote is reachable. The commit is safe.");
+  console.error("\nrun `git pull --rebase`, then `git push`. The commit is safe.");
   process.exit(1);
 }
 

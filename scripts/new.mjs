@@ -15,14 +15,6 @@ const today = () => {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };
 
-const slugify = (value) => String(value)
-  .normalize("NFKD")
-  .replace(/[̀-ͯ]/g, "")
-  .toLowerCase()
-  .replace(/[^a-z0-9]+/g, "-")
-  .replace(/^-+|-+$/g, "")
-  .slice(0, 60) || "untitled";
-
 const [, , kind, ...rest] = process.argv;
 const title = rest.join(" ").trim();
 
@@ -31,9 +23,8 @@ if (kind !== "talk" || !title) {
   process.exit(1);
 }
 
-const slug = slugify(title);
 const talks = JSON.parse(fs.readFileSync(TALKS, "utf8"));
-if (talks.some((talk) => slugify(talk.title) === slug)) {
+if (talks.some((talk) => talk.title.trim().toLowerCase() === title.toLowerCase())) {
   console.error("a talk with that title is already in content/talks.json");
   process.exit(1);
 }

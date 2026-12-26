@@ -162,6 +162,7 @@ ${jsonLd({
 
 /* ---------- region patching ---------- */
 
+/* The replacement is a function so a "$&" in a talk title stays literal text. */
 function replaceRegion(file, name, html) {
   const source = read(file);
   const pattern = new RegExp(`<!-- BEGIN GENERATED: ${name} -->[\\s\\S]*?<!-- END GENERATED: ${name} -->`);
@@ -169,7 +170,7 @@ function replaceRegion(file, name, html) {
     warn(`${rel(file)}: missing generated region "${name}"`);
     return false;
   }
-  return writeIfChanged(file, source.replace(pattern, `<!-- BEGIN GENERATED: ${name} -->\n${html}\n<!-- END GENERATED: ${name} -->`));
+  return writeIfChanged(file, source.replace(pattern, () => `<!-- BEGIN GENERATED: ${name} -->\n${html}\n<!-- END GENERATED: ${name} -->`));
 }
 
 function applyAssetVersion(file, version) {
@@ -194,30 +195,10 @@ function gitLastmod(file) {
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
   } catch {
+    warn(`sitemap: no lastmod for ${rel(file)}, git history unavailable`);
     return "";
   }
 }
-
-let gitProbed = false;
-let gitWorks = false;
-
-function probeGit() {
-  if (gitProbed) return gitWorks;
-  gitProbed = true;
-  try {
-    execFileSync("git", ["rev-parse", "--is-inside-work-tree"], {
-      cwd: ROOT,
-      stdio: ["ignore", "pipe", "ignore"],
-      encoding: "utf8",
-    });
-    gitWorks = true;
-  } catch {
-    gitWorks = false;
-  }
-  return gitWorks;
-}
-
-let sitemapLastmodWarned = false;
 
 /* WebP dimensions straight from the container header: no image library, and
    the <img> gets real width/height so the card never jumps while loading. */
@@ -300,10 +281,6 @@ function build() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([loc, file]) => {
     const lastmod = gitLastmod(file);
-    if (!lastmod && !probeGit() && !sitemapLastmodWarned) {
-      sitemapLastmodWarned = true;
-      warn("sitemap: lastmod skipped — git history unavailable");
-    }
     return `  <url>
     <loc>${SITE}${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
   </url>`;

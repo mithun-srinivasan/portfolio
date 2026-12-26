@@ -72,7 +72,7 @@ export function renderLlms({ home, cv, talks, site }) {
     `This file is a plain-text summary of ${site}/ for AI assistants and other tools. It is built from the same source as the site. The pages listed at the end have the full detail.`,
     "## About",
     [
-      `- Role: ${md(must(/<span class="typed"[^>]*>([\s\S]*?)<\/span>/, home, "role"))}`,
+      `- Role: ${md(must(/<span class="typed"[^>]*data-role="([^"]+)"/, home, "role"))}`,
       `- Status: ${md(byClass("hero-status", home))}`,
       `- Location: ${md(byClass("contact-meta", contact).replace(/<\/?p>/g, ""))}`,
       `- In Mithun's words: "${md(byClass("hero-lead", home))}"`,

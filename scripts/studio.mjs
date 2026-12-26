@@ -280,8 +280,8 @@ async function api(req, res, url) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${HOST}:${PORT}`);
   try {
+    const url = new URL(req.url, `http://${HOST}:${PORT}`);
     if (url.pathname.startsWith("/api/")) {
       await api(req, res, url);
       return;

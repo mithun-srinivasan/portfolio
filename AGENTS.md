@@ -73,10 +73,11 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 - **Hover colours.** No control may turn into a white block on hover, and hover text must stay at 3:1 contrast or better in both themes.
   - `.btn` hovers to `--blood` with white text.
   - In the dark contact band (which is itself blood red), `.contact .btn` and `.copy-btn` hover to black instead.
-  - The header is black in both themes, so its hovers use the fixed bright red `#e23b49`, never `--red-text`; in light mode `--red-text` is dark red and disappears on black.
+  - The header is see-through and follows the theme: clear at the top of the page, then a blurred `--paper` tint once `script.js` adds `is-scrolled`. Its text uses `--header-link` and `--ink`, its hovers `--red-text`. Never give it fixed white text; that disappears in light mode.
   - After changing any hover style, hover every link and button on all four pages in both themes and check them.
 
 - **Labels.** No all-caps labels on the site pages: side-block headings read `# work`, project outcomes read `outcome:`. (The CV's uppercase section heads are a résumé convention and stay.)
+- **For ai.** The hero's `for ai` link (`.ai-link`) is deliberately small and muted: it is for assistants, not visitors. Never make it a `.btn`. Machines also find `llms.txt` through `<link rel="alternate">` and `robots.txt`.
 - **Hero glow.** The dotted-glow canvas is masked to sit behind the portrait on desktop and low and faint on mobile, never behind the intro copy.
 
 - **`index.html` is the single source of facts for the shared script.** The terminal's `projects`, `experience`, `skills` and `socials` commands, `open PROJECT` and its Tab completion, and the palette's "projects" and "elsewhere" groups all read the home page's DOM (`.work-list .project`, `#experience .edu-item`, `#community .timeline li`, `#skills .skill`, `#contact .social`) through `homeDoc()`: the live document on the home page, one cached `fetch("/")` elsewhere. Edit those facts in `index.html` only; keep those selectors stable. The email is the single `EMAIL` constant. `cv.html` is the one separate copy (a printable résumé must stand alone): when a fact changes, update the CV too.
@@ -88,7 +89,8 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 - The home-page greeting loader shows once per session, runs about 1 second, and any click or key skips it. Keep it short and non-blocking.
 - An inline script in each `<head>` sets `data-theme` before paint. Do not remove it or move it below the stylesheet; it prevents a light flash.
 - `localStorage` key is `theme`; values are `dark` and `light`.
-- Terminal prompt is page-specific via `data-prompt` on `#term`. Echoed commands use that attribute in `assets/js/script.js`.
+- Terminal prompt is page-specific via `data-prompt` on `#term`. Echoed commands use that attribute in `assets/js/script.js`. The host name is `0xC5E` (`mithun@0xC5E:~$`, valid hex that reads as CSE) in the header brand and every terminal.
+- The hero's first typed phrase is the text in `index.html`; the others are in `script.js`. `data-role` on that span holds the factual role that `llms.txt` reads, so keep it accurate.
 - Terminal output uses `innerHTML` for static strings and `esc()` for user input. Escape any new dynamic content. Avoid literal `<file>` in help text — it is parsed as a tag; use `FILE`.
 - `help` is the terminal's built-in command reference. Keep it in sync when adding commands.
 - The command palette is available with Ctrl/Cmd+K or `/`; keep its native `<dialog>` and generated trigger in the shared script.
@@ -125,5 +127,5 @@ Marker regions that must never be hand-edited:
 - No dependencies or bundlers. A small Node script generates the static files; deployment stays plain static files (root serves `index.html`).
 - Keep generated binaries in sync with `assets/images/site-icon.svg`. There is no icon-generation script in the repo, so regenerate `favicon.ico` and the PNG icons by hand when the mark changes.
 - Screenshots are local-only: `out*.png` and `/portfolio-*.png` are git-ignored. Do not commit verification images.
-- Mobile is a first-class target. Below 620px the header collapses to one 58px row: the nav becomes a horizontally scrollable strip (hidden scrollbar) with a `›` fade affordance driven by the `nav-more` class in `assets/js/script.js`. Vertical position of anchor jumps comes from `--header-h`, which the script keeps in sync with the real header height via `ResizeObserver`; never hard-code a `scroll-margin-top` again.
+- Mobile is a first-class target. Below 620px the header collapses to one 58px row: the nav becomes a horizontally scrollable strip (hidden scrollbar) with a `›` fade affordance driven by the `nav-more` class in `assets/js/script.js` (a mask plus a chevron on the theme toggle, because the bar has no solid colour to fade into). Vertical position of anchor jumps comes from `--header-h`, which the script keeps in sync with the real header height via `ResizeObserver`; never hard-code a `scroll-margin-top` again.
 - Keep touch targets at 44px minimum (nav links, theme toggle, brand, social and coding-profile rows, the copy button) and 36px+ for chips and inline links. Any `:hover` transform or shadow that would stick after a tap belongs behind `@media (hover:none)` resets. Respect `env(safe-area-inset-*)` on the header top, footer bottom, and `.to-top`.

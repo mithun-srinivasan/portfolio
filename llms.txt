@@ -9,7 +9,7 @@ This file is a plain-text summary of https://mithunsrinivasan.is-a.dev/ for AI a
 - Role: Sophomore CSE Undergraduate · MSEC
 - Status: open to internships & collaborations
 - Location: Chennai, India / IST (UTC+05:30)
-- In Mithun's words: "Most of what I know comes from open source: reading other people’s code, opening pull requests, and shipping small tools until they hold up. I care about FOSS, Linux, and strong fundamentals in C++ data structures and algorithms."
+- In Mithun's words: "I learn by opening things up: other people’s code, my own broken builds, and now and then all of Windows. What works, I ship as open source."
 
 ## Projects
 
@@ -74,7 +74,7 @@ Post your stickers, download everyone else's. Some are locked behind a riddle: y
 - top skills: AI-assisted programming; C and data structures; Explaining tech to non-tech people
 - languages: C, C++, Python, Java, Go, TypeScript, MATLAB
 - tools: Git, GitHub, Linux, Next.js, React, Supabase, Vercel
-- speaks: Tamil (native), English (professional), Hindi, Japanese, Sanskrit (elementary)
+- speaks: Tamil (native), English (professional), Hindi, Japanese, Sanskrit (elementary) · [my Duolingo](https://www.duolingo.com/profile/Mithun_13)
 
 ## Certifications
 
