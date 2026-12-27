@@ -1,53 +1,77 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>  <!-- tells the browser to use modern HTML rules -->
+<html lang="en" data-theme="dark">  <!-- root element: page language, and the theme style.css reads -->
+<head>  <!-- information about the page, not visible itself -->
+<meta charset="utf-8">  <!-- text encoding; utf-8 covers every language, including Tamil -->
+<!-- phones: use the real screen width; viewport-fit lets the page reach behind the notch -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- text on the browser tab and in search results -->
 <title>Talks by Mithun Srinivasan · Linux and Terminal Tools</title>
-<meta name="author" content="Mithun Srinivasan">
+<meta name="author" content="Mithun Srinivasan">  <!-- who made the page -->
+<!-- search engines may list this page and show large previews -->
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark light">  <!-- the page supports dark and light -->
+<meta name="theme-color" content="#050505">  <!-- colour of the browser toolbar on phones; script.js updates it -->
+<!-- written by scripts/build.mjs; do not edit inside (talks-meta) -->
 <!-- BEGIN GENERATED: talks-meta -->
 <meta name="description" content="Talks by Mithun Srinivasan: Introduction to terminal tools (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai).">
 <meta property="og:description" content="Talks by Mithun Srinivasan: Introduction to terminal tools (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai).">
 <meta name="twitter:description" content="Talks by Mithun Srinivasan: Introduction to terminal tools (KanchiLUG and ChennaiPy November meetup 2026, IMSc Chennai).">
 <!-- END GENERATED: talks-meta -->
+<!-- tab icon for older browsers -->
 <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+<!-- tab icon as a vector, sharp at any size -->
 <link rel="icon" href="/assets/images/site-icon.svg" type="image/svg+xml">
+<!-- larger icon for phones -->
 <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<!-- rel me = this profile belongs to the same person as this site -->
 <link rel="me" href="https://mastodon.social/@mithunsrinivasan">
+<!-- inline script: runs right here, before the browser continues -->
 <script>
-  (() => {
-    try {
-      const saved = localStorage.getItem("theme");
+  (() => {  // set the theme before anything is drawn, so nothing flashes
+    try {  // reading storage can fail
+      const saved = localStorage.getItem("theme");  // the visitor's saved choice, or null
+      // only "light" gives light; anything else means dark
       document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
-    } catch {
-      document.documentElement.dataset.theme = "dark";
+    } catch {  // storage blocked
+      document.documentElement.dataset.theme = "dark";  // use the default
     }
   })();
-</script>
+</script>  <!-- end of the script or data block -->
+<!-- load the font early, so text does not change its look later -->
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the one official address of this page -->
 <link rel="canonical" href="https://mithunsrinivasan.is-a.dev/talks.html">
+<!-- icon when saved to an iPhone home screen -->
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">  <!-- name, colours and icons for installing the site like an app -->
+<!-- the same information as plain text, for AI tools -->
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<!-- Open Graph (og) tags build the preview when the link is shared; this one is the language -->
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mithun Srinivasan">
+<meta property="og:type" content="website">  <!-- preview: kind of page -->
+<meta property="og:site_name" content="Mithun Srinivasan">  <!-- preview: name of the site -->
+<!-- preview: title -->
 <meta property="og:title" content="Talks by Mithun Srinivasan · Linux and Terminal Tools">
+<!-- preview: address -->
 <meta property="og:url" content="https://mithunsrinivasan.is-a.dev/talks.html">
+<!-- preview: picture, needs a full address -->
 <meta property="og:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<!-- preview: picture description for screen readers -->
 <meta property="og:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@simply_mithun">
-<meta name="twitter:creator" content="@simply_mithun">
+<meta property="og:image:width" content="1200">  <!-- preview: picture width in px -->
+<meta property="og:image:height" content="630">  <!-- preview: picture height in px -->
+<meta name="twitter:card" content="summary_large_image">  <!-- the same for X: show a large picture -->
+<meta name="twitter:site" content="@simply_mithun">  <!-- X account of the site -->
+<meta name="twitter:creator" content="@simply_mithun">  <!-- X account of the author -->
+<!-- X: title -->
 <meta name="twitter:title" content="Talks by Mithun Srinivasan · Linux and Terminal Tools">
+<!-- X: picture -->
 <meta name="twitter:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<!-- X: picture description -->
 <meta name="twitter:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
+<!-- other sites only learn the domain visitors came from, not the full address -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- written by scripts/build.mjs; do not edit inside (talks-jsonld) -->
 <!-- BEGIN GENERATED: talks-jsonld -->
 <script type="application/ld+json">
 {
@@ -104,47 +128,58 @@
 }
 </script>
 <!-- END GENERATED: talks-jsonld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=282f7d3d">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
+<!-- the shared stylesheet; build.mjs changes the part after ?v so browsers fetch new versions -->
+<link rel="stylesheet" href="/assets/css/style.css?v=e3c83847">
+</head>  <!-- end of head -->
+<body>  <!-- everything visible starts here -->
+<a class="skip-link" href="#main">Skip to content</a>  <!-- first Tab stop: keyboard users can jump over the menu -->
 
-<header class="site-header" id="site-header">
-  <div class="shell header-inner">
+<header class="site-header" id="site-header">  <!-- top bar; stays visible while scrolling -->
+  <div class="shell header-inner">  <!-- shell = centred column shared by all sections -->
+    <!-- logo and name, link to the home page; aria-label is what screen readers say -->
     <a class="brand" href="/" aria-label="Mithun Srinivasan, home">
+      <!-- logo; empty alt because the link already has a label -->
       <img class="brand-mark" src="/assets/images/site-icon.svg" alt="" width="30" height="30" aria-hidden="true" loading="eager">
+      <!-- the path-style name; the last span is the blinking cursor -->
       <span class="brand-text"><span class="brand-dim">~/</span>mithun<span class="brand-dim">/talks</span><span class="brand-caret" aria-hidden="true"></span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="/#work">work</a>
-      <a href="/#experience">experience</a>
-      <a href="/#community">community</a>
-      <a href="/#skills">skills</a>
-      <a href="/cv.html">cv</a>
-      <a href="/talks.html" aria-current="page">talks</a>
-      <a href="#contact">contact</a>
-    </nav>
+    <nav class="nav" aria-label="Main">  <!-- main menu; nav is a landmark that screen readers can jump to -->
+      <a href="/#work">work</a>  <!-- home page, section work -->
+      <a href="/#experience">experience</a>  <!-- home page, section experience -->
+      <a href="/#community">community</a>  <!-- home page, section community -->
+      <a href="/#skills">skills</a>  <!-- home page, section skills -->
+      <a href="/cv.html">cv</a>  <!-- CV page -->
+      <a href="/talks.html" aria-current="page">talks</a>  <!-- this page; aria-current also turns on the red underline -->
+      <a href="#contact">contact</a>  <!-- contact section on this page -->
+    </nav>  <!-- end of nav .nav -->
+    <!-- theme button; script.js handles the click and updates the label -->
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <!-- sun icon, drawn with vector shapes; shown in dark mode -->
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+      <!-- moon icon; shown in light mode -->
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
     </button>
-  </div>
-</header>
+  </div>  <!-- end of div .header-inner -->
+</header>  <!-- end of header #site-header -->
 
-<main id="main">
-  <header class="page-head">
-    <div class="shell">
+<main id="main">  <!-- the unique content of this page; target of the skip link -->
+  <header class="page-head">  <!-- title area of the page -->
+    <div class="shell">  <!-- centred column -->
+      <!-- decorative command line; CSS adds the $ -->
       <p class="cmd"><span class="path">ls</span> talks/</p>
-      <h1>Talks<span class="dot">.</span></h1>
+      <h1>Talks<span class="dot">.</span></h1>  <!-- h1: the main heading, exactly one per page -->
+      <!-- description -->
       <p>Presentations I’ve given or am preparing — terminal tools, open source, and the occasional paper.</p>
-      <a class="back-link" href="/">back</a>
-    </div>
-  </header>
+      <a class="back-link" href="/">back</a>  <!-- back to the home page -->
+    </div>  <!-- end of div .shell -->
+  </header>  <!-- end of header .page-head -->
 
-  <section class="entries" aria-labelledby="talks-title">
-    <div class="shell">
+  <section class="entries" aria-labelledby="talks-title">  <!-- list of talks -->
+    <div class="shell">  <!-- centred column -->
+      <!-- section heading; its id gives the section its name -->
       <h2 class="sr-only" id="talks-title">Presentations</h2>
 
+      <!-- written by scripts/build.mjs; do not edit inside (talks-list) -->
       <!-- BEGIN GENERATED: talks-list -->
 <div class="entries-list">
         <a class="entry" href="https://github.com/mithun-srinivasan/intro-to-some-terminal-tools">
@@ -156,86 +191,119 @@
         </a>
       </div>
 <!-- END GENERATED: talks-list -->
-    </div>
-  </section>
+    </div>  <!-- end of div .shell -->
+  </section>  <!-- end of section .entries -->
 
+  <!-- contact section -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="shell contact-inner">
-      <div class="contact-grid">
-        <div>
+    <div class="shell contact-inner">  <!-- centred column -->
+      <div class="contact-grid">  <!-- text on the left, profiles on the right -->
+        <div>  <!-- plain box, groups one column -->
+          <!-- decorative command line; CSS adds the $ -->
           <p class="cmd"><span class="path">mail</span> --to mithun</p>
+          <!-- section heading; its id gives the section its name -->
           <h2 id="contact-title">Want a talk at your meetup?</h2>
+          <!-- invitation -->
           <p class="contact-lead">I’m happy to talk about terminal tooling, FOSS, or learning in public. Chennai first, remote works too.</p>
-          <div class="contact-email-row">
+          <div class="contact-email-row">  <!-- address and copy button -->
+            <!-- mailto: opens the mail program -->
             <a class="contact-email" href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a>
+            <!-- script.js copies data-email to the clipboard -->
             <button class="copy-btn" id="copy-email" type="button" data-email="omsaimithun@gmail.com">Copy</button>
           </div>
+          <!-- script.js writes the result here; aria-live makes screen readers say it -->
           <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <!-- booking page -->
           <a class="btn btn-cal" href="https://cal.com/mithun-srinivasan/30min" rel="noopener">book 30 minutes</a>
-          <div class="contact-meta">
-            <p>Chennai, India / IST (UTC+05:30)</p>
+          <div class="contact-meta">  <!-- place and time zone -->
+            <p>Chennai, India / IST (UTC+05:30)</p>  <!-- place and time zone -->
           </div>
-        </div>
-        <nav class="socials" aria-label="Elsewhere">
+        </div>  <!-- end of div -->
+        <nav class="socials" aria-label="Elsewhere">  <!-- profiles; also read by the terminal command socials -->
+          <!-- profile: GitHub -->
           <a class="social" href="https://github.com/mithun-srinivasan"><b>GitHub</b><span>mithun-srinivasan</span></a>
+          <!-- profile: LinkedIn -->
           <a class="social" href="https://www.linkedin.com/in/mithun-srinivasan-msec"><b>LinkedIn</b><span>mithun-srinivasan-msec</span></a>
+          <!-- profile: X -->
           <a class="social" href="https://x.com/simply_mithun"><b>X</b><span>@simply_mithun</span></a>
+          <!-- profile: Instagram -->
           <a class="social" href="https://www.instagram.com/its_mithunsrinivasan/"><b>Instagram</b><span>its_mithunsrinivasan</span></a>
+          <!-- profile: Mastodon -->
           <a class="social" href="https://mastodon.social/@mithunsrinivasan" rel="me"><b>Mastodon</b><span>@mithunsrinivasan</span></a>
+          <!-- profile: Notion -->
           <a class="social" href="https://itsmithun06.notion.site/"><b>Notion</b><span>itsmithun06.notion.site</span></a>
-        </nav>
-      </div>
-    </div>
-  </section>
-</main>
+        </nav>  <!-- end of nav .socials -->
+      </div>  <!-- end of div .contact-grid -->
+    </div>  <!-- end of div .contact-inner -->
+  </section>  <!-- end of section #contact -->
+</main>  <!-- end of main #main -->
 
-<footer class="footer">
-  <div class="shell">
-    <div class="footer-grid">
+<footer class="footer">  <!-- footer, the same on every page -->
+  <div class="shell">  <!-- centred column -->
+    <div class="footer-grid">  <!-- terminal on the left, text on the right -->
+      <!-- the working terminal; data-prompt, if set, is its prompt -->
       <div class="term-window" id="term" role="region" data-prompt="~/mithun/talks $" aria-label="Guest terminal">
-        <div class="term-head">
+        <div class="term-head">  <!-- title bar -->
+          <!-- three window dots -->
           <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <span class="term-title">~/mithun/talks</span>
+          <span class="term-title">~/mithun/talks</span>  <!-- text in the title bar -->
         </div>
+        <!-- output; role log + aria-live = new lines are read aloud; tabindex 0 = can be scrolled by keyboard -->
         <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+          <!-- script.js puts the current time here -->
           <p class="term-line term-dim" data-last-login>Last login: today on ttys001</p>
+          <!-- a line of output -->
           <p class="term-line term-ok">You are in ~/mithun/talks. The shell works here too.</p>
+          <!-- a line of output -->
           <p class="term-line term-out-text">Type <span class="term-help-key">help</span> and press Enter.</p>
         </div>
-        <form class="term-form" id="term-form">
+        <form class="term-form" id="term-form">  <!-- a form, so that Enter sends the command -->
+          <!-- name of the input for screen readers -->
           <label class="sr-only" for="term-input">Terminal command</label>
+          <!-- visible prompt -->
           <span class="term-ps1" aria-hidden="true">~/mithun/talks $</span>
+          <!-- command input; autocorrect and suggestions are off -->
           <input class="term-input" id="term-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command" aria-describedby="term-hint">
+          <!-- send button for screen readers -->
           <button class="sr-only" type="submit">Run command</button>
-        </form>
-      </div>
-      <div class="footer-copy">
-        <h3>Made in Chennai, one file at a time.</h3>
+        </form>  <!-- end of form #term-form -->
+      </div>  <!-- end of div #term -->
+      <div class="footer-copy">  <!-- text column -->
+        <h3>Made in Chennai, one file at a time.</h3>  <!-- closing line -->
+        <!-- how the site is made -->
         <p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, kept in sync by a small Node script.</p>
-        <div class="footer-links">
-          <a href="/">~/home</a>
-          <a href="/cv.html">cv</a>
-          <a href="/llms.txt">for ai</a>
+        <div class="footer-links">  <!-- links -->
+          <a href="/">~/home</a>  <!-- home page -->
+          <a href="/cv.html">cv</a>  <!-- CV page -->
+          <a href="/llms.txt">for ai</a>  <!-- text version for AI tools -->
+          <!-- GitHub profile -->
           <a href="https://github.com/mithun-srinivasan">github</a>
-          <a href="mailto:omsaimithun@gmail.com">email</a>
-        </div>
-      </div>
-    </div>
+          <a href="mailto:omsaimithun@gmail.com">email</a>  <!-- email -->
+        </div>  <!-- end of div .footer-links -->
+      </div>  <!-- end of div .footer-copy -->
+    </div>  <!-- end of div .footer-grid -->
+    <!-- tips; the terminal input refers to this text -->
     <p class="term-hint" id="term-hint">Try <b>help</b>, <b>open PROJECT</b>, <b>skills</b>, <b>experience</b>, <b>theme dark|light</b>, or <b>email</b>.</p>
+    <!-- tip for small screens -->
     <p class="term-live-hint">This terminal is live — tap it and type <b>help</b>.</p>
-    <blockquote class="footer-motto">
+    <blockquote class="footer-motto">  <!-- motto -->
+      <!-- motto in English -->
       <p>Failure is nothing till you lose the ability to try things.</p>
+      <!-- lang ta = Tamil, so the right font and pronunciation are used -->
       <p lang="ta">எல்லாம் மாறும்!!<span class="motto-emoji" aria-hidden="true">💯🏃</span></p>
     </blockquote>
-    <div class="footer-bottom">
-      <span>© 2026 Mithun Srinivasan</span>
+    <div class="footer-bottom">  <!-- last row -->
+      <span>© 2026 Mithun Srinivasan</span>  <!-- copyright -->
+      <!-- script.js shows the time in India here -->
       <span>Chennai, India / <time id="local-time">--:--</time> IST</span>
-      <span>Red, white, black. Nothing else.</span>
+      <span>Red, white, black. Nothing else.</span>  <!-- the colour rule of the design -->
     </div>
+    <!-- required on every page; check.mjs looks for this sentence -->
     <p class="ai-note">This site was built with AI assistance. I reviewed, edited, and approved the code and content.</p>
-  </div>
-</footer>
+  </div>  <!-- end of div .shell -->
+</footer>  <!-- end of footer .footer -->
 
-<script src="/assets/js/script.js?v=282f7d3d" defer></script>
-</body>
-</html>
+<!-- shared behaviour; defer = run after the page has been read -->
+<script src="/assets/js/script.js?v=e3c83847" defer></script>
+</body>  <!-- end of body -->
+</html>  <!-- end of html -->

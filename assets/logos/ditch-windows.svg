@@ -1,19 +1,30 @@
+<!-- an SVG is a picture written as code; viewBox sets its coordinate grid (left, top, width, height) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ditch-windows">
   <!-- stick figure, winding up a throw -->
-  <circle cx="15" cy="17" r="4.5" fill="#f4f2ee"/>
+  <circle cx="15" cy="17" r="4.5" fill="#f4f2ee"/>  <!-- head -->
+  <!-- body -->
   <path d="M15 23v14" stroke="#f4f2ee" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- both legs -->
   <path d="M15 37l-6.5 13M15 37l6.5 13" stroke="#f4f2ee" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- one arm -->
   <path d="M15 27l-5.5 6" stroke="#f4f2ee" stroke-width="4" stroke-linecap="round"/>
+  <!-- throwing arm -->
   <path d="M16 26l15-6" stroke="#f4f2ee" stroke-width="4.5" stroke-linecap="round"/>
   <!-- four-pane window, tumbling into the bin -->
-  <g transform="rotate(-18 40 16)">
+  <g transform="rotate(-18 40 16)">  <!-- g = group; the whole window is turned by 18 degrees -->
+    <!-- top left pane -->
     <rect x="31" y="7" width="8" height="8" fill="#f4f2ee"/>
+    <!-- top right pane -->
     <rect x="41" y="7" width="8" height="8" fill="#f4f2ee"/>
+    <!-- bottom left pane -->
     <rect x="31" y="17" width="8" height="8" fill="#f4f2ee"/>
+    <!-- bottom right pane, in red -->
     <rect x="41" y="17" width="8" height="8" fill="#c1121f"/>
   </g>
   <!-- trash can -->
+  <!-- lid -->
   <rect x="37" y="33" width="24" height="5" rx="1" fill="#f4f2ee"/>
-  <path d="M39 40l2.5 17h17L61 40z" fill="#f4f2ee"/>
+  <path d="M39 40l2.5 17h17L61 40z" fill="#f4f2ee"/>  <!-- bin -->
+  <!-- two lines on the bin -->
   <path d="M45 44v9M53 44v9" stroke="#050505" stroke-width="2" stroke-linecap="round"/>
 </svg>

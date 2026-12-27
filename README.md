@@ -13,6 +13,8 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 - `404.html` — static not-found page (`noindex`).
 - `manifest.webmanifest`, `sitemap.xml`, and `robots.txt` — static site metadata.
 
+New to web development? Start with [`docs/`](docs/README.md): short chapters with diagrams that go with the comments in the code.
+
 ## Structure
 
 ```text
@@ -37,6 +39,13 @@ Live at <https://mithunsrinivasan.is-a.dev>.
 ├── .github/
 │   └── workflows/
 │       └── build.yml
+├── docs/
+│   ├── README.md
+│   ├── 01-big-picture.md
+│   ├── 02-html.md
+│   ├── 03-css.md
+│   ├── 04-javascript.md
+│   └── 05-build-and-publish.md
 ├── content/
 │   └── talks.json
 ├── scripts/

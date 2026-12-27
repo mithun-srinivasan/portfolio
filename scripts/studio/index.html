@@ -1,226 +1,296 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>  <!-- tells the browser to use modern HTML rules -->
+<html lang="en" data-theme="dark">  <!-- root element: page language, and the theme style.css reads -->
+<head>  <!-- information about the page, not visible itself -->
+<meta charset="utf-8">  <!-- text encoding; utf-8 covers every language, including Tamil -->
+<!-- phones: use the real screen width; viewport-fit lets the page reach behind the notch -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio · Mithun Srinivasan</title>
+<title>Studio · Mithun Srinivasan</title>  <!-- text on the browser tab and in search results -->
+<!-- tab icon as a vector, sharp at any size -->
 <link rel="icon" href="/assets/images/site-icon.svg" type="image/svg+xml">
+<!-- the shared stylesheet; build.mjs changes the part after ?v so browsers fetch new versions -->
 <link rel="stylesheet" href="/assets/css/style.css">
+<!-- styles used only on this page -->
 <style>
-  :root{color-scheme:dark}
+  :root{color-scheme:dark}  /* dark form controls */
+  /* black page */
   body{background:#050505;color:#f4f2ee;font-family:"JetBrains Mono",ui-monospace,monospace;margin:0}
+  /* wide centred column */
   .shell-wide{max-width:1500px;margin:0 auto;padding:1.2rem}
+  /* top row */
   header.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;border-bottom:1px solid #2c2c2c;padding-bottom:.8rem;margin-bottom:1rem}
+  /* title */
   header.bar h1{font-size:1rem;margin:0;letter-spacing:.02em}
-  header.bar h1 span{color:#e23b49}
-  .acts{display:flex;flex-wrap:wrap;gap:.4rem}
+  header.bar h1 span{color:#e23b49}  /* red $ */
+  .acts{display:flex;flex-wrap:wrap;gap:.4rem}  /* button row */
+  /* button look */
   button,.btn{font:inherit;font-size:.8rem;padding:.45rem .8rem;border:1px solid #3a3a3a;background:#101010;color:#f4f2ee;cursor:pointer;border-radius:3px}
-  button:hover{border-color:#e23b49;color:#fff}
-  button:disabled{opacity:.45;cursor:not-allowed}
+  button:hover{border-color:#e23b49;color:#fff}  /* red border on hover */
+  button:disabled{opacity:.45;cursor:not-allowed}  /* greyed out */
+  /* delete button is redder on hover */
   button.danger:hover{border-color:#e23b49;background:#2a0a0d}
+  /* list, form, output */
   .grid{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+  /* one column on small screens */
   @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+  /* box */
   .panel{border:1px solid #2c2c2c;background:#0a0a0a;border-radius:4px;overflow:hidden}
+  /* heading of a box */
   .panel h2{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#8b8b8b;margin:0;padding:.6rem .8rem;border-bottom:1px solid #2c2c2c}
-  .list{max-height:70vh;overflow:auto}
+  .list{max-height:70vh;overflow:auto}  /* scrolls when long */
+  /* one talk in the list */
   .list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #1c1c1c;border-radius:0;background:transparent;padding:.6rem .8rem;font-size:.8rem}
+  /* the open talk has a red bar */
   .list button.active{background:#17090b;box-shadow:inset 2px 0 0 #e23b49}
+  /* second line: date and event */
   .list .meta{display:block;color:#7c7c7c;font-size:.7rem;margin-top:.2rem}
+  /* small label */
   .badge{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.05rem .35rem;border:1px solid #3a3a3a;color:#8b8b8b;margin-left:.35rem;border-radius:2px}
-  .badge.draft{color:#e23b49;border-color:#e23b49}
-  form{padding:.8rem;display:grid;gap:.6rem}
+  .badge.draft{color:#e23b49;border-color:#e23b49}  /* red for drafts */
+  form{padding:.8rem;display:grid;gap:.6rem}  /* form with gaps between fields */
+  /* label above its field */
   label{display:grid;gap:.25rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8b8b8b}
+  /* field look */
   input,select{font:inherit;font-size:.85rem;padding:.45rem .55rem;border:1px solid #2c2c2c;background:#050505;color:#f4f2ee;border-radius:3px;width:100%;box-sizing:border-box}
+  /* red outline while typing */
   input:focus{outline:2px solid #78080f;outline-offset:1px}
+  /* two fields side by side */
   .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  /* output box; pre-wrap keeps line breaks and wraps long lines */
   .out{margin:0;padding:.8rem;font-size:.75rem;line-height:1.5;white-space:pre-wrap;max-height:70vh;overflow:auto;color:#b9b9b9}
-  .ok{color:#8bd18b}
-  .err{color:#e23b49}
+  .ok{color:#8bd18b}  /* success */
+  .err{color:#e23b49}  /* error */
+  /* help text */
   .hint{font-size:.7rem;color:#7c7c7c;margin:0;padding:0 .8rem .8rem}
+  /* dialog box */
   dialog{border:1px solid #3a3a3a;background:#0a0a0a;color:#f4f2ee;font:inherit;font-size:.85rem;max-width:44rem}
-  dialog::backdrop{background:rgba(0,0,0,.75)}
-  dialog form{display:block;padding:0}
-</style>
-</head>
-<body>
-<div class="shell-wide">
-  <header class="bar">
+  dialog::backdrop{background:rgba(0,0,0,.75)}  /* dark layer behind it */
+  dialog form{display:block;padding:0}  /* form inside a dialog */
+</style>  <!-- end of the page styles -->
+</head>  <!-- end of head -->
+<body>  <!-- everything visible starts here -->
+<div class="shell-wide">  <!-- outer column -->
+  <header class="bar">  <!-- title and buttons -->
+    <!-- h1: the main heading, exactly one per page -->
     <h1>~/mithun/studio <span>$</span> content/talks.json</h1>
-    <div class="acts">
+    <div class="acts">  <!-- buttons -->
+      <!-- start an empty talk -->
       <button id="new-talk" type="button">new talk</button>
+      <!-- check the site -->
       <button id="build" type="button">build + check</button>
-      <button id="publish" type="button">publish</button>
+      <button id="publish" type="button">publish</button>  <!-- put the changes online -->
     </div>
-  </header>
+  </header>  <!-- end of header .bar -->
 
-  <div class="grid">
-    <section class="panel">
-      <h2>talks</h2>
-      <div class="list" id="list"></div>
+  <div class="grid">  <!-- three columns: list, form, output -->
+    <section class="panel">  <!-- one column -->
+      <h2>talks</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+      <div class="list" id="list"></div>  <!-- the script fills in the talks -->
+      <!-- help text -->
       <p class="hint">drafts stay off talks.html and the sitemap until you clear <b>draft</b>.</p>
     </section>
 
-    <section class="panel">
-      <h2 id="editor-title">talk</h2>
-      <form id="talk-form" hidden>
-        <label>title<input name="title" required></label>
-        <div class="row">
+    <section class="panel">  <!-- one column -->
+      <h2 id="editor-title">talk</h2>  <!-- section heading; its id gives the section its name -->
+      <form id="talk-form" hidden>  <!-- form; hidden until a talk is chosen -->
+        <label>title<input name="title" required></label>  <!-- field; required = the browser refuses an empty one -->
+        <div class="row">  <!-- two fields side by side -->
+          <!-- field; required = the browser refuses an empty one -->
           <label>date (YYYY-MM or YYYY-MM-DD)<input name="date" placeholder="2026-10" required></label>
+          <!-- field; required = the browser refuses an empty one -->
           <label>event<input name="event" required></label>
         </div>
-        <div class="row">
-          <label>location<input name="location"></label>
+        <div class="row">  <!-- two fields side by side -->
+          <label>location<input name="location"></label>  <!-- optional field -->
+          <!-- optional field -->
           <label>link label<input name="linkLabel" placeholder="view →"></label>
         </div>
+        <!-- field; required = the browser refuses an empty one -->
         <label>url (slides, video or repo)<input name="url" type="url" required></label>
+        <!-- label of the checkbox -->
         <label style="display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;color:#f4f2ee;font-size:.8rem">
+          <!-- draft = not shown on the site -->
           <input type="checkbox" name="draft" style="width:auto"> draft
         </label>
-        <div class="acts">
-          <button type="submit">save talk</button>
+        <div class="acts">  <!-- buttons -->
+          <button type="submit">save talk</button>  <!-- save -->
+          <!-- delete; type button = does not send the form -->
           <button type="button" class="danger" id="delete-talk">delete talk</button>
         </div>
+        <!-- help text -->
         <p class="hint">the date must be real. If the month is unknown, leave the talk as a draft.</p>
-      </form>
-    </section>
+      </form>  <!-- end of form #talk-form -->
+    </section>  <!-- end of section .panel -->
 
-    <section class="panel">
-      <h2>output</h2>
-      <pre class="out" id="out">ready.</pre>
+    <section class="panel">  <!-- one column -->
+      <h2>output</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+      <pre class="out" id="out">ready.</pre>  <!-- results; pre keeps line breaks -->
     </section>
-  </div>
-</div>
+  </div>  <!-- end of div .grid -->
+</div>  <!-- end of div .shell-wide -->
 
+<!-- inline script: runs right here, before the browser continues -->
 <script>
-(() => {
-  "use strict";
+(() => {  // runs at once and keeps its variables private
+  "use strict";  // strict mode catches typos
+  // the secret from ?token=... in the address
   const token = new URLSearchParams(location.search).get("token") || "";
-  const list = document.getElementById("list");
-  const out = document.getElementById("out");
-  const talkForm = document.getElementById("talk-form");
+  const list = document.getElementById("list");  // list box
+  const out = document.getElementById("out");  // output box
+  const talkForm = document.getElementById("talk-form");  // form
+  // heading of the form
   const editorTitle = document.getElementById("editor-title");
 
-  let state = { talks: [], today: "" };
-  let current = null; // { index }
+  let state = { talks: [], today: "" };  // data from the server
+  let current = null; // { index }  // which talk is open; null = none
 
-  const say = (text, bad) => {
-    out.textContent = text;
-    out.className = bad ? "out err" : "out ok";
+  const say = (text, bad) => {  // show a message; bad = true for errors
+    out.textContent = text;  // as plain text
+    out.className = bad ? "out err" : "out ok";  // green or red
   };
 
-  async function api(path, options = {}) {
+  async function api(path, options = {}) {  // send a request to studio.mjs
+    // add the token to the address
     const url = `/api/${path}${path.includes("?") ? "&" : "?"}token=${encodeURIComponent(token)}`;
-    const response = await fetch(url, options);
+    const response = await fetch(url, options);  // send it and wait
+    // read the JSON; use a fallback if it is not JSON
     const data = await response.json().catch(() => ({ error: "bad response" }));
+    // turn error statuses into real errors, with the details attached
     if (!response.ok) throw Object.assign(new Error(data.error || "request failed"), { data });
-    return data;
+    return data;  // the answer
   }
 
-  const postJSON = (path, body) => api(path, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
+  const postJSON = (path, body) => api(path, {  // send data
+    method: "POST",  // POST = change something
+    headers: { "content-type": "application/json" },  // announce JSON
+    body: JSON.stringify(body),  // data as text
   });
 
-  function renderList() {
-    list.innerHTML = "";
-    state.talks.forEach((talk, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
+  function renderList() {  // draw the list again
+    list.innerHTML = "";  // empty it
+    state.talks.forEach((talk, index) => {  // one button per talk
+      const button = document.createElement("button");  // create it
+      button.type = "button";  // not a submit button
+      // highlight the open talk
       button.className = current && current.index === index ? "active" : "";
+      // title, label, date and event; text is escaped first
       button.innerHTML = `${escapeHtml(talk.title)}<span class="badge ${talk.draft ? "draft" : ""}">${talk.draft ? "draft" : "talk"}</span><span class="meta">${escapeHtml(talk.date || "")} · ${escapeHtml(talk.event || "")}</span>`;
+      // open it on click
       button.addEventListener("click", () => openTalk(talk, index));
-      list.append(button);
+      list.append(button);  // add it
     });
+    // no talks
     if (!list.children.length) list.innerHTML = '<p class="hint">nothing here yet.</p>';
-  }
+  }  // end of: function renderList()
 
-  function escapeHtml(value) {
+  function escapeHtml(value) {  // make text safe for HTML
+    // replace the special characters
     return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  const field = (form, name) => form.elements[name];
+  const field = (form, name) => form.elements[name];  // find a field by its name
 
-  function openTalk(talk, index) {
-    current = { index };
-    talkForm.hidden = false;
-    editorTitle.textContent = "talk";
-    field(talkForm, "title").value = talk.title || "";
-    field(talkForm, "date").value = talk.date || "";
-    field(talkForm, "event").value = talk.event || "";
+  function openTalk(talk, index) {  // put a talk into the form
+    current = { index };  // remember its position
+    talkForm.hidden = false;  // show the form
+    editorTitle.textContent = "talk";  // heading
+    field(talkForm, "title").value = talk.title || "";  // title
+    field(talkForm, "date").value = talk.date || "";  // date
+    field(talkForm, "event").value = talk.event || "";  // event
+    // place
     field(talkForm, "location").value = talk.location || "";
+    // link text
     field(talkForm, "linkLabel").value = talk.linkLabel || "view →";
-    field(talkForm, "url").value = talk.url || "";
-    field(talkForm, "draft").checked = !!talk.draft;
-    renderList();
-    say("edit the talk, then save. builds run on save.");
-  }
+    field(talkForm, "url").value = talk.url || "";  // link
+    field(talkForm, "draft").checked = !!talk.draft;  // "!!" turns anything into true or false
+    renderList();  // update the highlight
+    say("edit the talk, then save. builds run on save.");  // hint
+  }  // end of: function openTalk(talk, index)
 
-  function newTalk() {
+  function newTalk() {  // empty form with sensible defaults
+    // -1 = not saved yet; new talks start as drafts
     openTalk({ title: "", date: state.today.slice(0, 7), event: "", location: "Chennai", linkLabel: "view →", url: "", draft: true }, -1);
-    field(talkForm, "title").focus();
+    field(talkForm, "title").focus();  // ready to type
   }
 
-  async function load() {
-    state = await api("state");
-    renderList();
+  async function load() {  // get the data
+    state = await api("state");  // ask the server
+    renderList();  // draw the list
   }
 
   /* ---------- wiring ---------- */
 
+  // "new talk" button
   document.getElementById("new-talk").addEventListener("click", newTalk);
 
-  talkForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    try {
-      say("saving…");
+  talkForm.addEventListener("submit", async (event) => {  // "save talk" button
+    event.preventDefault();  // do not reload the page
+    try {  // the server may refuse
+      say("saving…");  // show progress
+      // all fields as one object
       const data = Object.fromEntries(new FormData(talkForm).entries());
-      data.index = current ? current.index : -1;
-      data.draft = field(talkForm, "draft").checked;
-      const saved = await postJSON("talk", data);
-      current = { index: saved.index };
+      data.index = current ? current.index : -1;  // which talk to replace
+      data.draft = field(talkForm, "draft").checked;  // the real true or false of the checkbox
+      const saved = await postJSON("talk", data);  // send
+      current = { index: saved.index };  // it now has a position
+      // build output, red if the build failed
       say(`saved talk\n${saved.build.output}`, saved.build.code !== 0);
-      await load();
-    } catch (error) {
-      say(`save: ${error.message}`, true);
+      await load();  // refresh the list
+    } catch (error) {  // refused
+      say(`save: ${error.message}`, true);  // show why
     }
-  });
+  });  // end of: talkForm.addEventListener("submit", async (event)
 
+  // "delete talk" button
   document.getElementById("delete-talk").addEventListener("click", async () => {
-    if (!current || current.index < 0) return;
+    if (!current || current.index < 0) return;  // nothing to delete
+    // ask first
     if (!window.confirm("remove this talk from content/talks.json ?")) return;
-    try {
+    try {  // the server may refuse
+      // send
       const result = await postJSON("delete", { index: current.index });
-      current = null;
-      talkForm.hidden = true;
+      current = null;  // nothing is open now
+      talkForm.hidden = true;  // hide the form
+      // show the build output
       say(`deleted\n${result.build.output}`, result.build.code !== 0);
-      await load();
+      await load();  // refresh the list
+    // show why it failed
     } catch (error) { say(`delete: ${error.message}`, true); }
-  });
+  });  // end of: document.getElementById("delete-talk").addEventListener("cli
 
+  // "build + check" button
   document.getElementById("build").addEventListener("click", async () => {
-    try {
-      say("building…");
+    try {  // may fail
+      say("building…");  // show progress
+      // run the checks
       const result = await postJSON("run", { what: "check" });
-      say(result.output, !result.ok);
+      say(result.output, !result.ok);  // red if there were problems
+    // show why it failed
     } catch (error) { say(`check: ${error.message}`, true); }
   });
 
+  // "publish" button
   document.getElementById("publish").addEventListener("click", async () => {
+    // ask first
     if (!window.confirm("build, check, commit and push to main?")) return;
-    try {
-      say("publishing…");
+    try {  // may be refused
+      say("publishing…");  // show progress
+      // send
       const result = await postJSON("run", { what: "publish" });
+      // show the log and the address
       say(`${result.committed}\n\n${result.pushed}\n\nlive: ${result.url}`, !result.pushOk);
-    } catch (error) {
+    } catch (error) {  // refused
+      // list unrelated files, if that was the reason
       const extra = error.data && error.data.unrelated ? `\nunrelated changes:\n${error.data.unrelated.join("\n")}` : "";
+      // add the log, if there is one
       const log = error.data && error.data.output ? `\n\n${error.data.output}` : "";
+      // show everything
       say(`publish: ${error.message}${extra}${log}`, true);
     }
-  });
+  });  // end of: document.getElementById("publish").addEventListener("click",
 
+  // start: load the talks
   load().catch((error) => say(`load: ${error.message}`, true));
 })();
-</script>
-</body>
-</html>
+</script>  <!-- end of the script or data block -->
+</body>  <!-- end of body -->
+</html>  <!-- end of html -->

@@ -1,4 +1,6 @@
+<!-- an SVG is a picture written as code; viewBox sets its coordinate grid (left, top, width, height) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 22 22" role="img" aria-label="sticker-brains">
+  <!-- four-leaf outline made from curves -->
   <path d="M16 11C11 3 3 11 11 16C3 21 11 29 16 21C21 29 29 21 21 16C29 11 21 3 16 11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
-  <circle cx="16" cy="16" r="2.8" fill="#e23b49"/>
+  <circle cx="16" cy="16" r="2.8" fill="#e23b49"/>  <!-- red dot in the centre -->
 </svg>

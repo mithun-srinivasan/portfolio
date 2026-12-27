@@ -1,102 +1,147 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>  <!-- tells the browser to use modern HTML rules -->
+<html lang="en" data-theme="dark">  <!-- root element: page language, and the theme style.css reads -->
+<head>  <!-- information about the page, not visible itself -->
+<meta charset="utf-8">  <!-- text encoding; utf-8 covers every language, including Tamil -->
+<!-- phones: use the real screen width; viewport-fit lets the page reach behind the notch -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page not found · Mithun Srinivasan</title>
-<meta name="author" content="Mithun Srinivasan">
-<meta name="robots" content="noindex,follow">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#050505">
+<title>Page not found · Mithun Srinivasan</title>  <!-- text on the browser tab and in search results -->
+<meta name="author" content="Mithun Srinivasan">  <!-- who made the page -->
+<meta name="robots" content="noindex,follow">  <!-- keep this page out of search results, but follow its links -->
+<meta name="color-scheme" content="dark light">  <!-- the page supports dark and light -->
+<meta name="theme-color" content="#050505">  <!-- colour of the browser toolbar on phones; script.js updates it -->
+<!-- summary shown under the title in search results -->
 <meta name="description" content="This page is not here. Return to Mithun Srinivasan’s portfolio, CV, and talks.">
-<meta property="og:type" content="website">
+<meta property="og:type" content="website">  <!-- preview: kind of page -->
+<!-- preview: title -->
 <meta property="og:title" content="Page not found · Mithun Srinivasan">
+<!-- preview: text -->
 <meta property="og:description" content="This page is not here. Return to Mithun Srinivasan’s portfolio, CV, and talks.">
+<!-- preview: address -->
 <meta property="og:url" content="https://mithunsrinivasan.is-a.dev/404.html">
-<meta property="og:site_name" content="Mithun Srinivasan">
+<meta property="og:site_name" content="Mithun Srinivasan">  <!-- preview: name of the site -->
+<!-- preview: picture, needs a full address -->
 <meta property="og:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">  <!-- preview: picture width in px -->
+<meta property="og:image:height" content="630">  <!-- preview: picture height in px -->
+<meta name="twitter:card" content="summary_large_image">  <!-- the same for X: show a large picture -->
+<!-- X: title -->
 <meta name="twitter:title" content="Page not found · Mithun Srinivasan">
+<!-- X: text -->
 <meta name="twitter:description" content="This page is not here. Return to Mithun Srinivasan’s portfolio, CV, and talks.">
+<!-- X: picture -->
 <meta name="twitter:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<!-- tab icon for older browsers -->
 <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+<!-- tab icon as a vector, sharp at any size -->
 <link rel="icon" href="/assets/images/site-icon.svg" type="image/svg+xml">
+<!-- larger icon for phones -->
 <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<!-- rel me = this profile belongs to the same person as this site -->
 <link rel="me" href="https://mastodon.social/@mithunsrinivasan">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">  <!-- name, colours and icons for installing the site like an app -->
+<!-- icon when saved to an iPhone home screen -->
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<!-- inline script: runs right here, before the browser continues -->
 <script>
-  (() => {
-    try {
+  (() => {  // set the theme before anything is drawn, so nothing flashes
+    try {  // reading storage can fail
+      // only a saved "light" gives light; anything else means dark
       document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
-    } catch {
-      document.documentElement.dataset.theme = "dark";
+    } catch {  // storage blocked
+      document.documentElement.dataset.theme = "dark";  // use the default
     }
   })();
-</script>
+</script>  <!-- end of the script or data block -->
+<!-- load the font early, so text does not change its look later -->
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=282f7d3d">
+<!-- the shared stylesheet; build.mjs changes the part after ?v so browsers fetch new versions -->
+<link rel="stylesheet" href="/assets/css/style.css?v=e3c83847">
+<!-- Open Graph (og) tags build the preview when the link is shared; this one is the language -->
 <meta property="og:locale" content="en_IN">
+<!-- preview: picture description for screen readers -->
 <meta property="og:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
-<meta name="twitter:site" content="@simply_mithun">
-<meta name="twitter:creator" content="@simply_mithun">
+<meta name="twitter:site" content="@simply_mithun">  <!-- X account of the site -->
+<meta name="twitter:creator" content="@simply_mithun">  <!-- X account of the author -->
+<!-- X: picture description -->
 <meta name="twitter:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" id="site-header">
-  <div class="shell header-inner">
+</head>  <!-- end of head -->
+<body>  <!-- everything visible starts here -->
+<a class="skip-link" href="#main">Skip to content</a>  <!-- first Tab stop: keyboard users can jump over the menu -->
+<header class="site-header" id="site-header">  <!-- top bar; stays visible while scrolling -->
+  <div class="shell header-inner">  <!-- shell = centred column shared by all sections -->
+    <!-- logo and name, link to the home page; aria-label is what screen readers say -->
     <a class="brand" href="/" aria-label="Mithun Srinivasan, home"><img class="brand-mark" src="/assets/images/site-icon.svg" alt="" width="30" height="30" aria-hidden="true" loading="eager"><span class="brand-text"><span class="brand-dim">~/</span>mithun<span class="brand-dim">/404</span><span class="brand-caret" aria-hidden="true"></span></span></a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label="Main">  <!-- main menu; nav is a landmark that screen readers can jump to -->
+      <!-- menu links; /# = a section on the home page -->
       <a href="/#work">work</a><a href="/#experience">experience</a><a href="/#community">community</a><a href="/#skills">skills</a><a href="/cv.html">cv</a><a href="/talks.html">talks</a><a href="#contact">contact</a>
     </nav>
 
+    <!-- theme button; script.js handles the click and updates the label -->
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <!-- sun icon, drawn with vector shapes; shown in dark mode -->
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+      <!-- moon icon; shown in light mode -->
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
     </button>
-  </div>
-</header>
+  </div>  <!-- end of div .header-inner -->
+</header>  <!-- end of header #site-header -->
 
-<main id="main">
-  <header class="page-head">
-    <div class="shell">
-      <p class="cmd"><span class="path">cd</span> /404</p>
-      <h1>Page not found<span class="dot">.</span></h1>
+<main id="main">  <!-- the unique content of this page; target of the skip link -->
+  <header class="page-head">  <!-- title area of the page -->
+    <div class="shell">  <!-- centred column -->
+      <p class="cmd"><span class="path">cd</span> /404</p>  <!-- decorative command line; CSS adds the $ -->
+      <h1>Page not found<span class="dot">.</span></h1>  <!-- h1: the main heading, exactly one per page -->
+      <!-- a picture of a terminal; the working one is in the footer -->
       <div class="term-window nf-term" id="term-404" role="region" aria-label="Not found">
+        <!-- title bar -->
         <div class="term-head"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="term-title">~/mithun/404</span></div>
+        <!-- output; role log + aria-live = new lines are read aloud; tabindex 0 = can be scrolled by keyboard -->
         <div class="term-out" id="term-out-404" tabindex="0">
+          <!-- a line of output -->
           <p class="term-line term-out-text">cd: no such file or directory: /404</p>
+          <!-- a line of output -->
           <p class="term-line term-out-text">Nothing lives at this address.</p>
+          <!-- a line of output -->
           <p class="term-line term-out-text">Try: <a href="/">~/home</a> · <a href="/cv.html">cv</a> · <a href="/talks.html">talks</a> · <a href="#term">the shell below</a></p>
         </div>
-      </div>
-    </div>
-  </header>
+      </div>  <!-- end of div #term-404 -->
+    </div>  <!-- end of div .shell -->
+  </header>  <!-- end of header .page-head -->
+  <!-- decorative command line; CSS adds the $ -->
   <section class="contact" id="contact" aria-labelledby="contact-title"><div class="shell contact-inner"><div class="contact-grid"><div><p class="cmd"><span class="path">mail</span> --to mithun</p><h2 id="contact-title">need a hand?</h2><p class="contact-lead"><a href="mailto:omsaimithun@gmail.com">email mithun</a>.</p></div></div></div></section>
-</main>
-<footer class="footer">
-  <div class="shell">
-    <div class="footer-grid">
+</main>  <!-- end of main #main -->
+<footer class="footer">  <!-- footer, the same on every page -->
+  <div class="shell">  <!-- centred column -->
+    <div class="footer-grid">  <!-- terminal on the left, text on the right -->
+      <!-- the working terminal; data-prompt, if set, is its prompt -->
       <div class="term-window" id="term" role="region" data-prompt="~/mithun/404 $" aria-label="Guest terminal">
+        <!-- title bar -->
         <div class="term-head"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="term-title">~/mithun/404</span></div>
+        <!-- output; role log + aria-live = new lines are read aloud; tabindex 0 = can be scrolled by keyboard -->
         <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"><p class="term-line term-dim" data-last-login>Last login: today on ttys001</p><p class="term-line term-ok">You are in ~/404. The shell works here too.</p><p class="term-line term-out-text">Type <span class="term-help-key">help</span> and press Enter.</p></div>
+        <!-- a form, so that Enter sends the command -->
         <form class="term-form" id="term-form"><label class="sr-only" for="term-input">Terminal command</label><span class="term-ps1" aria-hidden="true">~/mithun/404 $</span><input class="term-input" id="term-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command" aria-describedby="term-hint"><button class="sr-only" type="submit">Run command</button></form>
       </div>
+      <!-- text column -->
       <div class="footer-copy"><h3>Made in Chennai, one file at a time.</h3><p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, kept in sync by a small Node script.</p><div class="footer-links"><a href="/">~/home</a><a href="/cv.html">cv</a><a href="/talks.html">talks</a><a href="/llms.txt">for ai</a><a href="https://github.com/mithun-srinivasan">github</a><a href="mailto:omsaimithun@gmail.com">email</a></div></div>
-    </div>
+    </div>  <!-- end of div .footer-grid -->
+    <!-- tips; the terminal input refers to this text -->
     <p class="term-hint" id="term-hint">Try <b>help</b>, <b>open PROJECT</b>, <b>skills</b>, <b>experience</b>, <b>theme dark|light</b>, or <b>email</b>.</p>
+    <!-- tip for small screens -->
     <p class="term-live-hint">This terminal is live — tap it and type <b>help</b>.</p>
-    <blockquote class="footer-motto">
+    <blockquote class="footer-motto">  <!-- motto -->
+      <!-- motto in English -->
       <p>Failure is nothing till you lose the ability to try things.</p>
+      <!-- lang ta = Tamil, so the right font and pronunciation are used -->
       <p lang="ta">எல்லாம் மாறும்!!<span class="motto-emoji" aria-hidden="true">💯🏃</span></p>
     </blockquote>
+    <!-- last row -->
     <div class="footer-bottom"><span>© 2026 Mithun Srinivasan</span><span>Chennai, India / <time id="local-time">--:--</time> IST</span><span>Red, white, black. Nothing else.</span></div>
+    <!-- required on every page; check.mjs looks for this sentence -->
     <p class="ai-note">This site was built with AI assistance. I reviewed, edited, and approved the code and content.</p>
-  </div>
-</footer>
-<script src="/assets/js/script.js?v=282f7d3d" defer></script>
-</body>
-</html>
+  </div>  <!-- end of div .shell -->
+</footer>  <!-- end of footer .footer -->
+<!-- shared behaviour; defer = run after the page has been read -->
+<script src="/assets/js/script.js?v=e3c83847" defer></script>
+</body>  <!-- end of body -->
+</html>  <!-- end of html -->

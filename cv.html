@@ -1,51 +1,76 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>  <!-- tells the browser to use modern HTML rules -->
+<html lang="en" data-theme="dark">  <!-- root element: page language, and the theme style.css reads -->
+<head>  <!-- information about the page, not visible itself -->
+<meta charset="utf-8">  <!-- text encoding; utf-8 covers every language, including Tamil -->
+<!-- phones: use the real screen width; viewport-fit lets the page reach behind the notch -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mithun Srinivasan · CV and Résumé</title>
-<meta name="author" content="Mithun Srinivasan">
+<title>Mithun Srinivasan · CV and Résumé</title>  <!-- text on the browser tab and in search results -->
+<meta name="author" content="Mithun Srinivasan">  <!-- who made the page -->
+<!-- search engines may list this page and show large previews -->
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark light">  <!-- the page supports dark and light -->
+<meta name="theme-color" content="#050505">  <!-- colour of the browser toolbar on phones; script.js updates it -->
+<!-- summary shown under the title in search results -->
 <meta name="description" content="CV of Mithun Srinivasan, CSE student in Chennai and Technical Consultant at Upfinity: experience, Go and TypeScript projects, open source, certifications.">
+<!-- tab icon for older browsers -->
 <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+<!-- tab icon as a vector, sharp at any size -->
 <link rel="icon" href="/assets/images/site-icon.svg" type="image/svg+xml">
+<!-- larger icon for phones -->
 <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<!-- rel me = this profile belongs to the same person as this site -->
 <link rel="me" href="https://mastodon.social/@mithunsrinivasan">
+<!-- inline script: runs right here, before the browser continues -->
 <script>
-  (() => {
-    try {
-      const saved = localStorage.getItem("theme");
+  (() => {  // set the theme before anything is drawn, so nothing flashes
+    try {  // reading storage can fail
+      const saved = localStorage.getItem("theme");  // the visitor's saved choice, or null
+      // only "light" gives light; anything else means dark
       document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
-    } catch {
-      document.documentElement.dataset.theme = "dark";
+    } catch {  // storage blocked
+      document.documentElement.dataset.theme = "dark";  // use the default
     }
   })();
-</script>
+</script>  <!-- end of the script or data block -->
+<!-- load the font early, so text does not change its look later -->
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the one official address of this page -->
 <link rel="canonical" href="https://mithunsrinivasan.is-a.dev/cv.html">
+<!-- icon when saved to an iPhone home screen -->
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">  <!-- name, colours and icons for installing the site like an app -->
+<!-- the same information as plain text, for AI tools -->
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<!-- Open Graph (og) tags build the preview when the link is shared; this one is the language -->
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mithun Srinivasan">
+<meta property="og:type" content="website">  <!-- preview: kind of page -->
+<meta property="og:site_name" content="Mithun Srinivasan">  <!-- preview: name of the site -->
+<!-- preview: title -->
 <meta property="og:title" content="Mithun Srinivasan · CV and Résumé">
+<!-- preview: text -->
 <meta property="og:description" content="CV of Mithun Srinivasan, CSE student in Chennai and Technical Consultant at Upfinity: experience, Go and TypeScript projects, open source, certifications.">
+<!-- preview: address -->
 <meta property="og:url" content="https://mithunsrinivasan.is-a.dev/cv.html">
+<!-- preview: picture, needs a full address -->
 <meta property="og:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<!-- preview: picture description for screen readers -->
 <meta property="og:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@simply_mithun">
-<meta name="twitter:creator" content="@simply_mithun">
+<meta property="og:image:width" content="1200">  <!-- preview: picture width in px -->
+<meta property="og:image:height" content="630">  <!-- preview: picture height in px -->
+<meta name="twitter:card" content="summary_large_image">  <!-- the same for X: show a large picture -->
+<meta name="twitter:site" content="@simply_mithun">  <!-- X account of the site -->
+<meta name="twitter:creator" content="@simply_mithun">  <!-- X account of the author -->
+<!-- X: title -->
 <meta name="twitter:title" content="Mithun Srinivasan · CV and Résumé">
+<!-- X: text -->
 <meta name="twitter:description" content="CV of Mithun Srinivasan, CSE student in Chennai and Technical Consultant at Upfinity: experience, Go and TypeScript projects, open source, certifications.">
+<!-- X: picture -->
 <meta name="twitter:image" content="https://mithunsrinivasan.is-a.dev/assets/images/og-image.png">
+<!-- X: picture description -->
 <meta name="twitter:image:alt" content="Mithun Srinivasan portfolio share card in a terminal style">
+<!-- other sites only learn the domain visitors came from, not the full address -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- JSON-LD: facts about the page for search engines. JSON cannot hold comments; see docs/02-html.md -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,332 +111,455 @@
     }
   ]
 }
-</script>
+</script>  <!-- end of the script or data block -->
+<!-- styles used only on this page -->
 <style>
   /* cv page: printable resume sheet, red / white / black */
+  /* button row */
   .cv-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  /* the back link is as tall as the button */
   .cv-actions .back-link{margin-top:0;min-height:46px;display:inline-flex;align-items:center;padding-inline:1rem}
+  /* the sheet: its own variables override the site's, so it stays white in dark mode */
   .cv-paper{--ink:#0a0a0a;--soft:#3d3d3d;--rule:#d9d9d9;--accent:#78080f;background:#fff;color:var(--ink);max-width:900px;margin:0 auto;padding:clamp(1.4rem,4.5vw,3.2rem);border:1px solid #000;box-shadow:8px 8px 0 var(--blood,#78080f)}
+  /* black links with a grey underline */
   .cv-paper a{color:var(--ink);text-decoration:underline;text-decoration-color:#b5b5b5;text-underline-offset:2px}
+  /* red on hover */
   .cv-paper a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+  /* name area with a line below */
   .cv-card{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.4rem}
+  /* name, size follows the window */
   .cv-name{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
-  .cv-name .dot{color:var(--accent)}
+  .cv-name .dot{color:var(--accent)}  /* red full stop */
+  /* roles in red */
   .cv-role{margin:.35rem 0 .6rem;font-size:.92rem;font-weight:600;color:var(--accent)}
+  /* contact lines */
   .cv-contact{font-size:.8rem;color:var(--soft);margin:0;line-height:1.7}
-  .cv-sep{color:#9a9a9a;margin:0 .35rem}
+  .cv-sep{color:#9a9a9a;margin:0 .35rem}  /* grey separator */
+  /* summary */
   .cv-summary{font-size:.86rem;line-height:1.6;color:var(--soft);margin:0 0 1.4rem}
+  /* main column 1.7 parts, side column 1 part */
   .cv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.2rem;align-items:start}
-  .cv-col{min-width:0}
-  .cv-block{margin-bottom:1.35rem}
-  .cv-block:last-child{margin-bottom:0}
+  .cv-col{min-width:0}  /* allow the columns to shrink */
+  .cv-block{margin-bottom:1.35rem}  /* space between topics */
+  .cv-block:last-child{margin-bottom:0}  /* none after the last */
+  /* capital red headings, as usual on a resume */
   .cv-block h2{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
-  .cv-item{margin-bottom:.85rem;break-inside:avoid}
-  .cv-item:last-child{margin-bottom:0}
+  .cv-item{margin-bottom:.85rem;break-inside:avoid}  /* one entry; do not split it across pages */
+  .cv-item:last-child{margin-bottom:0}  /* no space after the last */
+  /* entry title */
   .cv-head{margin:0;font-size:.9rem;font-weight:700;line-height:1.35}
-  .cv-head span{font-weight:400;color:var(--soft)}
+  .cv-head span{font-weight:400;color:var(--soft)}  /* lighter details in the title */
+  /* dates and place */
   .cv-loc{margin:.1rem 0 .3rem;font-size:.74rem;color:#6b6b6b}
+  /* description */
   .cv-descript{margin:0;font-size:.8rem;color:var(--soft);line-height:1.55}
-  .cv-link{margin:.2rem 0 0;font-size:.76rem}
-  .cv-list{margin:0;padding:0;list-style:none}
+  .cv-link{margin:.2rem 0 0;font-size:.76rem}  /* links */
+  .cv-list{margin:0;padding:0;list-style:none}  /* list without bullets */
+  /* list entry with room for a square */
   .cv-list li{margin:0 0 .45rem;font-size:.78rem;line-height:1.45;color:var(--soft);padding-left:.8rem;position:relative}
+  /* small red square instead of a bullet */
   .cv-list li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--accent)}
-  .cv-tab{width:100%;border-collapse:collapse}
+  .cv-tab{width:100%;border-collapse:collapse}  /* language table without gaps between cells */
+  /* table cell */
   .cv-tab td{padding:.2rem 0;font-size:.78rem;vertical-align:baseline;border-bottom:1px solid #eee}
-  .cv-tab td:first-child{font-weight:700;width:42%}
-  .cv-tab td:last-child{color:var(--soft)}
-  @media (max-width:760px){
-    .cv-grid{grid-template-columns:1fr;gap:1.4rem}
-    .cv-paper{box-shadow:5px 5px 0 var(--blood,#78080f)}
+  .cv-tab td:first-child{font-weight:700;width:42%}  /* first column: language */
+  .cv-tab td:last-child{color:var(--soft)}  /* last column: level */
+  @media (max-width:760px){  /* small screens */
+    .cv-grid{grid-template-columns:1fr;gap:1.4rem}  /* one column */
+    .cv-paper{box-shadow:5px 5px 0 var(--blood,#78080f)}  /* smaller shadow */
   }
   /* phone shows only in the printed PDF, not on the public web page */
-  .print-only{display:none}
-  @media print{
-    .print-only{display:inline}
-    @page{size:A4;margin:0}
+  .print-only{display:none}  /* hidden on screen */
+  @media print{  /* rules for printing and "download pdf" */
+    .print-only{display:inline}  /* visible on paper */
+    @page{size:A4;margin:0}  /* A4 without browser margins */
+    /* hide everything around the resume */
     .site-header,.footer,.to-top,.palette,.page-head,.skip-link,.palette-trigger{display:none !important}
-    html,body{background:#fff !important;color:#000}
-    body{background-image:none !important}
+    html,body{background:#fff !important;color:#000}  /* white paper, black text; !important beats the theme colours */
+    body{background-image:none !important}  /* no dot pattern */
+    /* no outer spacing */
     main,.cv,.shell{padding:0 !important;margin:0 !important;max-width:none !important}
+    /* zoom .86 makes everything fit on one page */
     .cv-paper{border:0;box-shadow:none;padding:8mm 10mm;max-width:none;box-sizing:border-box;zoom:.86}
-    .cv-paper a{text-decoration:none}
-    .cv-grid{gap:1.4rem}
-    .cv-block h2,.cv-head{break-after:avoid}
+    .cv-paper a{text-decoration:none}  /* no underlines */
+    .cv-grid{gap:1.4rem}  /* smaller gap */
+    .cv-block h2,.cv-head{break-after:avoid}  /* a heading stays with its text */
+    /* print colours exactly as designed */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    /* white even when dark mode is on */
     :root,:root[data-theme],html,body{background:#fff !important;background-color:#fff !important;color-scheme:light}
+    /* do not print link addresses (style.css would) */
     main a[href]::after,.cv-paper a::after{content:none !important}
-    body{font-size:9pt}
+    body{font-size:9pt}  /* pt = point, the unit for print */
+    /* keep two columns, although paper is narrow */
     .cv-grid{display:grid !important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) !important;gap:1.1rem !important}
-    .cv-card{padding-bottom:.5rem;margin-bottom:.6rem}
-    .cv-name{font-size:20pt}
-    .cv-role{margin:.15rem 0 .25rem;font-size:9.5pt}
-    .cv-contact{font-size:8pt;line-height:1.5}
+    .cv-card{padding-bottom:.5rem;margin-bottom:.6rem}  /* tighter name area */
+    .cv-name{font-size:20pt}  /* name */
+    .cv-role{margin:.15rem 0 .25rem;font-size:9.5pt}  /* roles */
+    .cv-contact{font-size:8pt;line-height:1.5}  /* contact */
+    /* summary */
     .cv-summary{font-size:8pt;line-height:1.4;margin-bottom:.55rem}
-    .cv-block{margin-bottom:.55rem}
+    .cv-block{margin-bottom:.55rem}  /* topics */
+    /* headings */
     .cv-block h2{font-size:8pt;margin-bottom:.4rem;padding-bottom:.15rem}
-    .cv-item{margin-bottom:.38rem}
-    .cv-head{font-size:8.8pt}
-    .cv-loc{font-size:7.4pt;margin:0 0 .1rem}
-    .cv-descript{font-size:7.6pt;line-height:1.32}
-    .cv-link{font-size:7.6pt;margin-top:.05rem}
+    .cv-item{margin-bottom:.38rem}  /* entries */
+    .cv-head{font-size:8.8pt}  /* titles */
+    .cv-loc{font-size:7.4pt;margin:0 0 .1rem}  /* dates */
+    .cv-descript{font-size:7.6pt;line-height:1.32}  /* descriptions */
+    .cv-link{font-size:7.6pt;margin-top:.05rem}  /* links */
+    /* lists */
     .cv-list li{font-size:7.4pt;margin-bottom:.18rem;line-height:1.3}
-    .cv-tab td{font-size:7.6pt;padding:.05rem 0}
+    .cv-tab td{font-size:7.6pt;padding:.05rem 0}  /* table */
   }
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=282f7d3d">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
+</style>  <!-- end of the page styles -->
+<!-- the shared stylesheet; build.mjs changes the part after ?v so browsers fetch new versions -->
+<link rel="stylesheet" href="/assets/css/style.css?v=e3c83847">
+</head>  <!-- end of head -->
+<body>  <!-- everything visible starts here -->
+<a class="skip-link" href="#main">Skip to content</a>  <!-- first Tab stop: keyboard users can jump over the menu -->
 
-<header class="site-header" id="site-header">
-  <div class="shell header-inner">
+<header class="site-header" id="site-header">  <!-- top bar; stays visible while scrolling -->
+  <div class="shell header-inner">  <!-- shell = centred column shared by all sections -->
+    <!-- logo and name, link to the home page; aria-label is what screen readers say -->
     <a class="brand" href="/" aria-label="Mithun Srinivasan, home">
+      <!-- logo; empty alt because the link already has a label -->
       <img class="brand-mark" src="/assets/images/site-icon.svg" alt="" width="30" height="30" aria-hidden="true" loading="eager">
+      <!-- the path-style name; the last span is the blinking cursor -->
       <span class="brand-text"><span class="brand-dim">~/</span>mithun<span class="brand-dim">/cv</span><span class="brand-caret" aria-hidden="true"></span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="/#work">work</a>
-      <a href="/#experience">experience</a>
-      <a href="/#community">community</a>
-      <a href="/#skills">skills</a>
-      <a href="/cv.html" aria-current="page">cv</a>
-      <a href="/talks.html">talks</a>
-      <a href="/#contact">contact</a>
-    </nav>
+    <nav class="nav" aria-label="Main">  <!-- main menu; nav is a landmark that screen readers can jump to -->
+      <a href="/#work">work</a>  <!-- home page, section work -->
+      <a href="/#experience">experience</a>  <!-- home page, section experience -->
+      <a href="/#community">community</a>  <!-- home page, section community -->
+      <a href="/#skills">skills</a>  <!-- home page, section skills -->
+      <a href="/cv.html" aria-current="page">cv</a>  <!-- this page; aria-current also turns on the red underline -->
+      <a href="/talks.html">talks</a>  <!-- talks page -->
+      <a href="/#contact">contact</a>  <!-- home page, section contact -->
+    </nav>  <!-- end of nav .nav -->
+    <!-- theme button; script.js handles the click and updates the label -->
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <!-- sun icon, drawn with vector shapes; shown in dark mode -->
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+      <!-- moon icon; shown in light mode -->
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
     </button>
-  </div>
-</header>
+  </div>  <!-- end of div .header-inner -->
+</header>  <!-- end of header #site-header -->
 
-<main id="main">
-  <header class="page-head">
-    <div class="shell">
+<main id="main">  <!-- the unique content of this page; target of the skip link -->
+  <header class="page-head">  <!-- title area of the page -->
+    <div class="shell">  <!-- centred column -->
+      <!-- decorative command line; CSS adds the $ -->
       <p class="cmd"><span class="path">cat</span> cv.html</p>
+      <!-- h1: the main heading, exactly one per page -->
       <h1 id="cv-title">Curriculum Vitae<span class="dot">.</span></h1>
-      <div class="cv-actions">
+      <div class="cv-actions">  <!-- buttons -->
+        <!-- the script at the bottom opens the print dialog -->
         <button class="btn" type="button" id="cv-print">download pdf</button>
-        <a class="back-link" href="/">back</a>
+        <a class="back-link" href="/">back</a>  <!-- back to the home page -->
       </div>
-    </div>
-  </header>
+    </div>  <!-- end of div .shell -->
+  </header>  <!-- end of header .page-head -->
 
-  <article class="cv" id="cv" aria-labelledby="cv-title">
-    <div class="shell">
-     <div class="cv-paper">
-      <div class="cv-card">
+  <article class="cv" id="cv" aria-labelledby="cv-title">  <!-- the resume itself -->
+    <div class="shell">  <!-- centred column -->
+     <div class="cv-paper">  <!-- the white sheet, in both themes -->
+      <div class="cv-card">  <!-- name and contact -->
+        <!-- name -->
         <div class="cv-name">Mithun Srinivasan<span class="dot">.</span></div>
+        <!-- roles -->
         <p class="cv-role">CSE Undergraduate · Technical Consultant · Open-Source Contributor</p>
-        <p class="cv-contact">
+        <p class="cv-contact">  <!-- contact lines -->
+          <!-- place and email; the phone number is added only when printing -->
           Chennai, India<span class="cv-sep">|</span><a href="mailto:omsaimithun@gmail.com">omsaimithun@gmail.com</a><span class="print-only" id="cv-phone"></span><br>
+          <!-- GitHub profile -->
           <a href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a><span class="cv-sep">|</span><a href="https://github.com/mithun-srinivasan">github.com/mithun-srinivasan</a><span class="cv-sep">|</span><a href="https://www.linkedin.com/in/mithun-srinivasan-msec/">linkedin.com/in/mithun-srinivasan-msec</a>
         </p>
-      </div>
+      </div>  <!-- end of div .cv-card -->
+      <!-- summary -->
       <p class="cv-summary">Second-year Computer Science undergraduate at MSEC, also studying Data Science at IIT Madras. I build open-source tools in Go, TypeScript and Python, consult on client delivery at Upfinity, and contribute to Chennai's FOSS community. Hackathon winner (Hacktoberfest Hack Day Chennai 2026).</p>
 
-      <div class="cv-grid">
-        <div class="cv-col cv-col-main">
-          <div class="cv-block">
-            <h2>Experience</h2>
-            <div class="cv-item">
+      <div class="cv-grid">  <!-- main column and side column -->
+        <div class="cv-col cv-col-main">  <!-- main column -->
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Experience</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Upfinity <span>| Technical Consultant</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Jul 2026 – Present | Chennai, India · Part-time, Hybrid</p>
+              <!-- description -->
               <p class="cv-descript">Consult for multiple clients: review and maintain operational workflows, manage GitHub version control, hosting and cloud deployments, QA and debugging, and drive product improvements. Led development and scaling of the Prabhakar Growth Systems website.</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">GeeksforGeeks <span>| Campus Ambassador — Campus Mantri</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Jan 2026 – May 2026 | Chennai, India · Remote</p>
+              <!-- description -->
               <p class="cv-descript">Campus representative at MSEC: supported student engagement and technical outreach activities.</p>
             </div>
-          </div>
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Projects</h2>
-            <div class="cv-item">
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Projects</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">ditch-windows <span>| Go, CLI + TUI · 2026</span></p>
+              <!-- description -->
               <p class="cv-descript">One encrypted backup rebuilds a Windows 11 machine: apps, Wi-Fi, fonts, theme, default apps and personal folders. Won Best Use of Gemma 4 at Hacktoberfest Hack Day Chennai (Oct 2026).</p>
+              <!-- link -->
               <div class="cv-link"><a href="https://github.com/mithun-srinivasan/ditch-windows">GitHub Link</a></div>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">srigurugranthsahib <span>| TypeScript, Next.js · 2026</span></p>
+              <!-- description -->
               <p class="cv-descript">Verse-by-verse reader for the Sri Guru Granth Sahib Ji and Nitnem Banis, with translations in four languages and word-by-word meanings. All 1,430 angs, live on Vercel.</p>
+              <!-- link -->
               <div class="cv-link"><a href="https://srigurugranthsahib.vercel.app/">Live Link</a></div>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Meeting Transcriber and Summarizer <span>| Python, Whisper + LLM · 2025</span></p>
+              <!-- description -->
               <p class="cv-descript">Turns meeting audio into scannable notes; Whisper transcription with a choice of LLM provider, running locally for privacy. Built at my first hackathon (MSEC, Sep 2025).</p>
+              <!-- link -->
               <div class="cv-link"><a href="https://github.com/mithun-srinivasan/meeting-transcriber-and-summarizer">GitHub Link</a></div>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">spank-for-windows <span>| Go, Fyne · 2026</span></p>
+              <!-- description -->
               <p class="cv-descript">Windows-native desktop app that detects physical impacts through the microphone, with three modes and a sensitivity slider in a single executable.</p>
+              <!-- link -->
               <div class="cv-link"><a href="https://github.com/mithun-srinivasan/spank-for-windows">GitHub Link</a></div>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Sticker Brains <span>| TypeScript, React + Supabase · 2026</span></p>
+              <!-- description -->
               <p class="cv-descript">Sticker-sharing app where some stickers stay locked until you solve a riddle. First built for a GDG Chennai event; live on Vercel.</p>
+              <!-- link -->
               <div class="cv-link"><a href="https://sticker-brains.vercel.app/">Live Link</a></div>
             </div>
-          </div>
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Open Source &amp; Community</h2>
-            <div class="cv-item">
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Open Source &amp; Community</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">FOSS United Chennai <span>| Contributor</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Jul 2026 – Present | Remote</p>
+              <!-- description -->
               <p class="cv-descript">SEO improvements (Lighthouse SEO 92), CI/CD fixes and merge-conflict resolution on <a href="https://tamilnadu.tech">tamilnadu.tech</a>.</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Sapiens Campus <span>| Contributor &amp; Community Volunteer</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Jul 2026 – Present | Chennai, India</p>
+              <!-- description -->
               <p class="cv-descript">Pull requests to the <a href="https://github.com/CodeSapiens-in/CollegeSapien">CollegeSapien</a> repo since Oct 2026; community volunteering for the digital campus for students.</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">GDG Chennai DevFest 2026 <span>| Volunteer</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Oct 2026 | Chennai, India</p>
+              <!-- description -->
               <p class="cv-descript">Tech support for the DeepTech track.</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">fromDevtoOps <span>| Community Volunteer</span></p>
+              <!-- dates and place -->
               <p class="cv-loc">Aug 2026 – Dec 2026 | Chennai, India</p>
+              <!-- description -->
               <p class="cv-descript">Community work for a DevOps-focused learning group.</p>
             </div>
-          </div>
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Publications</h2>
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Publications</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <!-- title, details in the lighter span -->
             <p class="cv-head">Open Source Is All You Need: Empowering Innovation Through FOSS</p>
+            <!-- link -->
             <div class="cv-link"><a href="https://drive.google.com/file/d/1F05mqStu5TnRDtQIqnCzZY8Z8RmWlKHo/view?usp=sharing">Paper Link</a></div>
           </div>
-        </div>
+        </div>  <!-- end of div .cv-col -->
 
-        <div class="cv-col cv-col-side">
-          <div class="cv-block">
-            <h2>Education</h2>
-            <div class="cv-item">
+        <div class="cv-col cv-col-side">  <!-- side column -->
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Education</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Meenakshi Sundararajan Engineering College</p>
+              <!-- description -->
               <p class="cv-descript">BE in Computer Science and Engineering</p>
+              <!-- dates and place -->
               <p class="cv-loc">Jul 2025 – 2029 | Chennai, India · CGPA: 8.00</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">Indian Institute of Technology Madras</p>
+              <!-- description -->
               <p class="cv-descript">BS in Data Science and Applications (Foundation Level)</p>
+              <!-- dates and place -->
               <p class="cv-loc">May 2025 – Present | Online · CGPA: 6.67</p>
             </div>
-            <div class="cv-item">
+            <div class="cv-item">  <!-- one entry -->
+              <!-- title, details in the lighter span -->
               <p class="cv-head">The Holy Cross Matriculation Hr Sec School</p>
-              <p class="cv-descript">Class 12</p>
+              <p class="cv-descript">Class 12</p>  <!-- description -->
+              <!-- dates and place -->
               <p class="cv-loc">Apr 2025 | Chennai, India</p>
             </div>
-          </div>
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Skills</h2>
-            <div class="cv-item">
-              <p class="cv-head">Languages</p>
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Skills</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <div class="cv-item">  <!-- one entry -->
+              <p class="cv-head">Languages</p>  <!-- title, details in the lighter span -->
+              <!-- description -->
               <p class="cv-descript">C · C++ · Python · Go · TypeScript · Java · MATLAB</p>
             </div>
-            <div class="cv-item">
-              <p class="cv-head">Tools &amp; Platforms</p>
+            <div class="cv-item">  <!-- one entry -->
+              <p class="cv-head">Tools &amp; Platforms</p>  <!-- title, details in the lighter span -->
+              <!-- description -->
               <p class="cv-descript">Git · GitHub · Linux · Next.js · React · Supabase · Vercel</p>
             </div>
-            <div class="cv-item">
-              <p class="cv-head">Practices</p>
+            <div class="cv-item">  <!-- one entry -->
+              <p class="cv-head">Practices</p>  <!-- title, details in the lighter span -->
+              <!-- description -->
               <p class="cv-descript">Open-source workflows · CI/CD · QA &amp; debugging · AI-assisted programming</p>
             </div>
-          </div>
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Certifications</h2>
-            <ul class="cv-list">
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Certifications</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <ul class="cv-list">  <!-- certificates; each link proves one -->
+              <!-- certificate -->
               <li>The Linux Foundation — <a href="https://www.credly.com/badges/4612331f-2588-41b2-ad66-3cf0797a696b">LFD102: A Beginner's Guide to Open Source Software Development</a> (2026)</li>
+              <!-- certificate -->
               <li>The Linux Foundation — <a href="https://www.credly.com/badges/707c74e9-abed-4d40-8f2e-8e386361adb4">LFD141: IT Specification Basics for New Developers</a> (2026)</li>
+              <!-- certificate -->
               <li>Anthropic — <a href="https://academy.claude.com/verify/08d9144c69ce9da985a4f4462cd6dfd9">Claude Code 101</a>, <a href="https://academy.claude.com/verify/42851d5a34fd0150145120c679507806">Claude Platform 101</a>, <a href="https://academy.claude.com/verify/7500468ab59dddb279109c16edf4a83e">Claude 101</a> (2026)</li>
+              <!-- certificate -->
               <li>Anthropic — <a href="https://academy.claude.com/verify/62409af7e6b7ee8ad286d08701736811">AI Fluency for Builders</a>, <a href="https://academy.claude.com/verify/1e8a8f563ad08a2b8d94bcac66ba8ac6">AI Fluency for Students</a> (2026)</li>
+              <!-- certificate -->
               <li>OpenAI — <a href="https://academy.openai.com/public/certificate/gnr0f72dcj">Agents and Workflows</a>, <a href="https://academy.openai.com/public/certificate/g4az33ljpq">Applied AI Foundations</a>, <a href="https://academy.openai.com/public/certificate/2u2i63vg8h">AI Foundations</a> (2026)</li>
+              <!-- certificate -->
               <li>NPTEL, IIT Madras — Joy of Computing Using Python (Elite, 82%)</li>
-              <li>MathWorks — MATLAB Onramp</li>
+              <li>MathWorks — MATLAB Onramp</li>  <!-- certificate -->
+              <!-- certificate -->
               <li>CodeGalatta — Algorithm Apprentice, Code Cadet</li>
+              <!-- certificate -->
               <li>Forage — Goldman Sachs Controllers, Wells Fargo Personal Banker job simulations</li>
-              <li>Notion — Notion Essentials Badge</li>
-            </ul>
-          </div>
+              <li>Notion — Notion Essentials Badge</li>  <!-- certificate -->
+            </ul>  <!-- end of ul .cv-list -->
+          </div>  <!-- end of div .cv-block -->
 
-          <div class="cv-block">
-            <h2>Languages</h2>
-            <table class="cv-tab">
-              <tr><td>Tamil</td><td>Native</td></tr>
+          <div class="cv-block">  <!-- one topic -->
+            <h2>Languages</h2>  <!-- its heading; llms.mjs finds some blocks by this text -->
+            <table class="cv-tab">  <!-- a real table: language and level -->
+              <tr><td>Tamil</td><td>Native</td></tr>  <!-- one row -->
+              <!-- one row -->
               <tr><td>English</td><td>Professional Working</td></tr>
-              <tr><td>Hindi</td><td>Elementary</td></tr>
+              <tr><td>Hindi</td><td>Elementary</td></tr>  <!-- one row -->
+              <!-- one row -->
               <tr><td>Japanese</td><td>Elementary</td></tr>
+              <!-- one row -->
               <tr><td>Sanskrit</td><td>Elementary</td></tr>
-            </table>
-          </div>
+            </table>  <!-- end of table .cv-tab -->
+          </div>  <!-- end of div .cv-block -->
 
-        </div>
-      </div>
-     </div>
-    </div>
-  </article>
-</main>
+        </div>  <!-- end of div .cv-col -->
+      </div>  <!-- end of div .cv-grid -->
+     </div>  <!-- end of div .cv-paper -->
+    </div>  <!-- end of div .shell -->
+  </article>  <!-- end of article #cv -->
+</main>  <!-- end of main #main -->
 
-<footer class="footer">
-  <div class="shell">
-    <div class="footer-grid">
+<footer class="footer">  <!-- footer, the same on every page -->
+  <div class="shell">  <!-- centred column -->
+    <div class="footer-grid">  <!-- terminal on the left, text on the right -->
+      <!-- the working terminal; data-prompt, if set, is its prompt -->
       <div class="term-window" id="term" role="region" data-prompt="~/mithun/cv $" aria-label="Guest terminal">
-        <div class="term-head">
+        <div class="term-head">  <!-- title bar -->
+          <!-- three window dots -->
           <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <span class="term-title">~/mithun/cv</span>
+          <span class="term-title">~/mithun/cv</span>  <!-- text in the title bar -->
         </div>
+        <!-- output; role log + aria-live = new lines are read aloud; tabindex 0 = can be scrolled by keyboard -->
         <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+          <!-- script.js puts the current time here -->
           <p class="term-line term-dim" data-last-login>Last login: today on ttys001</p>
+          <!-- a line of output -->
           <p class="term-line term-ok">You are in ~/mithun/cv. The shell works here too.</p>
+          <!-- a line of output -->
           <p class="term-line term-out-text">Type <span class="term-help-key">help</span> and press Enter.</p>
         </div>
-        <form class="term-form" id="term-form">
+        <form class="term-form" id="term-form">  <!-- a form, so that Enter sends the command -->
+          <!-- name of the input for screen readers -->
           <label class="sr-only" for="term-input">Terminal command</label>
+          <!-- visible prompt -->
           <span class="term-ps1" aria-hidden="true">~/mithun/cv $</span>
+          <!-- command input; autocorrect and suggestions are off -->
           <input class="term-input" id="term-input" name="command" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command" aria-describedby="term-hint">
+          <!-- send button for screen readers -->
           <button class="sr-only" type="submit">Run command</button>
-        </form>
-      </div>
-      <div class="footer-copy">
-        <h3>Made in Chennai, one file at a time.</h3>
+        </form>  <!-- end of form #term-form -->
+      </div>  <!-- end of div #term -->
+      <div class="footer-copy">  <!-- text column -->
+        <h3>Made in Chennai, one file at a time.</h3>  <!-- closing line -->
+        <!-- how the site is made -->
         <p>AI-assisted, human-reviewed. HTML, CSS and JavaScript. JetBrains Mono, a dot grid, and three colours doing the work. No framework. Plain static files, kept in sync by a small Node script.</p>
-        <div class="footer-links">
-          <a href="/">~/home</a>
-          <a href="/cv.html">cv</a>
-          <a href="/talks.html">talks</a>
-          <a href="/llms.txt">for ai</a>
+        <div class="footer-links">  <!-- links -->
+          <a href="/">~/home</a>  <!-- home page -->
+          <a href="/cv.html">cv</a>  <!-- CV page -->
+          <a href="/talks.html">talks</a>  <!-- talks page -->
+          <a href="/llms.txt">for ai</a>  <!-- text version for AI tools -->
+          <!-- GitHub profile -->
           <a href="https://github.com/mithun-srinivasan">github</a>
-          <a href="mailto:omsaimithun@gmail.com">email</a>
-        </div>
-      </div>
-    </div>
+          <a href="mailto:omsaimithun@gmail.com">email</a>  <!-- email -->
+        </div>  <!-- end of div .footer-links -->
+      </div>  <!-- end of div .footer-copy -->
+    </div>  <!-- end of div .footer-grid -->
+    <!-- tips; the terminal input refers to this text -->
     <p class="term-hint" id="term-hint">Try <b>help</b>, <b>open PROJECT</b>, <b>skills</b>, <b>experience</b>, <b>theme dark|light</b>, or <b>email</b>.</p>
+    <!-- tip for small screens -->
     <p class="term-live-hint">This terminal is live — tap it and type <b>help</b>.</p>
-    <blockquote class="footer-motto">
+    <blockquote class="footer-motto">  <!-- motto -->
+      <!-- motto in English -->
       <p>Failure is nothing till you lose the ability to try things.</p>
+      <!-- lang ta = Tamil, so the right font and pronunciation are used -->
       <p lang="ta">எல்லாம் மாறும்!!<span class="motto-emoji" aria-hidden="true">💯🏃</span></p>
     </blockquote>
-    <div class="footer-bottom">
-      <span>© 2026 Mithun Srinivasan</span>
+    <div class="footer-bottom">  <!-- last row -->
+      <span>© 2026 Mithun Srinivasan</span>  <!-- copyright -->
+      <!-- script.js shows the time in India here -->
       <span>Chennai, India / <time id="local-time">--:--</time> IST</span>
-      <span>Red, white, black. Nothing else.</span>
+      <span>Red, white, black. Nothing else.</span>  <!-- the colour rule of the design -->
     </div>
+    <!-- required on every page; check.mjs looks for this sentence -->
     <p class="ai-note">This site was built with AI assistance. I reviewed, edited, and approved the code and content.</p>
-  </div>
-</footer>
+  </div>  <!-- end of div .shell -->
+</footer>  <!-- end of footer .footer -->
 
+<!-- inline script: runs right here, before the browser continues -->
 <script>
+  // "download pdf" opens the print dialog
   document.getElementById("cv-print").addEventListener("click", () => window.print());
   /* The phone number is assembled only when printing, so it is never plain text in the HTML.
      shortcut: stops simple scrapers, not a bot that runs JavaScript and prints; drop the number entirely if spam continues. */
-  addEventListener("beforeprint", () => {
+  addEventListener("beforeprint", () => {  // just before printing
+    // insert the number into the empty span
     document.getElementById("cv-phone").innerHTML = '<span class="cv-sep">|</span>' + ["+91", "93420", "99436"].join(" ");
   });
-</script>
-<script src="/assets/js/script.js?v=282f7d3d" defer></script>
-</body>
-</html>
+</script>  <!-- end of the script or data block -->
+<!-- shared behaviour; defer = run after the page has been read -->
+<script src="/assets/js/script.js?v=e3c83847" defer></script>
+</body>  <!-- end of body -->
+</html>  <!-- end of html -->

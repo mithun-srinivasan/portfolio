@@ -1,16 +1,26 @@
+<!-- an SVG is a picture written as code; viewBox sets its coordinate grid (left, top, width, height) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
+  <defs>  <!-- definitions, not drawn directly -->
+    <!-- a tile that repeats every 22px -->
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <!-- one faint dot -->
       <circle cx="1" cy="1" r="1" fill="#f4f2ee" opacity=".18"/>
     </pattern>
   </defs>
-  <rect width="1200" height="630" fill="#050505"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="#050505"/>  <!-- black background -->
+  <rect width="1200" height="630" fill="url(#dots)"/>  <!-- the dots over it -->
+  <!-- red frame -->
   <rect x="72" y="74" width="1056" height="482" fill="none" stroke="#78080f" stroke-width="3"/>
+  <!-- thick left edge -->
   <rect x="72" y="74" width="12" height="482" fill="#78080f"/>
+  <!-- small prompt line -->
   <text x="132" y="169" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="25" font-weight="600">~/mithun $ whoami</text>
+  <!-- first name -->
   <text x="132" y="322" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="82" font-weight="800" letter-spacing="-5">mithun</text>
+  <!-- last name -->
   <text x="132" y="414" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="82" font-weight="800" letter-spacing="-5">srinivasan<tspan fill="#e23b49">.</tspan></text>
+  <!-- what I do -->
   <text x="132" y="492" fill="#f4f2ee" font-family="JetBrains Mono, monospace" font-size="27" font-weight="500">cse undergrad / foss / linux / open source</text>
+  <!-- red bar at the bottom -->
   <rect x="132" y="520" width="195" height="7" fill="#78080f"/>
 </svg>

@@ -1,4 +1,6 @@
+<!-- an SVG is a picture written as code; viewBox sets its coordinate grid (left, top, width, height) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="127" viewBox="0 0 256 127" role="img" aria-labelledby="title">
-  <title id="title">Spank for Windows</title>
+  <title id="title">Spank for Windows</title>  <!-- name for screen readers -->
+  <!-- the word, white with a dark red outline -->
   <text x="128" y="82" fill="#f4f2ee" stroke="#78080f" stroke-width="1.5" paint-order="stroke fill" font-family="JetBrains Mono, monospace" font-size="55" font-weight="800" letter-spacing="-4" text-anchor="middle">SPANK</text>
 </svg>

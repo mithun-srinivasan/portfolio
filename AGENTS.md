@@ -45,6 +45,7 @@ Check dark and light themes, 390px width, `cv.html`, `talks.html`, and the foote
 - `assets/icons/` — apple touch icon and installable web app icons generated from `site-icon.svg`.
 - `assets/logos/` — red/white/black project marks used by the work covers.
 - `.github/workflows/build.yml` — CI: push to main builds, commits regenerated files as `github-actions[bot]`, runs checks; pull requests only verify.
+- `docs/` — learning notes for the owner, who is using this codebase to learn web development: one chapter each for the big picture, HTML, CSS, JavaScript, and build and publish, with Mermaid diagrams. Update the matching chapter when behaviour changes.
 - `README.md` — project overview, structure, and editing notes.
 - `THIRD_PARTY_NOTICES.md` — attribution for the native dotted-glow effect reference.
 
@@ -82,6 +83,14 @@ The owner approved a visual refresh. These replace the old "flat list" look and 
 
 - **`index.html` is the single source of facts for the shared script.** The terminal's `projects`, `experience`, `skills` and `socials` commands, `open PROJECT` and its Tab completion, and the palette's "projects" and "elsewhere" groups all read the home page's DOM (`.work-list .project`, `#experience .edu-item`, `#community .timeline li`, `#skills .skill`, `#contact .social`) through `homeDoc()`: the live document on the home page, one cached `fetch("/")` elsewhere. Edit those facts in `index.html` only; keep those selectors stable. The email is the single `EMAIL` constant. `cv.html` is the one separate copy (a printable résumé must stand alone): when a fact changes, update the CV too.
 - **CV phone number** is not in the HTML. The CV's inline script writes it into `#cv-phone` on `beforeprint`, so it appears only in the printed PDF.
+
+## Code comments
+
+The owner asked for every line of code to be commented, for learning. Keep it that way:
+
+- Comment every new or changed line in short, plain words: at the end of a short line, above a long one. Lone closing brackets of short blocks need none.
+- In HTML comments, never write tags, angle brackets, `="` or the word TODO. `scripts/check.mjs` and `scripts/llms.mjs` read the raw HTML with regular expressions and would pick them up.
+- Never put a comment on the same line as an opening `<script>` or `<style>` tag, inside JSON-LD, inside generated regions, or inside a multi-line template string.
 
 ## Theme and terminal gotchas
 
