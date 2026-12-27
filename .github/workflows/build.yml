@@ -8,90 +8,92 @@
 # Required repo setting: Settings → Actions → General → Workflow permissions
 # must be "Read and write" so the push step can commit back to main.
 
-name: build
+name: build  # name shown in the Actions tab
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - "content/**"
-      - "index.html"
-      - "cv.html"
-      - "scripts/**"
-      - "assets/css/**"
-      - "assets/js/**"
-      - "!assets/js/posts.js"
-      - ".github/workflows/build.yml"
-  pull_request:
-    paths:
-      - "content/**"
-      - "index.html"
-      - "cv.html"
-      - "scripts/**"
-      - "assets/css/**"
-      - "assets/js/**"
-      - "!assets/js/posts.js"
-      - ".github/workflows/build.yml"
+on:  # when to run
+  push:  # after a push
+    branches: [main]  # only to main
+    paths:  # and only if one of these changed ("**" = everything below)
+      - "content/**"  # sources
+      - "index.html"  # home page
+      - "cv.html"  # cv
+      - "scripts/**"  # build scripts
+      - "assets/css/**"  # styles
+      - "assets/js/**"  # scripts
+      - "!assets/js/posts.js"  # "!" = except this file
+      - ".github/workflows/build.yml"  # this file
+  pull_request:  # or for a pull request
+    paths:  # with the same paths
+      - "content/**"  # sources
+      - "index.html"  # home page
+      - "cv.html"  # cv
+      - "scripts/**"  # build scripts
+      - "assets/css/**"  # styles
+      - "assets/js/**"  # scripts
+      - "!assets/js/posts.js"  # except this file
+      - ".github/workflows/build.yml"  # this file
 
-permissions:
-  contents: write
+permissions:  # what the automatic token may do
+  contents: write  # push commits
 
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
+concurrency:  # avoid two runs at once
+  group: build-${{ github.ref }}  # one group per branch
+  cancel-in-progress: true  # a newer push cancels the older run
 
-jobs:
-  rebuild:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-          fetch-depth: 0
+jobs:  # jobs run on separate machines
+  rebuild:  # first job
+    if: github.event_name == 'push'  # only after a push
+    runs-on: ubuntu-latest  # a fresh Linux machine from GitHub
+    steps:  # steps run in order
+      - uses: actions/checkout@v4  # download the repository
+        with:  # its options
+          persist-credentials: true  # keep the login, needed for git push below
+          fetch-depth: 0  # 0 = full history, needed for the sitemap dates
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
+      - uses: actions/setup-node@v4  # install Node
+        with:  # its options
+          node-version: lts/*  # newest long-term version
 
-      - name: Build generated files
-        run: node scripts/build.mjs
+      - name: Build generated files  # step name
+        run: node scripts/build.mjs  # the same command as on your computer
 
       # Check first: never commit regenerated output that fails validation.
-      - name: Check the site
-        run: node scripts/check.mjs
+      - name: Check the site  # step name
+        run: node scripts/check.mjs  # stops the job if it fails
 
-      - name: Commit regenerated files
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
+      - name: Commit regenerated files  # step name
+        run: |  # "|" = several lines of shell script
+          if ! git diff --quiet; then  # did the build change anything?
+            git config user.name "github-actions[bot]"  # commit as the bot
+            # with its address
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
+            git add -A  # stage everything
+            # [skip ci] stops this commit from starting another run
             git commit -m "chore: rebuild generated files [skip ci]"
-            git pull --rebase origin main
-            git push
-          else
-            echo "generated files already up to date"
-          fi
+            git pull --rebase origin main  # fetch newer commits first
+            git push  # upload
+          else  # nothing changed
+            echo "generated files already up to date"  # say so
+          fi  # end of the if
 
-  verify:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+  verify:  # second job
+    if: github.event_name == 'pull_request'  # only for pull requests
+    runs-on: ubuntu-latest  # a fresh Linux machine
+    steps:  # its steps
+      - uses: actions/checkout@v4  # download the repository
+        with:  # options
+          fetch-depth: 0  # full history
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
+      - uses: actions/setup-node@v4  # install Node
+        with:  # options
+          node-version: lts/*  # newest long-term version
 
-      - name: Build generated files
-        run: node scripts/build.mjs
+      - name: Build generated files  # step name
+        run: node scripts/build.mjs  # rebuild
 
-      - name: Check the site
-        run: node scripts/check.mjs
+      - name: Check the site  # step name
+        run: node scripts/check.mjs  # check
 
       # A pull request must not change generated output: rebuild and diff.
-      - name: Fail if generated output is stale
-        run: git diff --exit-code
+      - name: Fail if generated output is stale  # step name
+        run: git diff --exit-code  # fails if the rebuild produced any difference
