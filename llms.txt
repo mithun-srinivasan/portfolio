@@ -15,11 +15,11 @@ This file is a plain-text summary of https://mithunsrinivasan.is-a.dev/ for AI a
 
 ### ditch-windows
 
-Pack up Windows. Put it back. One encrypted backup rebuilds a Windows 11 machine: apps, Wi-Fi, fonts, theme, default apps, and personal folders. It previews every restore; nothing writes without --apply.
+Move from Windows to Linux and keep your stuff. It packs your apps, Wi-Fi, fonts, theme and files into one encrypted backup and unpacks them on Linux, or on a fresh Windows. Every restore starts with a preview, and nothing changes until you say yes.
 
-- Stack: Go / CLI + TUI / 2026
-- Outcome: won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai (Oct 2026).
-- Links: [repository](https://github.com/mithun-srinivasan/ditch-windows), [how it works](https://github.com/mithun-srinivasan/ditch-windows#readme)
+- Stack: Rust / CLI + TUI / 2026
+- Outcome: won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai (Oct 2026). Rewritten in Rust and released as v1.0 in Dec 2026.
+- Links: [website](https://mithun-srinivasan.github.io/ditch-windows/), [try the demo](https://mithun-srinivasan.github.io/ditch-windows/#demo), [repository](https://github.com/mithun-srinivasan/ditch-windows)
 
 ### srigurugranthsahib
 

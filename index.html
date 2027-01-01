@@ -230,9 +230,9 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "ditch-windows",
-      "url": "https://github.com/mithun-srinivasan/ditch-windows",
-      "description": "Pack up Windows. Put it back. One encrypted backup rebuilds a Windows 11 machine.",
-      "programmingLanguage": "Go",
+      "url": "https://mithun-srinivasan.github.io/ditch-windows/",
+      "description": "Packs your apps, Wi-Fi, fonts, theme and files on Windows into one encrypted backup, and unpacks them on Linux or a fresh Windows.",
+      "programmingLanguage": "Rust",
       "codeRepository": "https://github.com/mithun-srinivasan/ditch-windows",
       "author": {
         "@id": "https://mithunsrinivasan.is-a.dev/#person"
@@ -399,6 +399,8 @@
       <div class="chips" id="project-filter" role="radiogroup" aria-label="Filter projects by language" hidden>
         <!-- filter: all; compared with data-lang on the cards -->
         <button class="chip" type="button" role="radio" data-filter="all" aria-checked="true" tabindex="0">all</button>
+        <!-- filter: rust; compared with data-lang on the cards -->
+        <button class="chip" type="button" role="radio" data-filter="rust" aria-checked="false" tabindex="-1">rust</button>
         <!-- filter: go; compared with data-lang on the cards -->
         <button class="chip" type="button" role="radio" data-filter="go" aria-checked="false" tabindex="-1">go</button>
         <!-- filter: typescript; compared with data-lang on the cards -->
@@ -408,7 +410,7 @@
       </div>  <!-- end of div #project-filter -->
 
       <div class="work-list">  <!-- grid of project cards; the first one is the large, featured card -->
-        <article class="project" data-lang="go">  <!-- one project card, shown by the "go" filter -->
+        <article class="project" data-lang="rust">  <!-- one project card, shown by the "rust" filter -->
           <!-- logo box; decoration, so hidden from screen readers -->
           <div class="project-cover cover-ditch" aria-hidden="true">
             <!-- project logo; lazy = loaded only when it is about to be seen -->
@@ -416,18 +418,20 @@
           </div>
           <div class="project-main">  <!-- text part of the card -->
             <!-- language / kind / year -->
-            <p class="project-meta">Go / CLI + TUI / 2026</p>
+            <p class="project-meta">Rust / CLI + TUI / 2026</p>
             <!-- project name, linked; the terminal and command palette read it from here -->
-            <h3><a href="https://github.com/mithun-srinivasan/ditch-windows">ditch-windows</a></h3>
+            <h3><a href="https://mithun-srinivasan.github.io/ditch-windows/">ditch-windows</a></h3>
             <!-- what it does -->
-            <p class="project-desc">Pack up Windows. Put it back. One encrypted backup rebuilds a Windows 11 machine: apps, Wi-Fi, fonts, theme, default apps, and personal folders. It previews every restore; nothing writes without <code>--apply</code>.</p>
+            <p class="project-desc">Move from Windows to Linux and keep your stuff. It packs your apps, Wi-Fi, fonts, theme and files into one encrypted backup and unpacks them on Linux, or on a fresh Windows. Every restore starts with a preview, and nothing changes until you say yes.</p>
             <!-- what came out of it -->
-            <p class="project-outcome"><span class="outcome-label">outcome</span> won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai (Oct 2026).</p>
+            <p class="project-outcome"><span class="outcome-label">outcome</span> won Best Use of Gemma 4 and an Arduino UNO Q at Hacktoberfest Hack Day Chennai (Oct 2026). Rewritten in Rust and released as v1.0 in Dec 2026.</p>
             <div class="project-links">  <!-- links to code or demo -->
+              <!-- link: website -->
+              <a href="https://mithun-srinivasan.github.io/ditch-windows/">website</a>
+              <!-- link: try the demo -->
+              <a href="https://mithun-srinivasan.github.io/ditch-windows/#demo">try the demo</a>
               <!-- link: repository -->
               <a href="https://github.com/mithun-srinivasan/ditch-windows">repository</a>
-              <!-- link: how it works -->
-              <a href="https://github.com/mithun-srinivasan/ditch-windows#readme">how it works</a>
             </div>
             <!-- written by scripts/build.mjs; do not edit inside (project-shot-ditch-windows) -->
             <!-- BEGIN GENERATED: project-shot-ditch-windows -->
